@@ -1,0 +1,389 @@
+{
+    "wall_start": 1190921.19357283,
+    "points": [
+        {
+            "t": 706.13679,
+            "cum_completion": 1024,
+            "cum_new_prompt": 8653,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 708.649531,
+            "cum_completion": 2048,
+            "cum_new_prompt": 17307,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 710.54534,
+            "cum_completion": 3072,
+            "cum_new_prompt": 25788,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 712.414177,
+            "cum_completion": 4096,
+            "cum_new_prompt": 34427,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 714.286609,
+            "cum_completion": 5120,
+            "cum_new_prompt": 42908,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 716.165522,
+            "cum_completion": 6144,
+            "cum_new_prompt": 51389,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 718.496652,
+            "cum_completion": 7168,
+            "cum_new_prompt": 59870,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 720.352177,
+            "cum_completion": 8192,
+            "cum_new_prompt": 68351,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 722.209832,
+            "cum_completion": 9216,
+            "cum_new_prompt": 76979,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 724.086513,
+            "cum_completion": 10240,
+            "cum_new_prompt": 85584,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 726.430079,
+            "cum_completion": 11264,
+            "cum_new_prompt": 94065,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 728.298589,
+            "cum_completion": 12288,
+            "cum_new_prompt": 102546,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 730.323691,
+            "cum_completion": 13312,
+            "cum_new_prompt": 111185,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 761.929107,
+            "cum_completion": 14336,
+            "cum_new_prompt": 119667,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 838.697481,
+            "cum_completion": 15360,
+            "cum_new_prompt": 128300,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 858.435648,
+            "cum_completion": 16384,
+            "cum_new_prompt": 136781,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 949.757549,
+            "cum_completion": 17408,
+            "cum_new_prompt": 145262,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 951.197966,
+            "cum_completion": 18432,
+            "cum_new_prompt": 153743,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 953.300023,
+            "cum_completion": 19456,
+            "cum_new_prompt": 162224,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 955.167139,
+            "cum_completion": 20480,
+            "cum_new_prompt": 170843,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 957.028253,
+            "cum_completion": 21504,
+            "cum_new_prompt": 179324,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 959.347404,
+            "cum_completion": 22528,
+            "cum_new_prompt": 187944,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 961.211769,
+            "cum_completion": 23552,
+            "cum_new_prompt": 196425,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 963.090589,
+            "cum_completion": 24576,
+            "cum_new_prompt": 204906,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 964.960897,
+            "cum_completion": 25600,
+            "cum_new_prompt": 213538,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 966.817606,
+            "cum_completion": 26624,
+            "cum_new_prompt": 222019,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 969.141014,
+            "cum_completion": 27648,
+            "cum_new_prompt": 230500,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 971.002788,
+            "cum_completion": 28672,
+            "cum_new_prompt": 239048,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 972.859273,
+            "cum_completion": 29696,
+            "cum_new_prompt": 247529,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 974.753784,
+            "cum_completion": 30720,
+            "cum_new_prompt": 256010,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 976.621183,
+            "cum_completion": 31744,
+            "cum_new_prompt": 264491,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 978.961783,
+            "cum_completion": 32768,
+            "cum_new_prompt": 272972,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 981.035771,
+            "cum_completion": 33792,
+            "cum_new_prompt": 281634,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 982.889975,
+            "cum_completion": 34816,
+            "cum_new_prompt": 290115,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 984.750759,
+            "cum_completion": 35840,
+            "cum_new_prompt": 298596,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 986.616182,
+            "cum_completion": 36864,
+            "cum_new_prompt": 307304,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 988.954499,
+            "cum_completion": 37888,
+            "cum_new_prompt": 315986,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1001.17242,
+            "cum_completion": 38912,
+            "cum_new_prompt": 324625,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1028.410746,
+            "cum_completion": 39936,
+            "cum_new_prompt": 333106,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1086.871624,
+            "cum_completion": 40960,
+            "cum_new_prompt": 341587,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1130.202413,
+            "cum_completion": 41984,
+            "cum_new_prompt": 350069,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1132.559585,
+            "cum_completion": 43008,
+            "cum_new_prompt": 358550,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1133.966362,
+            "cum_completion": 44032,
+            "cum_new_prompt": 367031,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1134.198116,
+            "cum_completion": 45056,
+            "cum_new_prompt": 375658,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1134.422316,
+            "cum_completion": 46080,
+            "cum_new_prompt": 384268,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1134.643499,
+            "cum_completion": 47104,
+            "cum_new_prompt": 392749,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1134.91809,
+            "cum_completion": 48128,
+            "cum_new_prompt": 401230,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1135.135759,
+            "cum_completion": 49152,
+            "cum_new_prompt": 409843,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1135.341078,
+            "cum_completion": 50176,
+            "cum_new_prompt": 418324,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1135.544531,
+            "cum_completion": 51200,
+            "cum_new_prompt": 426805,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1135.745632,
+            "cum_completion": 52224,
+            "cum_new_prompt": 435484,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1135.994572,
+            "cum_completion": 53248,
+            "cum_new_prompt": 443965,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1136.192185,
+            "cum_completion": 54272,
+            "cum_new_prompt": 452446,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1136.386665,
+            "cum_completion": 55296,
+            "cum_new_prompt": 460927,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1136.573156,
+            "cum_completion": 56320,
+            "cum_new_prompt": 469408,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1136.756914,
+            "cum_completion": 57344,
+            "cum_new_prompt": 478065,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1136.969378,
+            "cum_completion": 58368,
+            "cum_new_prompt": 486687,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1137.137286,
+            "cum_completion": 59392,
+            "cum_new_prompt": 495289,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1137.302231,
+            "cum_completion": 60416,
+            "cum_new_prompt": 503770,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1137.464637,
+            "cum_completion": 61440,
+            "cum_new_prompt": 512251,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1137.656933,
+            "cum_completion": 62464,
+            "cum_new_prompt": 520732,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1141.131388,
+            "cum_completion": 63488,
+            "cum_new_prompt": 529213,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1150.391287,
+            "cum_completion": 64512,
+            "cum_new_prompt": 537694,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 1169.337411,
+            "cum_completion": 65536,
+            "cum_new_prompt": 546303,
+            "cum_cached_prompt": 0
+        }
+    ]
+}

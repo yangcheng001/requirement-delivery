@@ -1,0 +1,32 @@
+{
+    "n_samples": 16,
+    "wall_time_s": 171.5963,
+    "last_window_s": 30.0,
+    "warmup_frac": 0.2,
+    "rows": [
+        {
+            "metric": "Total Prompt tok/s",
+            "overall": 1606.1356152797232,
+            "last_window": 3249.0520905067538,
+            "steady_state": 4712.366418849109
+        },
+        {
+            "metric": "New Prompt tok/s",
+            "overall": 1606.1356152797232,
+            "last_window": 3249.0520905067538,
+            "steady_state": 4712.366418849109
+        },
+        {
+            "metric": "Cached Prompt tok/s",
+            "overall": 0.0,
+            "last_window": 0.0,
+            "steady_state": 0.0
+        },
+        {
+            "metric": "Completion tok/s",
+            "overall": 95.47988955557364,
+            "last_window": 192.75828059630263,
+            "steady_state": 279.9252374293141
+        }
+    ]
+}

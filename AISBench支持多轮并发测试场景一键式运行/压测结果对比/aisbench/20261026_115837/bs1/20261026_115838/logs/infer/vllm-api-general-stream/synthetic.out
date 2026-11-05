@@ -1,0 +1,22 @@
+[2026-10-26 11:59:03,453] [ais_bench] [[32mINFO[0m] Task [vllm-api-general-stream/synthetic]
+[2026-10-26 11:59:04,453] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-10-26 11:59:04,506] [ais_bench] [[32mINFO[0m] prefix length: 6554
+Constructing synthetic tokenid datasets ...:   0%|          | 0/64 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 64/64 [00:00<00:00, 646.26it/s]
+[2026-10-26 11:59:04,859] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-10-26 11:59:04,860] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-10-26 11:59:04,864] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 1
+Warmup:   0%|          | 0/16 [00:00<?, ?case/s]Warmup:   6%|▋         | 1/16 [00:40<10:11, 40.76s/case]Warmup:  12%|█▎        | 2/16 [01:20<09:20, 40.06s/case]Warmup:  19%|█▉        | 3/16 [01:59<08:32, 39.44s/case]Warmup:  25%|██▌       | 4/16 [02:37<07:46, 38.88s/case]Warmup:  31%|███▏      | 5/16 [03:15<07:04, 38.57s/case]Warmup:  38%|███▊      | 6/16 [03:53<06:23, 38.38s/case]Warmup:  44%|████▍     | 7/16 [04:31<05:44, 38.26s/case]Warmup:  50%|█████     | 8/16 [05:09<05:05, 38.19s/case][2026-10-26 12:04:17,335] [ais_bench] [[33mWARNING[0m] Failed to parse JSON from status file '/home/yangcheng/benchmark/outputs/aisbench_qwen38/cache80/20261026_115837/bs1/20261026_115838/status_tmp/tmp_vllm-api-general-stream_synthetic.json': Extra data: line 1 column 3 (char 2). Starting with empty status list.
+Warmup:  56%|█████▋    | 9/16 [05:47<04:26, 38.14s/case][2026-10-26 12:05:00,447] [ais_bench] [[33mWARNING[0m] Failed to parse JSON from status file '/home/yangcheng/benchmark/outputs/aisbench_qwen38/cache80/20261026_115837/bs1/20261026_115838/status_tmp/tmp_vllm-api-general-stream_synthetic.json': Expecting value: line 1 column 1 (char 0). Starting with empty status list.
+[2026-10-26 12:05:00,949] [ais_bench] [[33mWARNING[0m] Failed to parse JSON from status file '/home/yangcheng/benchmark/outputs/aisbench_qwen38/cache80/20261026_115837/bs1/20261026_115838/status_tmp/tmp_vllm-api-general-stream_synthetic.json': Expecting value: line 1 column 1 (char 0). Starting with empty status list.
+Warmup:  62%|██████▎   | 10/16 [06:25<03:49, 38.24s/case]Warmup:  69%|██████▉   | 11/16 [07:04<03:12, 38.48s/case]Warmup:  75%|███████▌  | 12/16 [07:43<02:34, 38.58s/case]Warmup:  81%|████████▏ | 13/16 [08:21<01:55, 38.57s/case]Warmup:  88%|████████▊ | 14/16 [09:02<01:18, 39.22s/case]Warmup:  94%|█████████▍| 15/16 [09:40<00:38, 38.88s/case]Warmup: 100%|██████████| 16/16 [10:18<00:00, 38.64s/case]Warmup: 100%|██████████| 16/16 [10:18<00:00, 38.68s/case]
+[2026-10-26 12:09:23,755] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.05835056 MB
+[2026-10-26 12:09:23,755] [ais_bench] [[32mINFO[0m] Memory usage check passed: 6.68% < 80% (Available: 1759.92 GB)
+[2026-10-26 12:09:23,758] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-10-26 12:09:23,758] [ais_bench] [[32mINFO[0m] Traffic request rate: 0.0 RPS with burstiness 1.0.
+[2026-10-26 12:09:23,758] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-10-26 12:09:23,758] [ais_bench] [[32mINFO[0m] Total concurrency: 1, per worker concurrency: [1]
+[2026-10-26 12:09:23,758] [ais_bench] [[32mINFO[0m] Total data num: 1, per worker data num: [1]
+[2026-10-26 12:09:23,893] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-10-26 12:10:00,838] [ais_bench] [[33mWARNING[0m] Failed to parse JSON from status file '/home/yangcheng/benchmark/outputs/aisbench_qwen38/cache80/20261026_115837/bs1/20261026_115838/status_tmp/tmp_vllm-api-general-stream_synthetic.json': Expecting value: line 1 column 1 (char 0). Starting with empty status list.
+[2026-10-26 12:10:04,039] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 660.59s
+[2026-10-26 12:10:04,349] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

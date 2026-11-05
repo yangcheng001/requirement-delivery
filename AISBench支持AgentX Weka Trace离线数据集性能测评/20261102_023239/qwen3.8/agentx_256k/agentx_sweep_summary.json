@@ -1,0 +1,79 @@
+{
+  "parallel_1": {
+    "schema_version": "1.0",
+    "status": "failed",
+    "scenario": {
+      "name": "agentx",
+      "variant": "256k",
+      "mode": "smoke",
+      "max_context_length": null,
+      "trace_limit": null,
+      "num_gpus": null,
+      "engine": null,
+      "engine_version": null,
+      "hardware": null,
+      "tokenizer_trust_remote_code": false,
+      "tokenizer_revision": null,
+      "request_timeout_seconds": null,
+      "benchmark_grace_period": null
+    },
+    "concurrency": 1,
+    "duration": 60.0,
+    "seed": 20260707,
+    "aiperf_version": null,
+    "aiperf_schema_version": null,
+    "dataset": {
+      "source": "modelscope",
+      "dataset_id": "evalscope/cc-traces-weka-062126-256k",
+      "revision": "a97a07a0474f9287023827b89a1478e52f1917da",
+      "trace_file": "/home/yangcheng/.cache/modelscope/datasets/evalscope--cc-traces-weka-062126-256k/snapshots/a97a07a0474f9287023827b89a1478e52f1917da/traces.jsonl",
+      "sha256": "e39cd2ff3eba21d4a3664be51da743ac3d2149a1933898cafc7bfeac8147eeef",
+      "verified": true
+    },
+    "submission_valid": false,
+    "aiperf_submission_valid": null,
+    "aiperf_submission_invalid_reasons": [],
+    "mirror_revalidated": false,
+    "metrics": {},
+    "derived_metrics": {},
+    "error_summary": [
+      {
+        "message": "AIPerf did not produce profile_export_aiperf.json."
+      }
+    ],
+    "raw_artifact_dir": "outputs/20261102_023239/qwen3.8/agentx_256k/parallel_1/aiperf",
+    "raw_summary_file": null,
+    "command": [
+      "/home/yangcheng/miniforge3/envs/evalscope-py311/bin/python3.11",
+      "-m",
+      "aiperf",
+      "profile",
+      "--scenario",
+      "inferencex-agentx-mvp",
+      "--url",
+      "http://localhost:8000",
+      "--endpoint-type",
+      "chat",
+      "--model",
+      "qwen3.8",
+      "--concurrency",
+      "1",
+      "--benchmark-duration",
+      "60.0",
+      "--random-seed",
+      "20260707",
+      "--use-server-token-count",
+      "--artifact-dir",
+      "outputs/20261102_023239/qwen3.8/agentx_256k/parallel_1/aiperf",
+      "--ui",
+      "simple",
+      "--tokenizer",
+      "/mnt/weight/Qwen3.8-27B-w8a8",
+      "--num-dataset-entries",
+      "4",
+      "--hf-weka-dataset",
+      "/home/yangcheng/.cache/modelscope/datasets/evalscope--cc-traces-weka-062126-256k/snapshots/a97a07a0474f9287023827b89a1478e52f1917da",
+      "--unsafe-override"
+    ]
+  }
+}

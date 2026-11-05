@@ -1,0 +1,1215 @@
+[2026-11-03 11:50:31,225] [ais_bench] [[32mINFO[0m] Loading vllm_api_stream_chat: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./models/vllm_api/vllm_api_stream_chat.py
+[2026-11-03 11:50:31,233] [ais_bench] [[32mINFO[0m] Loading synthetic_gen_tokenid: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./datasets/synthetic/synthetic_gen_tokenid.py
+[2026-11-03 11:50:31,237] [ais_bench] [[32mINFO[0m] Loading example: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./summarizers/example.py
+[2026-11-03 11:50:31,292] [ais_bench] [[32mINFO[0m] Current exp folder: /home/yangcheng/benchmark/output/sweep_b14/20261103_115020
+[2026-11-03 11:50:31,303] [ais_bench] [[33mWARNING[0m] `--batch-size`=16 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=32 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=64 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=128 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=256 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=512 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=1024 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=2048 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=4096 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=8192 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=16384 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=32768 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=65536 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=80000 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=90000 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,304] [ais_bench] [[33mWARNING[0m] `--batch-size`=100000 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.
+[2026-11-03 11:50:31,307] [ais_bench] [[32mINFO[0m] Sweep manifest written to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/combos_manifest.json
+[2026-11-03 11:50:31,614] [ais_bench] [[32mINFO[0m] Starting inference tasks...
+[2026-11-03 11:50:31,648] [ais_bench] [[32mINFO[0m] Partitioned into 20 tasks.
+[2026-11-03 11:50:31,648] [ais_bench] [[32mINFO[0m] Merging datasets with the same model and inferencer...
+[?1049h[22;0;0t[1;24r(B[m[4l[?7h[?25l[24;1H[?12l[?25h[?1049l[23;0;0t[?1l>[2026-11-03 11:50:31,718] [ais_bench] [[33mWARNING[0m] Can't set cursor because of endwin() returned ERR, running in background mode
+[2026-11-03 11:50:31,719] [ais_bench] [[32mINFO[0m] Launch TasksMonitor, PID: 274640, Refresh interval: 0.5, Run in background: True
+Monitoring tasks progress:   0%|          | 0/20 [00:00<?, ?it/s][2026-11-03 11:50:31,721] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs1_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs1_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,722] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs2_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs2_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,722] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs4_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs4_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,722] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs8_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs8_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,722] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs16_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs16_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,723] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs32_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs32_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,723] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs64_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs64_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,723] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs128_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs128_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,723] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs256_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs256_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,723] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs512_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs512_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,724] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs1024_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs1024_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,724] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs2048_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs2048_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,724] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs4096_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs4096_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,724] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs8192_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs8192_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,725] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs16384_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs16384_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,726] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs32768_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs32768_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,726] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs65536_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs65536_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,726] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs80000_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs80000_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,726] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs90000_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs90000_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:50:31,727] [ais_bench] [[33mWARNING[0m] Failed to read status file '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs100000_synthetic.json': [Errno 2] No such file or directory: '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs100000_synthetic.json'. Attempting to clear and continuing.
+[2026-11-03 11:51:14,247] [ais_bench] [[33mWARNING[0m] Failed to parse JSON from '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs1_synthetic.json': Expecting value: line 1 column 1 (char 0). Clearing corrupted file and continuing.
+Monitoring tasks progress:   5%|▌         | 1/20 [02:12<41:57, 132.52s/it][2026-11-03 11:52:45,736] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 2/20 (OpenICLApiInfervllm-api-stream-chat-bs2/synthetic)
+Monitoring tasks progress:  10%|█         | 2/20 [03:37<31:21, 104.54s/it][2026-11-03 11:54:10,798] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 3/20 (OpenICLApiInfervllm-api-stream-chat-bs4/synthetic)
+Monitoring tasks progress:  15%|█▌        | 3/20 [04:44<24:47, 87.51s/it] [2026-11-03 11:55:17,779] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 4/20 (OpenICLApiInfervllm-api-stream-chat-bs8/synthetic)
+Monitoring tasks progress:  20%|██        | 4/20 [05:38<19:49, 74.32s/it][2026-11-03 11:56:12,169] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 5/20 (OpenICLApiInfervllm-api-stream-chat-bs16/synthetic)
+Monitoring tasks progress:  25%|██▌       | 5/20 [06:33<16:48, 67.22s/it][2026-11-03 11:57:06,865] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 6/20 (OpenICLApiInfervllm-api-stream-chat-bs32/synthetic)
+Monitoring tasks progress:  30%|███       | 6/20 [07:28<14:41, 62.96s/it][2026-11-03 11:58:01,300] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 7/20 (OpenICLApiInfervllm-api-stream-chat-bs64/synthetic)
+Monitoring tasks progress:  35%|███▌      | 7/20 [08:22<13:00, 60.07s/it][2026-11-03 11:58:55,492] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 8/20 (OpenICLApiInfervllm-api-stream-chat-bs128/synthetic)
+Monitoring tasks progress:  40%|████      | 8/20 [09:16<11:38, 58.18s/it][2026-11-03 11:59:49,713] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 9/20 (OpenICLApiInfervllm-api-stream-chat-bs256/synthetic)
+Monitoring tasks progress:  45%|████▌     | 9/20 [10:10<10:25, 56.91s/it][2026-11-03 12:00:43,932] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 10/20 (OpenICLApiInfervllm-api-stream-chat-bs512/synthetic)
+Monitoring tasks progress:  50%|█████     | 10/20 [10:58<09:00, 54.03s/it][2026-11-03 12:01:31,254] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 11/20 (OpenICLApiInfervllm-api-stream-chat-bs1024/synthetic)
+Monitoring tasks progress:  55%|█████▌    | 11/20 [11:48<07:56, 52.97s/it][2026-11-03 12:02:21,858] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 12/20 (OpenICLApiInfervllm-api-stream-chat-bs2048/synthetic)
+Monitoring tasks progress:  60%|██████    | 12/20 [12:38<06:56, 52.08s/it][2026-11-03 12:03:12,116] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 13/20 (OpenICLApiInfervllm-api-stream-chat-bs4096/synthetic)
+Monitoring tasks progress:  65%|██████▌   | 13/20 [13:34<06:12, 53.16s/it][2026-11-03 12:04:07,681] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 14/20 (OpenICLApiInfervllm-api-stream-chat-bs8192/synthetic)
+Monitoring tasks progress:  70%|███████   | 14/20 [14:28<05:21, 53.59s/it][2026-11-03 12:05:02,169] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 15/20 (OpenICLApiInfervllm-api-stream-chat-bs16384/synthetic)
+Monitoring tasks progress:  75%|███████▌  | 15/20 [15:21<04:25, 53.14s/it][2026-11-03 12:05:54,428] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 16/20 (OpenICLApiInfervllm-api-stream-chat-bs32768/synthetic)
+Monitoring tasks progress:  80%|████████  | 16/20 [16:17<03:36, 54.21s/it][2026-11-03 12:06:51,038] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 17/20 (OpenICLApiInfervllm-api-stream-chat-bs65536/synthetic)
+Monitoring tasks progress:  85%|████████▌ | 17/20 [17:16<02:47, 55.70s/it][2026-11-03 12:07:50,116] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 18/20 (OpenICLApiInfervllm-api-stream-chat-bs80000/synthetic)
+Monitoring tasks progress:  90%|█████████ | 18/20 [18:15<01:53, 56.59s/it][2026-11-03 12:08:48,845] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 19/20 (OpenICLApiInfervllm-api-stream-chat-bs90000/synthetic)
+Monitoring tasks progress:  95%|█████████▌| 19/20 [19:14<00:57, 57.22s/it][2026-11-03 12:09:47,572] [ais_bench] [[32mINFO[0m] Cooldown 5s before launching task 20/20 (OpenICLApiInfervllm-api-stream-chat-bs100000/synthetic)
+[2026-11-03 12:10:06,222] [ais_bench] [[33mWARNING[0m] Failed to parse JSON from '/home/yangcheng/benchmark/output/sweep_b14/20261103_115020/status_tmp/tmp_vllm-api-stream-chat-bs100000_synthetic.json': Expecting value: line 1 column 1 (char 0). Clearing corrupted file and continuing.
+Monitoring tasks progress: 100%|██████████| 20/20 [20:12<00:00, 57.66s/it]Monitoring tasks progress: 100%|██████████| 20/20 [20:12<00:00, 60.65s/it]
+[2026-11-03 12:10:46,444] [ais_bench] [[32mINFO[0m] Inference tasks completed.
+[2026-11-03 12:10:46,462] [ais_bench] [[32mINFO[0m] Summarizing performance results...
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  7.21it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.61it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]
+/home/yangcheng/miniforge3/envs/ais_bench/lib/python3.10/site-packages/plotly/offline/offline.py:150: UserWarning: 
+Unrecognized config options supplied: ['showLink']
+  warnings.warn(
+[2026-11-03 12:10:49,396] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs1/synthetic_plot.html
+[2026-11-03 12:10:49,396] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs1/synthetic_plot.html
+[2026-11-03 12:10:49,400] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:10:49,401] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.59it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.08it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.65it/s]
+[2026-11-03 12:10:52,409] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs2/synthetic_plot.html
+[2026-11-03 12:10:52,410] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs2/synthetic_plot.html
+[2026-11-03 12:10:52,415] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:10:52,415] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  7.93it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  7.21it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.61it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]
+[2026-11-03 12:10:55,113] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs4/synthetic_plot.html
+[2026-11-03 12:10:55,114] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs4/synthetic_plot.html
+[2026-11-03 12:10:55,117] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:10:55,118] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  7.93it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  7.21it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.61it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.61it/s]
+[2026-11-03 12:10:57,714] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs8/synthetic_plot.html
+[2026-11-03 12:10:57,714] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs8/synthetic_plot.html
+[2026-11-03 12:10:57,735] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:10:57,735] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  7.18it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.59it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.58it/s]
+[2026-11-03 12:11:00,407] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs16/synthetic_plot.html
+[2026-11-03 12:11:00,408] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs16/synthetic_plot.html
+[2026-11-03 12:11:00,412] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:00,412] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.27it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.94it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.65it/s]
+[2026-11-03 12:11:03,604] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs32/synthetic_plot.html
+[2026-11-03 12:11:03,604] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs32/synthetic_plot.html
+[2026-11-03 12:11:03,608] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:03,608] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.64it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.27it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.94it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.65it/s]
+[2026-11-03 12:11:06,833] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs64/synthetic_plot.html
+[2026-11-03 12:11:06,833] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs64/synthetic_plot.html
+[2026-11-03 12:11:06,837] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:06,838] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  7.20it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.60it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.09it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]
+[2026-11-03 12:11:09,751] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs128/synthetic_plot.html
+[2026-11-03 12:11:09,752] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs128/synthetic_plot.html
+[2026-11-03 12:11:09,756] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:09,756] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.27it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.94it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.94it/s]
+[2026-11-03 12:11:12,920] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs256/synthetic_plot.html
+[2026-11-03 12:11:12,920] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs256/synthetic_plot.html
+[2026-11-03 12:11:12,924] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:12,925] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.27it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.94it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.39it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.39it/s]
+[2026-11-03 12:11:16,238] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs512/synthetic_plot.html
+[2026-11-03 12:11:16,239] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs512/synthetic_plot.html
+[2026-11-03 12:11:16,243] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:16,243] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:  38%|███▊      | 3/8 [00:01<00:02,  2.47it/s]Calculating performance details:  38%|███▊      | 3/8 [00:01<00:02,  2.28it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.27it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.94it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.40it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.39it/s]
+[2026-11-03 12:11:19,672] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs1024/synthetic_plot.html
+[2026-11-03 12:11:19,672] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs1024/synthetic_plot.html
+[2026-11-03 12:11:19,676] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:19,676] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:  25%|██▌       | 2/8 [00:01<00:03,  1.98it/s]Calculating performance details:  50%|█████     | 4/8 [00:01<00:01,  3.60it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.60it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.28it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.28it/s]
+[2026-11-03 12:11:22,835] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs2048/synthetic_plot.html
+[2026-11-03 12:11:22,836] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs2048/synthetic_plot.html
+[2026-11-03 12:11:22,839] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:22,840] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:  12%|█▎        | 1/8 [00:00<00:06,  1.10it/s]Calculating performance details:  62%|██████▎   | 5/8 [00:01<00:00,  4.94it/s]Calculating performance details:  75%|███████▌  | 6/8 [00:01<00:00,  5.39it/s]Calculating performance details:  88%|████████▊ | 7/8 [00:01<00:00,  5.77it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.09it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.65it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.28it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]
+[2026-11-03 12:11:26,138] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs4096/synthetic_plot.html
+[2026-11-03 12:11:26,138] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs4096/synthetic_plot.html
+[2026-11-03 12:11:26,142] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:26,143] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:01<?, ?it/s]Calculating performance details:  25%|██▌       | 2/8 [00:01<00:03,  1.80it/s]Calculating performance details:  88%|████████▊ | 7/8 [00:01<00:00,  5.78it/s]Calculating performance details:  88%|████████▊ | 7/8 [00:01<00:00,  5.34it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.29it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.96it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.67it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.67it/s]
+[2026-11-03 12:11:29,489] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs8192/synthetic_plot.html
+[2026-11-03 12:11:29,489] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs8192/synthetic_plot.html
+[2026-11-03 12:11:29,493] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:29,493] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:  25%|██▌       | 2/8 [00:01<00:03,  1.98it/s]Calculating performance details:  50%|█████     | 4/8 [00:01<00:01,  3.60it/s]Calculating performance details:  62%|██████▎   | 5/8 [00:01<00:00,  4.13it/s]Calculating performance details:  88%|████████▊ | 7/8 [00:01<00:00,  5.34it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.29it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.96it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.67it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.41it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.41it/s]
+[2026-11-03 12:11:32,925] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs16384/synthetic_plot.html
+[2026-11-03 12:11:32,925] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs16384/synthetic_plot.html
+[2026-11-03 12:11:32,929] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:32,929] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:  12%|█▎        | 1/8 [00:00<00:05,  1.24it/s]Calculating performance details:  25%|██▌       | 2/8 [00:00<00:02,  2.20it/s]Calculating performance details:  25%|██▌       | 2/8 [00:01<00:03,  1.98it/s]Calculating performance details:  62%|██████▎   | 5/8 [00:01<00:00,  4.50it/s]Calculating performance details:  88%|████████▊ | 7/8 [00:01<00:00,  5.78it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.29it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.29it/s]
+[2026-11-03 12:11:36,021] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs32768/synthetic_plot.html
+[2026-11-03 12:11:36,021] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs32768/synthetic_plot.html
+[2026-11-03 12:11:36,025] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:36,025] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:  12%|█▎        | 1/8 [00:00<00:06,  1.10it/s]Calculating performance details:  38%|███▊      | 3/8 [00:01<00:01,  2.97it/s]Calculating performance details:  62%|██████▎   | 5/8 [00:01<00:00,  4.50it/s]Calculating performance details:  88%|████████▊ | 7/8 [00:01<00:00,  5.78it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.28it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]
+[2026-11-03 12:11:39,230] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs65536/synthetic_plot.html
+[2026-11-03 12:11:39,231] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs65536/synthetic_plot.html
+[2026-11-03 12:11:39,234] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:39,234] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:  12%|█▎        | 1/8 [00:00<00:05,  1.24it/s]Calculating performance details:  50%|█████     | 4/8 [00:00<00:00,  4.40it/s]Calculating performance details:  62%|██████▎   | 5/8 [00:01<00:00,  4.95it/s]Calculating performance details:  75%|███████▌  | 6/8 [00:01<00:00,  5.41it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.60it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.28it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]
+[2026-11-03 12:11:42,440] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs80000/synthetic_plot.html
+[2026-11-03 12:11:42,441] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs80000/synthetic_plot.html
+[2026-11-03 12:11:42,444] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:42,444] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:  25%|██▌       | 2/8 [00:00<00:02,  2.20it/s]Calculating performance details:  50%|█████     | 4/8 [00:01<00:01,  3.96it/s]Calculating performance details:  88%|████████▊ | 7/8 [00:01<00:00,  6.31it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.61it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.28it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]
+[2026-11-03 12:11:45,660] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs90000/synthetic_plot.html
+[2026-11-03 12:11:45,660] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs90000/synthetic_plot.html
+[2026-11-03 12:11:45,664] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:45,664] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/8 [00:00<?, ?it/s]Calculating performance details:  38%|███▊      | 3/8 [00:00<00:01,  3.30it/s]Calculating performance details:  62%|██████▎   | 5/8 [00:01<00:00,  4.95it/s]Calculating performance details:  75%|███████▌  | 6/8 [00:01<00:00,  5.40it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.60it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.66it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  5.28it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]Calculating performance details: 100%|██████████| 8/8 [00:01<00:00,  4.95it/s]
+[2026-11-03 12:11:48,901] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs100000/synthetic_plot.html
+[2026-11-03 12:11:48,901] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs100000/synthetic_plot.html
+[2026-11-03 12:11:48,905] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
+[2026-11-03 12:11:48,905] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
+[2026-11-03 12:11:48,905] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,914] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,914] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,914] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,915] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,922] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,923] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,923] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,923] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,931] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,931] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,931] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,932] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,939] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,940] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,940] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,940] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,948] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,948] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,948] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,949] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,956] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,957] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,957] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,957] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,965] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,965] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,965] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,966] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,973] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,973] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,974] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,974] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,982] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,982] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,982] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,983] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,990] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,990] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,990] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:48,991] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:48,999] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:48,999] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:48,999] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,000] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:49,007] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:49,007] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:49,008] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,008] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:49,015] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:49,016] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:49,016] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,016] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:49,024] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:49,024] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:49,024] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,025] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:49,032] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:49,032] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:49,033] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,033] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:49,040] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:49,041] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:49,041] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,041] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:49,049] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:49,049] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:49,049] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,050] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:49,057] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:49,057] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:49,057] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,058] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:49,065] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:49,066] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:49,066] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,066] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
+[2026-11-03 12:11:49,074] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
+[2026-11-03 12:11:49,074] [ais_bench] [[32mINFO[0m] Adding units to metrics...
+[2026-11-03 12:11:49,074] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
+[2026-11-03 12:11:49,079] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs1/synthetic]: 
+╒══════════════════════════╤═════════╤═══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average           │ Min               │ Max               │ Median            │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪═══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 12822.2 ms        │ 12737.6 ms        │ 12922.3 ms        │ 12826.3 ms        │ 12872.7 ms        │ 12892.0 ms        │ 12919.2 ms        │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 433.9 ms          │ 349.6 ms          │ 543.3 ms          │ 431.4 ms          │ 493.0 ms          │ 508.1 ms          │ 539.8 ms          │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 24.2 ms           │ 24.2 ms           │ 24.3 ms           │ 24.2 ms           │ 24.3 ms           │ 24.3 ms           │ 24.3 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 24.1 ms           │ 0.1 ms            │ 32.8 ms           │ 24.2 ms           │ 24.4 ms           │ 24.7 ms           │ 26.1 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1141.25           │ 1121.0            │ 1151.0            │ 1144.5            │ 1148.0            │ 1148.9            │ 1150.79           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 512.0             │ 512.0             │ 512.0             │ 512.0             │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 39.9316 token/s   │ 39.6215 token/s   │ 40.1958 token/s   │ 39.9179 token/s   │ 40.1251 token/s   │ 40.1616 token/s   │ 40.1924 token/s   │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 2691.7141 token/s │ 2113.1266 token/s │ 3269.1548 token/s │ 2626.6874 token/s │ 3105.3075 token/s │ 3180.0208 token/s │ 3260.2414 token/s │  8  │
+╘══════════════════════════╧═════════╧═══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,086] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs1.
+[2026-11-03 12:11:49,087] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs2/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 102586.9121 ms   │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 0.9999           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 1                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.078 req/s      │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9130             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 4096             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 88.9977 token/s  │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 39.9271 token/s  │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 128.9248 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤═══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average           │ Min               │ Max               │ Median            │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪═══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 11283.5 ms        │ 6095.5 ms         │ 14205.0 ms        │ 13414.6 ms        │ 13890.4 ms        │ 14019.4 ms        │ 14186.5 ms        │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 504.9 ms          │ 375.4 ms          │ 755.6 ms          │ 445.9 ms          │ 536.7 ms          │ 730.5 ms          │ 753.1 ms          │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 26.2 ms           │ 24.6 ms           │ 27.3 ms           │ 26.3 ms           │ 26.8 ms           │ 27.1 ms           │ 27.2 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 26.0 ms           │ 0.1 ms            │ 406.6 ms          │ 25.6 ms           │ 25.8 ms           │ 26.1 ms           │ 29.1 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1141.375          │ 1117.0            │ 1179.0            │ 1139.5            │ 1144.5            │ 1155.9            │ 1176.69           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 413.75            │ 209.0             │ 512.0             │ 512.0             │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 36.3567 token/s   │ 34.2875 token/s   │ 39.4047 token/s   │ 36.3865 token/s   │ 36.9293 token/s   │ 37.7253 token/s   │ 39.2368 token/s   │  8  │
+├──────────────────────────┼─────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 2404.6005 token/s │ 1495.4518 token/s │ 3052.6256 token/s │ 2526.8099 token/s │ 2733.1642 token/s │ 2943.8453 token/s │ 3041.7476 token/s │  8  │
+╘══════════════════════════╧═════════╧═══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,090] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs2.
+[2026-11-03 12:11:49,090] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs4/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 49842.3658 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 1.8111           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 2                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.1605 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9131             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3310             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 183.1976 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 66.4094 token/s  │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 249.6069 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤═══════════════════╤══════════════════╤═════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average           │ Min              │ Max             │ Median            │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪═══════════════════╪══════════════════╪═════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 14463.6 ms        │ 6964.0 ms        │ 15787.0 ms      │ 15505.8 ms        │ 15602.7 ms        │ 15658.6 ms        │ 15774.1 ms        │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 989.4 ms          │ 381.7 ms         │ 1525.3 ms       │ 1037.6 ms         │ 1324.4 ms         │ 1451.0 ms         │ 1517.8 ms         │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 28.4 ms           │ 27.2 ms          │ 29.6 ms         │ 28.3 ms           │ 28.9 ms           │ 29.4 ms           │ 29.6 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 28.4 ms           │ 0.1 ms           │ 509.6 ms        │ 27.1 ms           │ 27.3 ms           │ 27.6 ms           │ 30.7 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1150.0            │ 1135.0           │ 1165.0          │ 1153.0            │ 1156.25           │ 1159.4            │ 1164.44           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 473.625           │ 205.0            │ 512.0           │ 512.0             │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 32.5203 token/s   │ 29.437 token/s   │ 33.3613 token/s │ 32.8159 token/s   │ 33.2346 token/s   │ 33.2915 token/s   │ 33.3543 token/s   │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 1469.2004 token/s │ 746.0991 token/s │ 3028.38 token/s │ 1117.4409 token/s │ 1751.7639 token/s │ 2692.5559 token/s │ 2994.7976 token/s │  8  │
+╘══════════════════════════╧═════════╧═══════════════════╧══════════════════╧═════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,094] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs4.
+[2026-11-03 12:11:49,094] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs8/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 31026.503 ms     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 3.7294           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 4                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.2578 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9200             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3789             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 296.5207 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 122.1214 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 418.6421 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min              │ Max               │ Median           │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 16335.7 ms       │ 8721.9 ms        │ 18403.9 ms        │ 18337.2 ms       │ 18372.9 ms        │ 18391.7 ms        │ 18402.7 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1793.0 ms        │ 388.2 ms         │ 3172.3 ms         │ 1797.3 ms        │ 2485.6 ms         │ 2896.1 ms         │ 3144.7 ms         │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 33.8 ms          │ 29.8 ms          │ 43.6 ms           │ 32.4 ms          │ 34.7 ms           │ 38.5 ms           │ 43.1 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 32.6 ms          │ 0.0 ms           │ 409.5 ms          │ 29.8 ms          │ 30.1 ms           │ 30.5 ms           │ 38.5 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1145.625         │ 1124.0           │ 1163.0            │ 1145.5           │ 1154.75           │ 1160.9            │ 1162.79           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 444.75           │ 192.0            │ 512.0             │ 512.0            │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 26.7768 token/s  │ 22.0135 token/s  │ 28.0069 token/s   │ 27.8603 token/s  │ 27.9134 token/s   │ 27.9582 token/s   │ 28.002 token/s    │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 976.4194 token/s │ 365.6613 token/s │ 2918.7643 token/s │ 651.9489 token/s │ 1056.6165 token/s │ 1846.8423 token/s │ 2811.5721 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,098] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs8.
+[2026-11-03 12:11:49,098] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs16/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18448.3428 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.0839           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4336 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9165             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3558             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 496.7926 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 192.8629 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 689.6554 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min              │ Max               │ Median           │ P75              │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 15700.8 ms       │ 9582.8 ms        │ 18625.3 ms        │ 18486.5 ms       │ 18565.2 ms       │ 18614.7 ms        │ 18624.2 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 2034.5 ms        │ 515.0 ms         │ 3486.5 ms         │ 2086.2 ms        │ 2728.2 ms        │ 3147.4 ms         │ 3452.6 ms         │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 33.6 ms          │ 29.6 ms          │ 39.5 ms           │ 33.4 ms          │ 34.6 ms          │ 36.4 ms           │ 39.2 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 32.9 ms          │ 0.1 ms           │ 511.7 ms          │ 29.7 ms          │ 30.1 ms          │ 30.6 ms           │ 38.3 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1158.125         │ 1130.0           │ 1178.0            │ 1157.0           │ 1169.25          │ 1172.4            │ 1177.44           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 414.75           │ 208.0            │ 512.0             │ 512.0            │ 512.0            │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 25.8675 token/s  │ 21.7056 token/s  │ 27.7298 token/s   │ 27.5007 token/s  │ 27.6161 token/s  │ 27.6824 token/s   │ 27.7251 token/s   │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 807.2674 token/s │ 337.8708 token/s │ 2271.6359 token/s │ 558.3503 token/s │ 887.7659 token/s │ 1448.3053 token/s │ 2189.3029 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,101] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs16.
+[2026-11-03 12:11:49,101] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs32/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18670.3443 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 6.7276           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 16               │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4285 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9265             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3318             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 496.2415 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 177.715 token/s  │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 673.9565 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min              │ Max               │ Median           │ P75              │ P90               │ P99              │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪═════╡
+│ E2EL                     │ total   │ 16910.1 ms       │ 9503.0 ms        │ 18735.2 ms        │ 18630.3 ms       │ 18690.1 ms       │ 18723.1 ms        │ 18734.0 ms       │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ TTFT                     │ total   │ 1967.1 ms        │ 515.6 ms         │ 3513.3 ms         │ 1900.9 ms        │ 2742.8 ms        │ 3244.0 ms         │ 3486.3 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ TPOT                     │ total   │ 33.2 ms          │ 29.8 ms          │ 35.3 ms           │ 34.1 ms          │ 34.8 ms          │ 35.2 ms           │ 35.3 ms          │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ ITL                      │ total   │ 32.9 ms          │ 0.0 ms           │ 535.1 ms          │ 29.8 ms          │ 30.2 ms          │ 30.8 ms           │ 35.3 ms          │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ InputTokens              │ total   │ 1146.5           │ 1121.0           │ 1157.0            │ 1150.5           │ 1152.25          │ 1156.3            │ 1156.93          │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ OutputTokens             │ total   │ 452.75           │ 202.0            │ 512.0             │ 512.0            │ 512.0            │ 512.0             │ 512.0            │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 26.3844 token/s  │ 21.2564 token/s  │ 27.5694 token/s   │ 27.3806 token/s  │ 27.4745 token/s  │ 27.5191 token/s   │ 27.5644 token/s  │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 847.8302 token/s │ 327.6145 token/s │ 2232.1753 token/s │ 618.7205 token/s │ 996.4019 token/s │ 1573.8323 token/s │ 2166.341 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧═════╛
+[2026-11-03 12:11:49,105] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs32.
+[2026-11-03 12:11:49,105] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs64/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18784.251 ms     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.2018           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 32               │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4259 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9172             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3622             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 488.2814 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 192.8211 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 681.1025 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤═════════════════╤═══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min             │ Max               │ Median           │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪═════════════════╪═══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 16346.1 ms       │ 11410.2 ms      │ 18347.1 ms        │ 18254.2 ms       │ 18318.8 ms        │ 18336.9 ms        │ 18346.1 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1784.1 ms        │ 413.2 ms        │ 3129.8 ms         │ 1793.8 ms        │ 2460.0 ms         │ 2860.5 ms         │ 3102.9 ms         │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 33.1 ms          │ 29.8 ms         │ 39.0 ms           │ 32.9 ms          │ 34.3 ms           │ 36.1 ms           │ 38.7 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 32.5 ms          │ 0.0 ms          │ 399.3 ms          │ 29.9 ms          │ 30.1 ms           │ 30.9 ms           │ 37.4 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1140.75          │ 1122.0          │ 1160.0            │ 1144.5           │ 1149.5            │ 1153.7            │ 1159.37           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 446.375          │ 283.0           │ 512.0             │ 512.0            │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 27.1185 token/s  │ 24.8024 token/s │ 28.0789 token/s   │ 27.9174 token/s  │ 27.9718 token/s   │ 28.0361 token/s   │ 28.0746 token/s   │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 955.5774 token/s │ 358.485 token/s │ 2780.4931 token/s │ 646.4191 token/s │ 1040.9643 token/s │ 1796.8817 token/s │ 2682.1319 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧═════════════════╧═══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,109] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs64.
+[2026-11-03 12:11:49,109] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs128/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18398.1281 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.1077           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 64               │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4348 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9126             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3571             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 496.0287 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 194.0958 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 690.1246 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤═════════════════╤══════════════════╤══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min             │ Max              │ Median           │ P75              │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪═════════════════╪══════════════════╪══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 17187.2 ms       │ 12731.1 ms      │ 18394.8 ms       │ 18310.1 ms       │ 18349.6 ms       │ 18382.6 ms        │ 18393.5 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1827.0 ms        │ 506.2 ms        │ 3139.7 ms        │ 1827.5 ms        │ 2476.0 ms        │ 2875.6 ms         │ 3113.3 ms         │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 32.7 ms          │ 29.9 ms         │ 37.5 ms          │ 32.3 ms          │ 33.5 ms          │ 35.1 ms           │ 37.3 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 32.4 ms          │ 0.0 ms          │ 388.9 ms         │ 29.9 ms          │ 30.2 ms          │ 31.0 ms           │ 34.7 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1146.5           │ 1130.0          │ 1164.0           │ 1144.0           │ 1154.0           │ 1159.1            │ 1163.51           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 473.625          │ 327.0           │ 512.0            │ 512.0            │ 512.0            │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 27.458 token/s   │ 25.6851 token/s │ 28.0146 token/s  │ 27.8885 token/s  │ 27.9552 token/s  │ 27.9888 token/s   │ 28.012 token/s    │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 875.0996 token/s │ 364.042 token/s │ 2299.591 token/s │ 626.3121 token/s │ 995.8768 token/s │ 1592.8948 token/s │ 2228.9214 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧═════════════════╧══════════════════╧══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,112] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs128.
+[2026-11-03 12:11:49,113] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs256/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18443.1278 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.4552           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 128              │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4338 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9172             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3789             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 497.3126 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 205.4424 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 702.755 token/s  │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤═══════════════════╤══════════════════╤═══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average           │ Min              │ Max               │ Median           │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪═══════════════════╪══════════════════╪═══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 15354.7 ms        │ 8843.2 ms        │ 18433.6 ms        │ 18317.2 ms       │ 18365.5 ms        │ 18396.0 ms        │ 18429.9 ms        │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1849.0 ms         │ 365.0 ms         │ 3322.9 ms         │ 1849.4 ms        │ 2556.3 ms         │ 3056.7 ms         │ 3296.3 ms         │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 33.4 ms           │ 29.8 ms          │ 36.6 ms           │ 33.9 ms          │ 34.6 ms           │ 35.5 ms           │ 36.5 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 33.0 ms           │ 0.0 ms           │ 520.9 ms          │ 29.6 ms          │ 30.0 ms           │ 30.6 ms           │ 35.7 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1149.875          │ 1136.0           │ 1164.0            │ 1153.5           │ 1156.0            │ 1158.4            │ 1163.44           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 408.75            │ 187.0            │ 512.0             │ 512.0            │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 25.8747 token/s   │ 21.1461 token/s  │ 27.9867 token/s   │ 27.816 token/s   │ 27.8935 token/s   │ 27.938 token/s    │ 27.9819 token/s   │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 1004.5897 token/s │ 342.4715 token/s │ 3166.8472 token/s │ 632.9664 token/s │ 1047.9981 token/s │ 1999.8892 token/s │ 3050.1514 token/s │  8  │
+╘══════════════════════════╧═════════╧═══════════════════╧══════════════════╧═══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,116] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs256.
+[2026-11-03 12:11:49,116] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs512/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18471.8103 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 6.65             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 256              │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4331 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9199             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3270             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 498.0021 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 177.0265 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 675.0286 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤═══════════════════╤══════════════════╤═══════════════════╤══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average           │ Min              │ Max               │ Median           │ P75              │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪═══════════════════╪══════════════════╪═══════════════════╪══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 15719.1 ms        │ 10674.5 ms       │ 18257.3 ms        │ 18179.8 ms       │ 18235.3 ms       │ 18245.7 ms        │ 18256.1 ms        │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1703.7 ms         │ 361.7 ms         │ 3090.3 ms         │ 1648.3 ms        │ 2417.1 ms        │ 2821.8 ms         │ 3063.5 ms         │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 33.2 ms           │ 29.7 ms          │ 36.6 ms           │ 33.1 ms          │ 34.8 ms          │ 35.3 ms           │ 36.5 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 32.7 ms           │ 0.1 ms           │ 516.8 ms          │ 29.8 ms          │ 30.0 ms          │ 30.3 ms           │ 34.1 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1148.25           │ 1110.0           │ 1169.0            │ 1149.0           │ 1155.75          │ 1163.4            │ 1168.44           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 427.125           │ 256.0            │ 512.0             │ 512.0            │ 512.0            │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 26.8081 token/s   │ 23.9824 token/s  │ 28.2146 token/s   │ 28.0563 token/s  │ 28.0881 token/s  │ 28.1426 token/s   │ 28.2074 token/s   │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 1057.7187 token/s │ 373.4257 token/s │ 3209.9754 token/s │ 690.5362 token/s │ 1164.064 token/s │ 2033.4363 token/s │ 3092.3214 token/s │  8  │
+╘══════════════════════════╧═════════╧═══════════════════╧══════════════════╧═══════════════════╧══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,120] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs512.
+[2026-11-03 12:11:49,120] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs1024/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18353.4498 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 6.8517           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 512              │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4359 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9186             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3417             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 500.5054 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 186.1775 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 686.6829 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤═══════════════════╤══════════════════╤═══════════════════╤═════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average           │ Min              │ Max               │ Median          │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪═══════════════════╪══════════════════╪═══════════════════╪═════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 17721.7 ms        │ 14026.4 ms       │ 18303.1 ms        │ 18243.0 ms      │ 18272.2 ms        │ 18290.8 ms        │ 18301.9 ms        │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1694.4 ms         │ 370.4 ms         │ 3024.9 ms         │ 1674.0 ms       │ 2344.5 ms         │ 2751.7 ms         │ 2997.6 ms         │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 32.5 ms           │ 29.9 ms          │ 34.8 ms           │ 32.9 ms         │ 33.6 ms           │ 34.4 ms           │ 34.8 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 32.4 ms           │ 0.0 ms           │ 396.4 ms          │ 29.9 ms         │ 30.1 ms           │ 30.6 ms           │ 33.7 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1140.5            │ 1127.0           │ 1154.0            │ 1141.0          │ 1151.0            │ 1151.9            │ 1153.79           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 494.25            │ 370.0            │ 512.0             │ 512.0           │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 27.846 token/s    │ 26.3789 token/s  │ 28.167 token/s    │ 28.0407 token/s │ 28.0804 token/s   │ 28.1126 token/s   │ 28.1616 token/s   │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼─────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 1031.0775 token/s │ 380.5058 token/s │ 3083.0253 token/s │ 693.79 token/s  │ 1104.0929 token/s │ 1969.5581 token/s │ 2971.6786 token/s │  8  │
+╘══════════════════════════╧═════════╧═══════════════════╧══════════════════╧═══════════════════╧═════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,123] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs1024.
+[2026-11-03 12:11:49,123] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs2048/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18394.4883 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.7074           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 1024             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4349 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9124             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3954             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 496.0181 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 214.9557 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 710.9738 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤═══════════════════╤══════════════════╤═══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average           │ Min              │ Max               │ Median           │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪═══════════════════╪══════════════════╪═══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 16564.2 ms        │ 8422.7 ms        │ 18395.6 ms        │ 18369.2 ms       │ 18380.2 ms        │ 18393.8 ms        │ 18395.4 ms        │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1793.6 ms         │ 361.4 ms         │ 3198.3 ms         │ 1809.6 ms        │ 2552.5 ms         │ 2923.8 ms         │ 3170.8 ms         │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 33.7 ms           │ 29.9 ms          │ 45.0 ms           │ 32.4 ms          │ 33.9 ms           │ 37.6 ms           │ 44.3 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 32.7 ms           │ 0.1 ms           │ 519.0 ms          │ 29.8 ms          │ 30.1 ms           │ 30.5 ms           │ 34.0 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1150.0            │ 1134.0           │ 1160.0            │ 1151.5           │ 1156.0            │ 1159.3            │ 1159.93           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 451.125           │ 180.0            │ 512.0             │ 512.0            │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 26.7933 token/s   │ 21.3707 token/s  │ 27.9141 token/s   │ 27.8496 token/s  │ 27.8678 token/s   │ 27.8921 token/s   │ 27.9119 token/s   │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 1023.8222 token/s │ 357.3817 token/s │ 3137.9097 token/s │ 641.7729 token/s │ 1142.4455 token/s │ 1998.9916 token/s │ 3024.0179 token/s │  8  │
+╘══════════════════════════╧═════════╧═══════════════════╧══════════════════╧═══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,127] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs2048.
+[2026-11-03 12:11:49,127] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs4096/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18476.5346 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.172            │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 2048             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.433 req/s      │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9200             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3609             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 497.9289 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 195.3288 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 693.2577 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤══════════════════╤══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min              │ Max               │ Median           │ P75              │ P90              │ P99               │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪══════════════════╪══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 17524.2 ms       │ 8989.7 ms        │ 18797.3 ms        │ 18749.9 ms       │ 18757.9 ms       │ 18781.0 ms       │ 18795.6 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1953.3 ms        │ 369.3 ms         │ 3536.0 ms         │ 1959.0 ms        │ 2725.8 ms        │ 3171.6 ms        │ 3499.6 ms         │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 34.0 ms          │ 29.9 ms          │ 43.8 ms           │ 32.9 ms          │ 34.6 ms          │ 38.2 ms          │ 43.2 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 33.0 ms          │ 0.1 ms           │ 521.0 ms          │ 29.9 ms          │ 30.1 ms          │ 30.7 ms          │ 34.9 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1144.5           │ 1116.0           │ 1159.0            │ 1148.5           │ 1149.25          │ 1152.7           │ 1158.37           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 471.25           │ 186.0            │ 512.0             │ 512.0            │ 512.0            │ 512.0            │ 512.0             │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 26.4881 token/s  │ 20.6903 token/s  │ 27.4431 token/s   │ 27.3033 token/s  │ 27.3188 token/s  │ 27.3744 token/s  │ 27.4362 token/s   │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼──────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 953.5852 token/s │ 323.5306 token/s │ 3138.0534 token/s │ 591.4757 token/s │ 983.6101 token/s │ 1841.555 token/s │ 3008.4035 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧══════════════════╧══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,130] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs4096.
+[2026-11-03 12:11:49,130] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs8192/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18875.7457 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.4272           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 4096             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4238 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9156             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3770             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 485.0669 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 199.7272 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 684.7941 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤═══════════════════╤══════════════════╤═══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average           │ Min              │ Max               │ Median           │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪═══════════════════╪══════════════════╪═══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 17128.9 ms        │ 10169.3 ms       │ 18391.4 ms        │ 18326.9 ms       │ 18353.1 ms        │ 18376.8 ms        │ 18389.9 ms        │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1747.8 ms         │ 359.4 ms         │ 3147.0 ms         │ 1707.1 ms        │ 2527.1 ms         │ 2886.5 ms         │ 3120.9 ms         │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 33.1 ms           │ 29.8 ms          │ 38.3 ms           │ 32.6 ms          │ 34.5 ms           │ 36.0 ms           │ 38.0 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 32.6 ms           │ 0.1 ms           │ 509.8 ms          │ 29.9 ms          │ 30.1 ms           │ 30.4 ms           │ 36.5 ms           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1148.375          │ 1139.0           │ 1156.0            │ 1148.5           │ 1151.25           │ 1155.3            │ 1155.93           │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 471.25            │ 238.0            │ 512.0             │ 512.0            │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 27.2813 token/s   │ 23.4037 token/s  │ 28.0439 token/s   │ 27.8883 token/s  │ 27.9255 token/s   │ 27.9854 token/s   │ 28.0381 token/s   │  8  │
+├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 1049.5376 token/s │ 364.7965 token/s │ 3185.5599 token/s │ 683.9622 token/s │ 1174.0744 token/s │ 2033.3094 token/s │ 3070.3348 token/s │  8  │
+╘══════════════════════════╧═════════╧═══════════════════╧══════════════════╧═══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,134] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs8192.
+[2026-11-03 12:11:49,134] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs16384/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18471.0181 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.4187           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 8192             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4331 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9187             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3770             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 497.3738 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 204.1035 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 701.4773 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤═════════════════╤══════════════════╤═══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average         │ Min              │ Max               │ Median           │ P75               │ P90               │ P99              │  N  │
+╞══════════════════════════╪═════════╪═════════════════╪══════════════════╪═══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪══════════════════╪═════╡
+│ E2EL                     │ total   │ 16277.3 ms      │ 9572.3 ms        │ 18163.2 ms        │ 18075.5 ms       │ 18125.4 ms        │ 18146.4 ms        │ 18161.5 ms       │  8  │
+├──────────────────────────┼─────────┼─────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼─────┤
+│ TTFT                     │ total   │ 1687.3 ms       │ 372.7 ms         │ 2969.5 ms         │ 1708.1 ms        │ 2343.0 ms         │ 2724.3 ms         │ 2945.0 ms        │  8  │
+├──────────────────────────┼─────────┼─────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼─────┤
+│ TPOT                     │ total   │ 32.4 ms         │ 30.0 ms          │ 34.6 ms           │ 32.1 ms          │ 33.9 ms           │ 34.1 ms           │ 34.6 ms          │  8  │
+├──────────────────────────┼─────────┼─────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼─────┤
+│ ITL                      │ total   │ 32.4 ms         │ 0.1 ms           │ 427.4 ms          │ 29.8 ms          │ 30.0 ms           │ 30.3 ms           │ 33.0 ms          │  8  │
+├──────────────────────────┼─────────┼─────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼─────┤
+│ InputTokens              │ total   │ 1147.5          │ 1123.0           │ 1163.0            │ 1152.0           │ 1155.5            │ 1158.8            │ 1162.58          │  8  │
+├──────────────────────────┼─────────┼─────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼─────┤
+│ OutputTokens             │ total   │ 449.25          │ 221.0            │ 512.0             │ 512.0            │ 512.0             │ 512.0             │ 512.0            │  8  │
+├──────────────────────────┼─────────┼─────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 27.3026 token/s │ 23.0875 token/s  │ 28.3525 token/s   │ 28.2075 token/s  │ 28.2659 token/s   │ 28.3149 token/s   │ 28.3487 token/s  │  8  │
+├──────────────────────────┼─────────┼─────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 1041.79 token/s │ 386.9345 token/s │ 3098.6145 token/s │ 675.7031 token/s │ 1153.7285 token/s │ 1990.2991 token/s │ 2987.783 token/s │  8  │
+╘══════════════════════════╧═════════╧═════════════════╧══════════════════╧═══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧══════════════════╧═════╛
+[2026-11-03 12:11:49,137] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs16384.
+[2026-11-03 12:11:49,137] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs32768/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18238.7341 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.1397           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 16384            │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4386 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9180             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3594             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 503.3244 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 197.0531 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 700.3776 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min              │ Max               │ Median           │ P75               │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 16232.1 ms       │ 7822.2 ms        │ 18711.5 ms        │ 18641.6 ms       │ 18665.2 ms        │ 18699.2 ms        │ 18710.3 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1864.2 ms        │ 371.2 ms         │ 3260.5 ms         │ 1909.5 ms        │ 2568.3 ms         │ 2983.6 ms         │ 3232.8 ms         │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 33.7 ms          │ 30.2 ms          │ 35.6 ms           │ 34.4 ms          │ 35.5 ms           │ 35.6 ms           │ 35.6 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 33.2 ms          │ 0.1 ms           │ 554.3 ms          │ 29.8 ms          │ 30.6 ms           │ 32.4 ms           │ 45.5 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1149.875         │ 1126.0           │ 1180.0            │ 1145.5           │ 1165.75           │ 1177.9            │ 1179.79           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 431.25           │ 152.0            │ 512.0             │ 512.0            │ 512.0             │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 25.808 token/s   │ 19.4318 token/s  │ 27.5666 token/s   │ 27.4167 token/s  │ 27.4564 token/s   │ 27.5084 token/s   │ 27.5607 token/s   │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 990.7294 token/s │ 345.3451 token/s │ 3178.8103 token/s │ 603.2811 token/s │ 1021.8433 token/s │ 1971.5696 token/s │ 3058.0862 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,141] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs32768.
+[2026-11-03 12:11:49,141] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs65536/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18785.0475 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 6.9128           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 32768            │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4259 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9199             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3450             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 489.698 token/s  │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 183.6567 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 673.3547 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤═════════════════╤═══════════════════╤══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min             │ Max               │ Median           │ P75              │ P90               │ P99               │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪═════════════════╪═══════════════════╪══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 16563.4 ms       │ 10104.6 ms      │ 18846.0 ms        │ 18783.7 ms       │ 18812.2 ms       │ 18836.7 ms        │ 18845.1 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 2077.3 ms        │ 392.8 ms        │ 3646.9 ms         │ 2080.4 ms        │ 2922.5 ms        │ 3392.7 ms         │ 3621.5 ms         │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 34.3 ms          │ 29.7 ms         │ 42.3 ms           │ 32.7 ms          │ 36.1 ms          │ 40.8 ms           │ 42.1 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 33.1 ms          │ 0.1 ms          │ 554.2 ms          │ 29.9 ms          │ 30.1 ms          │ 30.8 ms           │ 35.5 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1160.25          │ 1144.0          │ 1173.0            │ 1161.0           │ 1169.25          │ 1170.9            │ 1172.79           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 436.5            │ 219.0           │ 512.0             │ 512.0            │ 512.0            │ 512.0             │ 512.0             │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 25.9068 token/s  │ 21.6732 token/s │ 27.28 token/s     │ 27.1772 token/s  │ 27.2285 token/s  │ 27.2488 token/s   │ 27.2768 token/s   │  8  │
+├──────────────────────────┼─────────┼──────────────────┼─────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 900.7962 token/s │ 315.613 token/s │ 2935.3106 token/s │ 563.9885 token/s │ 938.2519 token/s │ 1724.2677 token/s │ 2814.2064 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧═════════════════╧═══════════════════╧══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,144] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs65536.
+[2026-11-03 12:11:49,144] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs80000/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18925.9566 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.0014           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 65536            │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4227 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9282             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3492             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 490.4376 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 184.5085 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 674.9461 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤═════════════════╤══════════════════╤═══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min              │ Max               │ Median           │ P75             │ P90              │ P99               │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪═════════════════╪══════════════════╪═══════════════════╪═════╡
+│ E2EL                     │ total   │ 15392.8 ms       │ 8092.4 ms        │ 18485.5 ms        │ 18065.1 ms       │ 18437.4 ms      │ 18462.6 ms       │ 18483.2 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────────────────┼──────────────────┼───────────────────┼─────┤
+│ TTFT                     │ total   │ 1951.3 ms        │ 427.6 ms         │ 3360.4 ms         │ 1981.9 ms        │ 2634.9 ms       │ 3104.9 ms        │ 3334.9 ms         │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────────────────┼──────────────────┼───────────────────┼─────┤
+│ TPOT                     │ total   │ 34.0 ms          │ 29.6 ms          │ 40.0 ms           │ 33.0 ms          │ 35.6 ms         │ 39.6 ms          │ 39.9 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────────────────┼──────────────────┼───────────────────┼─────┤
+│ ITL                      │ total   │ 32.9 ms          │ 0.1 ms           │ 567.9 ms          │ 29.8 ms          │ 30.2 ms         │ 30.7 ms          │ 35.1 ms           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────────────────┼──────────────────┼───────────────────┼─────┤
+│ InputTokens              │ total   │ 1148.125         │ 1138.0           │ 1168.0            │ 1145.0           │ 1150.75         │ 1161.7           │ 1167.37           │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────────────────┼──────────────────┼───────────────────┼─────┤
+│ OutputTokens             │ total   │ 407.625          │ 160.0            │ 512.0             │ 498.0            │ 512.0           │ 512.0            │ 512.0             │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────────────────┼──────────────────┼───────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 25.8054 token/s  │ 19.7717 token/s  │ 27.8078 token/s   │ 27.507 token/s   │ 27.7542 token/s │ 27.7865 token/s  │ 27.8057 token/s   │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────────────────┼──────────────────┼───────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 890.4034 token/s │ 341.6242 token/s │ 2710.2188 token/s │ 580.0212 token/s │ 910.678 token/s │ 1710.443 token/s │ 2610.2412 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧═════════════════╧══════════════════╧═══════════════════╧═════╛
+[2026-11-03 12:11:49,148] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs80000.
+[2026-11-03 12:11:49,148] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs90000/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18559.5041 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 6.635            │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 80000            │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.431 req/s      │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9185             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3261             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 494.8947 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 175.7051 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 670.5998 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min              │ Max               │ Median           │ P75              │ P90               │ P99              │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪═════╡
+│ E2EL                     │ total   │ 15388.6 ms       │ 8771.1 ms        │ 18454.6 ms        │ 17853.3 ms       │ 18418.4 ms       │ 18440.4 ms        │ 18453.1 ms       │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ TTFT                     │ total   │ 2058.9 ms        │ 564.7 ms         │ 3397.1 ms         │ 2113.3 ms        │ 2752.3 ms        │ 3133.4 ms         │ 3370.7 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ TPOT                     │ total   │ 33.4 ms          │ 29.7 ms          │ 37.8 ms           │ 33.1 ms          │ 35.0 ms          │ 37.8 ms           │ 37.8 ms          │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ ITL                      │ total   │ 32.6 ms          │ 0.1 ms           │ 574.1 ms          │ 29.7 ms          │ 30.1 ms          │ 30.5 ms           │ 34.8 ms          │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ InputTokens              │ total   │ 1145.375         │ 1128.0           │ 1162.0            │ 1147.5           │ 1152.5           │ 1156.4            │ 1161.44          │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ OutputTokens             │ total   │ 407.5            │ 182.0            │ 512.0             │ 490.5            │ 512.0            │ 512.0             │ 512.0            │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 25.8293 token/s  │ 20.7499 token/s  │ 27.832 token/s    │ 27.4186 token/s  │ 27.7823 token/s  │ 27.814 token/s    │ 27.8302 token/s  │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 764.6243 token/s │ 342.0559 token/s │ 2043.7385 token/s │ 541.6889 token/s │ 823.2342 token/s │ 1389.2735 token/s │ 1978.292 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧═════╛
+[2026-11-03 12:11:49,151] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs90000.
+[2026-11-03 12:11:49,151] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat-bs100000/synthetic]: 
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18525.9146 ms    │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 6.6452           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 90000            │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4318 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9163             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3260             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 494.6045 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 175.9697 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 670.5742 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛
+╒══════════════════════════╤═════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤══════════════════╤═══════════════════╤══════════════════╤═════╕
+│ Performance Parameters   │ Stage   │ Average          │ Min              │ Max               │ Median           │ P75              │ P90               │ P99              │  N  │
+╞══════════════════════════╪═════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪══════════════════╪═══════════════════╪══════════════════╪═════╡
+│ E2EL                     │ total   │ 16937.3 ms       │ 10867.2 ms       │ 18535.7 ms        │ 18461.2 ms       │ 18496.2 ms       │ 18521.0 ms        │ 18534.3 ms       │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ TTFT                     │ total   │ 1903.3 ms        │ 393.3 ms         │ 3269.1 ms         │ 1961.8 ms        │ 2612.7 ms        │ 2998.1 ms         │ 3242.0 ms        │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ TPOT                     │ total   │ 32.8 ms          │ 29.9 ms          │ 35.2 ms           │ 33.1 ms          │ 34.3 ms          │ 34.7 ms           │ 35.2 ms          │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ ITL                      │ total   │ 32.6 ms          │ 0.1 ms           │ 568.8 ms          │ 29.9 ms          │ 30.5 ms          │ 31.8 ms           │ 34.6 ms          │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ InputTokens              │ total   │ 1146.25          │ 1127.0           │ 1171.0            │ 1147.0           │ 1151.25          │ 1161.9            │ 1170.09          │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ OutputTokens             │ total   │ 460.0            │ 256.0            │ 512.0             │ 512.0            │ 512.0            │ 512.0             │ 512.0            │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ OutputTokenThroughput    │ total   │ 26.9232 token/s  │ 23.5571 token/s  │ 27.8205 token/s   │ 27.6722 token/s  │ 27.7294 token/s  │ 27.7661 token/s   │ 27.815 token/s   │  8  │
+├──────────────────────────┼─────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼──────────────────┼───────────────────┼──────────────────┼─────┤
+│ PrefillTokenThroughput   │ total   │ 936.5652 token/s │ 350.2503 token/s │ 2921.7896 token/s │ 588.3688 token/s │ 969.3235 token/s │ 1826.9241 token/s │ 2812.303 token/s │  8  │
+╘══════════════════════════╧═════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧══════════════════╧═══════════════════╧══════════════════╧═════╛
+[2026-11-03 12:11:49,155] [ais_bench] [[32mINFO[0m] Performance Result files located in /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/performances/vllm-api-stream-chat-bs100000.
+[2026-11-03 12:11:49,177] [ais_bench] [[32mINFO[0m] Batch perf summary written to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/batch_perf_summary.csv
+[2026-11-03 12:11:55,143] [ais_bench] [[32mINFO[0m] Batch perf report written to /home/yangcheng/benchmark/output/sweep_b14/20261103_115020/batch_perf_report.html
+╒═════════════════════════╤═════════╤══════════════════╕
+│ Common Metric           │ Stage   │ Value            │
+╞═════════════════════════╪═════════╪══════════════════╡
+│ Benchmark Duration      │ total   │ 18615.429 ms     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Requests          │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Failed Requests         │ total   │ 0                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Success Requests        │ total   │ 8                │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Concurrency             │ total   │ 7.2788           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Max Concurrency         │ total   │ 100000           │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Request Throughput      │ total   │ 0.4298 req/s     │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Input Tokens      │ total   │ 9170             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Generated Tokens  │ total   │ 3680             │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Input Token Throughput  │ total   │ 492.6021 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Output Token Throughput │ total   │ 197.6855 token/s │
+├─────────────────────────┼─────────┼──────────────────┤
+│ Total Token Throughput  │ total   │ 690.2876 token/s │
+╘═════════════════════════╧═════════╧══════════════════╛

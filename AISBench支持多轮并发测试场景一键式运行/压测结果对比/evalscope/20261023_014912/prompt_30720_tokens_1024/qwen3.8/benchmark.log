@@ -1,0 +1,1058 @@
+2026-10-23 09:14:13 - evalscope - INFO: Starting benchmark with args: 
+2026-10-23 09:14:13 - evalscope - INFO: {
+    "model": "qwen3.8",
+    "model_id": "qwen3.8",
+    "attn_implementation": null,
+    "api": "openai",
+    "tokenizer_path": "/mnt/weight/Qwen3.8-27B-w8a8",
+    "port": 8877,
+    "url": "http://127.0.0.1:8000/v1/completions",
+    "headers": {},
+    "connect_timeout": null,
+    "read_timeout": 1800,
+    "total_timeout": 21600,
+    "api_key": null,
+    "no_test_connection": false,
+    "scenario": null,
+    "number": 1,
+    "parallel": 1,
+    "rate": -1.0,
+    "warmup_num": 128.0,
+    "enable_pd_metrics": false,
+    "open_loop": false,
+    "sleep_interval": 5,
+    "duration": null,
+    "sla_auto_tune": false,
+    "sla_variable": "parallel",
+    "sla_params": null,
+    "sla_num_runs": 3,
+    "sla_upper_bound": 65536,
+    "sla_lower_bound": 1,
+    "sla_fixed_parallel": null,
+    "sla_number_multiplier": null,
+    "db_commit_interval": 1000,
+    "queue_size_multiplier": 5,
+    "in_flight_task_multiplier": 2,
+    "num_workers": 0,
+    "log_every_n_query": 50,
+    "debug": false,
+    "enable_progress_tracker": false,
+    "visualizer": null,
+    "wandb_api_key": null,
+    "swanlab_api_key": null,
+    "swanlab_host": null,
+    "name": null,
+    "outputs_dir": "outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8",
+    "no_timestamp": true,
+    "max_prompt_length": 6144,
+    "min_prompt_length": 6144,
+    "prefix_length": 24576,
+    "prefix_count": 1,
+    "prompt": null,
+    "query_template": null,
+    "apply_chat_template": false,
+    "image_width": 224,
+    "image_height": 224,
+    "image_format": "RGB",
+    "image_num": 1,
+    "image_patch_size": 28,
+    "dataset": "random",
+    "dataset_path": null,
+    "data_source": null,
+    "dataset_offset": 0,
+    "dataset_args": null,
+    "frequency_penalty": null,
+    "repetition_penalty": null,
+    "logprobs": null,
+    "max_tokens": 1024,
+    "min_tokens": 1024,
+    "n_choices": null,
+    "seed": 0,
+    "stop": null,
+    "stop_token_ids": null,
+    "stream": true,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "extra_args": {
+        "ignore_eos": true
+    },
+    "tokenize_prompt": false,
+    "multi_turn": false,
+    "min_turns": 1,
+    "max_turns": null,
+    "multi_turn_args": null
+}
+2026-10-23 09:14:13 - evalscope - INFO: uvloop event loop policy installed (asyncio.sleep precision improved)
+2026-10-23 09:14:52 - evalscope - INFO: Test connection successful.
+2026-10-23 09:14:52 - evalscope - INFO: Warmup enabled: 128 warmup requests (total: 129, benchmark: 1)
+2026-10-23 09:14:54 - evalscope - INFO: Using 248060 allowed tokens out of 248077 total tokens (excluded 17 special/byte-fallback tokens)
+2026-10-23 09:14:54 - evalscope - INFO: Sampling input lengths from [6144, 6145)
+2026-10-23 09:15:24 - evalscope - INFO: Generating[requests]  65%| 84/129 [Elapsed: 00:30 < Remaining: 00:15,  2.82it/s]
+2026-10-23 09:15:40 - evalscope - INFO: Generating[requests]  99%| 128/129 [Elapsed: 00:46 < Remaining: 00:00,  2.62it/s]
+2026-10-23 09:15:40 - evalscope - INFO: Save the data base to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_1_number_1/benchmark_data.db
+2026-10-23 09:16:09 - evalscope - INFO: Processing[parallel_1_number_1] 100%| 1/1 [Elapsed: 00:28 < Remaining: 00:00, 28.81s/it]
+2026-10-23 09:16:09 - evalscope - INFO: 
+Benchmarking summary:
+┌──────────────────────────┬───────────┐
+│ Metric                   │     Value │
+├──────────────────────────┼───────────┤
+│ ── General ──            │           │
+│ Test Duration (s)        │      0.18 │
+│ Concurrency              │         1 │
+│ Request Rate (req/s)     │        -1 │
+│ Total / Success / Failed │ 1 / 0 / 1 │
+│ Req Throughput (req/s)   │         0 │
+│ ── Latency ──            │           │
+│ Avg Latency (s)          │        -1 │
+│ Avg TTFT (ms)            │     -1000 │
+│ Avg TPOT (ms)            │     -1000 │
+│ ── Tokens ──             │           │
+│ Avg Input Tokens         │        -1 │
+│ Avg Output Tokens        │        -1 │
+└──────────────────────────┴───────────┘
+2026-10-23 09:16:09 - evalscope - INFO: 
+Percentile results:
+┌────────────────┬───────┬──────┬──────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ Metric         │   min │   1% │   5% │   10% │   25% │   50% │   75% │   90% │   95% │   99% │   max │
+├────────────────┼───────┼──────┼──────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Latency (s)    │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TTFT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ ITL (ms)       │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TPOT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Input tokens   │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output tokens  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Total (tok/s)  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Decode (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+└────────────────┴───────┴──────┴──────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+2026-10-23 09:16:09 - evalscope - INFO: Save the summary to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_1_number_1
+2026-10-23 09:16:09 - evalscope - INFO: Sleeping for 5 seconds before the next run...
+2026-10-23 09:16:14 - evalscope - INFO: Running[perf]  12%| 1/8 [Elapsed: 02:01 < Remaining: 14:11, 121.65s/it]
+2026-10-23 09:16:14 - evalscope - INFO: Starting benchmark with args: 
+2026-10-23 09:16:14 - evalscope - INFO: {
+    "model": "qwen3.8",
+    "model_id": "qwen3.8",
+    "attn_implementation": null,
+    "api": "openai",
+    "tokenizer_path": "/mnt/weight/Qwen3.8-27B-w8a8",
+    "port": 8877,
+    "url": "http://127.0.0.1:8000/v1/completions",
+    "headers": {},
+    "connect_timeout": null,
+    "read_timeout": 1800,
+    "total_timeout": 21600,
+    "api_key": null,
+    "no_test_connection": false,
+    "scenario": null,
+    "number": 2,
+    "parallel": 2,
+    "rate": -1.0,
+    "warmup_num": 128.0,
+    "enable_pd_metrics": false,
+    "open_loop": false,
+    "sleep_interval": 5,
+    "duration": null,
+    "sla_auto_tune": false,
+    "sla_variable": "parallel",
+    "sla_params": null,
+    "sla_num_runs": 3,
+    "sla_upper_bound": 65536,
+    "sla_lower_bound": 1,
+    "sla_fixed_parallel": null,
+    "sla_number_multiplier": null,
+    "db_commit_interval": 1000,
+    "queue_size_multiplier": 5,
+    "in_flight_task_multiplier": 2,
+    "num_workers": 0,
+    "log_every_n_query": 50,
+    "debug": false,
+    "enable_progress_tracker": false,
+    "visualizer": null,
+    "wandb_api_key": null,
+    "swanlab_api_key": null,
+    "swanlab_host": null,
+    "name": null,
+    "outputs_dir": "outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8",
+    "no_timestamp": true,
+    "max_prompt_length": 6144,
+    "min_prompt_length": 6144,
+    "prefix_length": 24576,
+    "prefix_count": 1,
+    "prompt": null,
+    "query_template": null,
+    "apply_chat_template": false,
+    "image_width": 224,
+    "image_height": 224,
+    "image_format": "RGB",
+    "image_num": 1,
+    "image_patch_size": 28,
+    "dataset": "random",
+    "dataset_path": null,
+    "data_source": null,
+    "dataset_offset": 1,
+    "dataset_args": null,
+    "frequency_penalty": null,
+    "repetition_penalty": null,
+    "logprobs": null,
+    "max_tokens": 1024,
+    "min_tokens": 1024,
+    "n_choices": null,
+    "seed": 0,
+    "stop": null,
+    "stop_token_ids": null,
+    "stream": true,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "extra_args": {
+        "ignore_eos": true
+    },
+    "tokenize_prompt": false,
+    "multi_turn": false,
+    "min_turns": 1,
+    "max_turns": null,
+    "multi_turn_args": null
+}
+2026-10-23 09:16:49 - evalscope - INFO: Test connection successful.
+2026-10-23 09:16:49 - evalscope - INFO: Warmup enabled: 128 warmup requests (total: 130, benchmark: 2)
+2026-10-23 09:16:51 - evalscope - INFO: Using 248060 allowed tokens out of 248077 total tokens (excluded 17 special/byte-fallback tokens)
+2026-10-23 09:16:51 - evalscope - INFO: Sampling input lengths from [6144, 6145)
+2026-10-23 09:17:21 - evalscope - INFO: Generating[requests]  65%| 85/130 [Elapsed: 00:30 < Remaining: 00:15,  2.84it/s]
+2026-10-23 09:17:37 - evalscope - INFO: Generating[requests]  99%| 129/130 [Elapsed: 00:46 < Remaining: 00:00,  2.78it/s]
+2026-10-23 09:17:37 - evalscope - INFO: Save the data base to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_2_number_2/benchmark_data.db
+2026-10-23 09:18:04 - evalscope - INFO: Processing[parallel_2_number_2] 100%| 2/2 [Elapsed: 00:27 < Remaining: 00:00, 11.21s/it]
+2026-10-23 09:18:05 - evalscope - INFO: 
+Benchmarking summary:
+┌──────────────────────────┬───────────┐
+│ Metric                   │     Value │
+├──────────────────────────┼───────────┤
+│ ── General ──            │           │
+│ Test Duration (s)        │      0.62 │
+│ Concurrency              │         2 │
+│ Request Rate (req/s)     │        -1 │
+│ Total / Success / Failed │ 2 / 0 / 2 │
+│ Req Throughput (req/s)   │         0 │
+│ ── Latency ──            │           │
+│ Avg Latency (s)          │        -1 │
+│ Avg TTFT (ms)            │     -1000 │
+│ Avg TPOT (ms)            │     -1000 │
+│ ── Tokens ──             │           │
+│ Avg Input Tokens         │        -1 │
+│ Avg Output Tokens        │        -1 │
+└──────────────────────────┴───────────┘
+2026-10-23 09:18:05 - evalscope - INFO: 
+Percentile results:
+┌────────────────┬───────┬──────┬──────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ Metric         │   min │   1% │   5% │   10% │   25% │   50% │   75% │   90% │   95% │   99% │   max │
+├────────────────┼───────┼──────┼──────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Latency (s)    │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TTFT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ ITL (ms)       │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TPOT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Input tokens   │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output tokens  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Total (tok/s)  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Decode (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+└────────────────┴───────┴──────┴──────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+2026-10-23 09:18:05 - evalscope - INFO: Save the summary to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_2_number_2
+2026-10-23 09:18:05 - evalscope - INFO: Sleeping for 5 seconds before the next run...
+2026-10-23 09:18:10 - evalscope - INFO: Running[perf]  25%| 2/8 [Elapsed: 03:57 < Remaining: 11:47, 117.98s/it]
+2026-10-23 09:18:10 - evalscope - INFO: Starting benchmark with args: 
+2026-10-23 09:18:10 - evalscope - INFO: {
+    "model": "qwen3.8",
+    "model_id": "qwen3.8",
+    "attn_implementation": null,
+    "api": "openai",
+    "tokenizer_path": "/mnt/weight/Qwen3.8-27B-w8a8",
+    "port": 8877,
+    "url": "http://127.0.0.1:8000/v1/completions",
+    "headers": {},
+    "connect_timeout": null,
+    "read_timeout": 1800,
+    "total_timeout": 21600,
+    "api_key": null,
+    "no_test_connection": false,
+    "scenario": null,
+    "number": 4,
+    "parallel": 4,
+    "rate": -1.0,
+    "warmup_num": 128.0,
+    "enable_pd_metrics": false,
+    "open_loop": false,
+    "sleep_interval": 5,
+    "duration": null,
+    "sla_auto_tune": false,
+    "sla_variable": "parallel",
+    "sla_params": null,
+    "sla_num_runs": 3,
+    "sla_upper_bound": 65536,
+    "sla_lower_bound": 1,
+    "sla_fixed_parallel": null,
+    "sla_number_multiplier": null,
+    "db_commit_interval": 1000,
+    "queue_size_multiplier": 5,
+    "in_flight_task_multiplier": 2,
+    "num_workers": 0,
+    "log_every_n_query": 50,
+    "debug": false,
+    "enable_progress_tracker": false,
+    "visualizer": null,
+    "wandb_api_key": null,
+    "swanlab_api_key": null,
+    "swanlab_host": null,
+    "name": null,
+    "outputs_dir": "outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8",
+    "no_timestamp": true,
+    "max_prompt_length": 6144,
+    "min_prompt_length": 6144,
+    "prefix_length": 24576,
+    "prefix_count": 1,
+    "prompt": null,
+    "query_template": null,
+    "apply_chat_template": false,
+    "image_width": 224,
+    "image_height": 224,
+    "image_format": "RGB",
+    "image_num": 1,
+    "image_patch_size": 28,
+    "dataset": "random",
+    "dataset_path": null,
+    "data_source": null,
+    "dataset_offset": 3,
+    "dataset_args": null,
+    "frequency_penalty": null,
+    "repetition_penalty": null,
+    "logprobs": null,
+    "max_tokens": 1024,
+    "min_tokens": 1024,
+    "n_choices": null,
+    "seed": 0,
+    "stop": null,
+    "stop_token_ids": null,
+    "stream": true,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "extra_args": {
+        "ignore_eos": true
+    },
+    "tokenize_prompt": false,
+    "multi_turn": false,
+    "min_turns": 1,
+    "max_turns": null,
+    "multi_turn_args": null
+}
+2026-10-23 09:18:45 - evalscope - INFO: Test connection successful.
+2026-10-23 09:18:45 - evalscope - INFO: Warmup enabled: 128 warmup requests (total: 132, benchmark: 4)
+2026-10-23 09:18:46 - evalscope - INFO: Using 248060 allowed tokens out of 248077 total tokens (excluded 17 special/byte-fallback tokens)
+2026-10-23 09:18:46 - evalscope - INFO: Sampling input lengths from [6144, 6145)
+2026-10-23 09:19:16 - evalscope - INFO: Generating[requests]  64%| 85/132 [Elapsed: 00:30 < Remaining: 00:16,  2.89it/s]
+2026-10-23 09:19:33 - evalscope - INFO: Generating[requests]  99%| 131/132 [Elapsed: 00:46 < Remaining: 00:00,  2.73it/s]
+2026-10-23 09:19:33 - evalscope - INFO: Save the data base to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_4_number_4/benchmark_data.db
+2026-10-23 09:20:01 - evalscope - INFO: Processing[parallel_4_number_4] 100%| 4/4 [Elapsed: 00:27 < Remaining: 00:00,  3.83s/it]
+2026-10-23 09:20:01 - evalscope - INFO: 
+Benchmarking summary:
+┌──────────────────────────┬───────────┐
+│ Metric                   │     Value │
+├──────────────────────────┼───────────┤
+│ ── General ──            │           │
+│ Test Duration (s)        │      1.53 │
+│ Concurrency              │         4 │
+│ Request Rate (req/s)     │        -1 │
+│ Total / Success / Failed │ 4 / 0 / 4 │
+│ Req Throughput (req/s)   │         0 │
+│ ── Latency ──            │           │
+│ Avg Latency (s)          │        -1 │
+│ Avg TTFT (ms)            │     -1000 │
+│ Avg TPOT (ms)            │     -1000 │
+│ ── Tokens ──             │           │
+│ Avg Input Tokens         │        -1 │
+│ Avg Output Tokens        │        -1 │
+└──────────────────────────┴───────────┘
+2026-10-23 09:20:01 - evalscope - INFO: 
+Percentile results:
+┌────────────────┬───────┬──────┬──────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ Metric         │   min │   1% │   5% │   10% │   25% │   50% │   75% │   90% │   95% │   99% │   max │
+├────────────────┼───────┼──────┼──────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Latency (s)    │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TTFT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ ITL (ms)       │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TPOT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Input tokens   │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output tokens  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Total (tok/s)  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Decode (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+└────────────────┴───────┴──────┴──────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+2026-10-23 09:20:01 - evalscope - INFO: Save the summary to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_4_number_4
+2026-10-23 09:20:01 - evalscope - INFO: Sleeping for 5 seconds before the next run...
+2026-10-23 09:20:06 - evalscope - INFO: Running[perf]  38%| 3/8 [Elapsed: 05:53 < Remaining: 09:46, 117.25s/it]
+2026-10-23 09:20:06 - evalscope - INFO: Starting benchmark with args: 
+2026-10-23 09:20:06 - evalscope - INFO: {
+    "model": "qwen3.8",
+    "model_id": "qwen3.8",
+    "attn_implementation": null,
+    "api": "openai",
+    "tokenizer_path": "/mnt/weight/Qwen3.8-27B-w8a8",
+    "port": 8877,
+    "url": "http://127.0.0.1:8000/v1/completions",
+    "headers": {},
+    "connect_timeout": null,
+    "read_timeout": 1800,
+    "total_timeout": 21600,
+    "api_key": null,
+    "no_test_connection": false,
+    "scenario": null,
+    "number": 8,
+    "parallel": 8,
+    "rate": -1.0,
+    "warmup_num": 128.0,
+    "enable_pd_metrics": false,
+    "open_loop": false,
+    "sleep_interval": 5,
+    "duration": null,
+    "sla_auto_tune": false,
+    "sla_variable": "parallel",
+    "sla_params": null,
+    "sla_num_runs": 3,
+    "sla_upper_bound": 65536,
+    "sla_lower_bound": 1,
+    "sla_fixed_parallel": null,
+    "sla_number_multiplier": null,
+    "db_commit_interval": 1000,
+    "queue_size_multiplier": 5,
+    "in_flight_task_multiplier": 2,
+    "num_workers": 0,
+    "log_every_n_query": 50,
+    "debug": false,
+    "enable_progress_tracker": false,
+    "visualizer": null,
+    "wandb_api_key": null,
+    "swanlab_api_key": null,
+    "swanlab_host": null,
+    "name": null,
+    "outputs_dir": "outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8",
+    "no_timestamp": true,
+    "max_prompt_length": 6144,
+    "min_prompt_length": 6144,
+    "prefix_length": 24576,
+    "prefix_count": 1,
+    "prompt": null,
+    "query_template": null,
+    "apply_chat_template": false,
+    "image_width": 224,
+    "image_height": 224,
+    "image_format": "RGB",
+    "image_num": 1,
+    "image_patch_size": 28,
+    "dataset": "random",
+    "dataset_path": null,
+    "data_source": null,
+    "dataset_offset": 7,
+    "dataset_args": null,
+    "frequency_penalty": null,
+    "repetition_penalty": null,
+    "logprobs": null,
+    "max_tokens": 1024,
+    "min_tokens": 1024,
+    "n_choices": null,
+    "seed": 0,
+    "stop": null,
+    "stop_token_ids": null,
+    "stream": true,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "extra_args": {
+        "ignore_eos": true
+    },
+    "tokenize_prompt": false,
+    "multi_turn": false,
+    "min_turns": 1,
+    "max_turns": null,
+    "multi_turn_args": null
+}
+2026-10-23 09:20:41 - evalscope - INFO: Test connection successful.
+2026-10-23 09:20:41 - evalscope - INFO: Warmup enabled: 128 warmup requests (total: 136, benchmark: 8)
+2026-10-23 09:20:42 - evalscope - INFO: Using 248060 allowed tokens out of 248077 total tokens (excluded 17 special/byte-fallback tokens)
+2026-10-23 09:20:42 - evalscope - INFO: Sampling input lengths from [6144, 6145)
+2026-10-23 09:21:12 - evalscope - INFO: Generating[requests]  61%| 83/136 [Elapsed: 00:30 < Remaining: 00:19,  2.78it/s]
+2026-10-23 09:21:32 - evalscope - INFO: Generating[requests]  99%| 135/136 [Elapsed: 00:50 < Remaining: 00:00,  2.26it/s]
+2026-10-23 09:21:33 - evalscope - INFO: Save the data base to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_8_number_8/benchmark_data.db
+2026-10-23 09:22:04 - evalscope - INFO: Processing[parallel_8_number_8] 100%| 8/8 [Elapsed: 00:31 < Remaining: 00:00,  1.02s/it]
+2026-10-23 09:22:04 - evalscope - INFO: 
+Benchmarking summary:
+┌──────────────────────────┬───────────┐
+│ Metric                   │     Value │
+├──────────────────────────┼───────────┤
+│ ── General ──            │           │
+│ Test Duration (s)        │      3.58 │
+│ Concurrency              │         8 │
+│ Request Rate (req/s)     │        -1 │
+│ Total / Success / Failed │ 8 / 0 / 8 │
+│ Req Throughput (req/s)   │         0 │
+│ ── Latency ──            │           │
+│ Avg Latency (s)          │        -1 │
+│ Avg TTFT (ms)            │     -1000 │
+│ Avg TPOT (ms)            │     -1000 │
+│ ── Tokens ──             │           │
+│ Avg Input Tokens         │        -1 │
+│ Avg Output Tokens        │        -1 │
+└──────────────────────────┴───────────┘
+2026-10-23 09:22:04 - evalscope - INFO: 
+Percentile results:
+┌────────────────┬───────┬──────┬──────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ Metric         │   min │   1% │   5% │   10% │   25% │   50% │   75% │   90% │   95% │   99% │   max │
+├────────────────┼───────┼──────┼──────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Latency (s)    │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TTFT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ ITL (ms)       │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TPOT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Input tokens   │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output tokens  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Total (tok/s)  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Decode (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+└────────────────┴───────┴──────┴──────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+2026-10-23 09:22:04 - evalscope - INFO: Save the summary to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_8_number_8
+2026-10-23 09:22:04 - evalscope - INFO: Sleeping for 5 seconds before the next run...
+2026-10-23 09:22:09 - evalscope - INFO: Running[perf]  50%| 4/8 [Elapsed: 07:56 < Remaining: 07:58, 119.68s/it]
+2026-10-23 09:22:09 - evalscope - INFO: Starting benchmark with args: 
+2026-10-23 09:22:09 - evalscope - INFO: {
+    "model": "qwen3.8",
+    "model_id": "qwen3.8",
+    "attn_implementation": null,
+    "api": "openai",
+    "tokenizer_path": "/mnt/weight/Qwen3.8-27B-w8a8",
+    "port": 8877,
+    "url": "http://127.0.0.1:8000/v1/completions",
+    "headers": {},
+    "connect_timeout": null,
+    "read_timeout": 1800,
+    "total_timeout": 21600,
+    "api_key": null,
+    "no_test_connection": false,
+    "scenario": null,
+    "number": 12,
+    "parallel": 12,
+    "rate": -1.0,
+    "warmup_num": 128.0,
+    "enable_pd_metrics": false,
+    "open_loop": false,
+    "sleep_interval": 5,
+    "duration": null,
+    "sla_auto_tune": false,
+    "sla_variable": "parallel",
+    "sla_params": null,
+    "sla_num_runs": 3,
+    "sla_upper_bound": 65536,
+    "sla_lower_bound": 1,
+    "sla_fixed_parallel": null,
+    "sla_number_multiplier": null,
+    "db_commit_interval": 1000,
+    "queue_size_multiplier": 5,
+    "in_flight_task_multiplier": 2,
+    "num_workers": 0,
+    "log_every_n_query": 50,
+    "debug": false,
+    "enable_progress_tracker": false,
+    "visualizer": null,
+    "wandb_api_key": null,
+    "swanlab_api_key": null,
+    "swanlab_host": null,
+    "name": null,
+    "outputs_dir": "outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8",
+    "no_timestamp": true,
+    "max_prompt_length": 6144,
+    "min_prompt_length": 6144,
+    "prefix_length": 24576,
+    "prefix_count": 1,
+    "prompt": null,
+    "query_template": null,
+    "apply_chat_template": false,
+    "image_width": 224,
+    "image_height": 224,
+    "image_format": "RGB",
+    "image_num": 1,
+    "image_patch_size": 28,
+    "dataset": "random",
+    "dataset_path": null,
+    "data_source": null,
+    "dataset_offset": 15,
+    "dataset_args": null,
+    "frequency_penalty": null,
+    "repetition_penalty": null,
+    "logprobs": null,
+    "max_tokens": 1024,
+    "min_tokens": 1024,
+    "n_choices": null,
+    "seed": 0,
+    "stop": null,
+    "stop_token_ids": null,
+    "stream": true,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "extra_args": {
+        "ignore_eos": true
+    },
+    "tokenize_prompt": false,
+    "multi_turn": false,
+    "min_turns": 1,
+    "max_turns": null,
+    "multi_turn_args": null
+}
+2026-10-23 09:22:44 - evalscope - INFO: Test connection successful.
+2026-10-23 09:22:44 - evalscope - INFO: Warmup enabled: 128 warmup requests (total: 140, benchmark: 12)
+2026-10-23 09:22:46 - evalscope - INFO: Using 248060 allowed tokens out of 248077 total tokens (excluded 17 special/byte-fallback tokens)
+2026-10-23 09:22:46 - evalscope - INFO: Sampling input lengths from [6144, 6145)
+2026-10-23 09:23:16 - evalscope - INFO: Generating[requests]  61%| 85/140 [Elapsed: 00:30 < Remaining: 00:19,  2.79it/s]
+2026-10-23 09:23:36 - evalscope - INFO: Generating[requests]  99%| 139/140 [Elapsed: 00:49 < Remaining: 00:00,  2.82it/s]
+2026-10-23 09:23:36 - evalscope - INFO: Save the data base to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_12_number_12/benchmark_data.db
+2026-10-23 09:24:07 - evalscope - INFO: Processing[parallel_12_number_12] 100%| 12/12 [Elapsed: 00:30 < Remaining: 00:00,  2.54it/s]
+2026-10-23 09:24:07 - evalscope - INFO: 
+Benchmarking summary:
+┌──────────────────────────┬─────────────┐
+│ Metric                   │       Value │
+├──────────────────────────┼─────────────┤
+│ ── General ──            │             │
+│ Test Duration (s)        │        5.82 │
+│ Concurrency              │          12 │
+│ Request Rate (req/s)     │          -1 │
+│ Total / Success / Failed │ 12 / 0 / 12 │
+│ Req Throughput (req/s)   │           0 │
+│ ── Latency ──            │             │
+│ Avg Latency (s)          │          -1 │
+│ Avg TTFT (ms)            │       -1000 │
+│ Avg TPOT (ms)            │       -1000 │
+│ ── Tokens ──             │             │
+│ Avg Input Tokens         │          -1 │
+│ Avg Output Tokens        │          -1 │
+└──────────────────────────┴─────────────┘
+2026-10-23 09:24:07 - evalscope - INFO: 
+Percentile results:
+┌────────────────┬───────┬──────┬──────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ Metric         │   min │   1% │   5% │   10% │   25% │   50% │   75% │   90% │   95% │   99% │   max │
+├────────────────┼───────┼──────┼──────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Latency (s)    │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TTFT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ ITL (ms)       │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TPOT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Input tokens   │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output tokens  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Total (tok/s)  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Decode (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+└────────────────┴───────┴──────┴──────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+2026-10-23 09:24:07 - evalscope - INFO: Save the summary to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_12_number_12
+2026-10-23 09:24:07 - evalscope - INFO: Sleeping for 5 seconds before the next run...
+2026-10-23 09:24:12 - evalscope - INFO: Running[perf]  62%| 5/8 [Elapsed: 09:59 < Remaining: 06:01, 120.66s/it]
+2026-10-23 09:24:12 - evalscope - INFO: Starting benchmark with args: 
+2026-10-23 09:24:12 - evalscope - INFO: {
+    "model": "qwen3.8",
+    "model_id": "qwen3.8",
+    "attn_implementation": null,
+    "api": "openai",
+    "tokenizer_path": "/mnt/weight/Qwen3.8-27B-w8a8",
+    "port": 8877,
+    "url": "http://127.0.0.1:8000/v1/completions",
+    "headers": {},
+    "connect_timeout": null,
+    "read_timeout": 1800,
+    "total_timeout": 21600,
+    "api_key": null,
+    "no_test_connection": false,
+    "scenario": null,
+    "number": 16,
+    "parallel": 16,
+    "rate": -1.0,
+    "warmup_num": 128.0,
+    "enable_pd_metrics": false,
+    "open_loop": false,
+    "sleep_interval": 5,
+    "duration": null,
+    "sla_auto_tune": false,
+    "sla_variable": "parallel",
+    "sla_params": null,
+    "sla_num_runs": 3,
+    "sla_upper_bound": 65536,
+    "sla_lower_bound": 1,
+    "sla_fixed_parallel": null,
+    "sla_number_multiplier": null,
+    "db_commit_interval": 1000,
+    "queue_size_multiplier": 5,
+    "in_flight_task_multiplier": 2,
+    "num_workers": 0,
+    "log_every_n_query": 50,
+    "debug": false,
+    "enable_progress_tracker": false,
+    "visualizer": null,
+    "wandb_api_key": null,
+    "swanlab_api_key": null,
+    "swanlab_host": null,
+    "name": null,
+    "outputs_dir": "outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8",
+    "no_timestamp": true,
+    "max_prompt_length": 6144,
+    "min_prompt_length": 6144,
+    "prefix_length": 24576,
+    "prefix_count": 1,
+    "prompt": null,
+    "query_template": null,
+    "apply_chat_template": false,
+    "image_width": 224,
+    "image_height": 224,
+    "image_format": "RGB",
+    "image_num": 1,
+    "image_patch_size": 28,
+    "dataset": "random",
+    "dataset_path": null,
+    "data_source": null,
+    "dataset_offset": 27,
+    "dataset_args": null,
+    "frequency_penalty": null,
+    "repetition_penalty": null,
+    "logprobs": null,
+    "max_tokens": 1024,
+    "min_tokens": 1024,
+    "n_choices": null,
+    "seed": 0,
+    "stop": null,
+    "stop_token_ids": null,
+    "stream": true,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "extra_args": {
+        "ignore_eos": true
+    },
+    "tokenize_prompt": false,
+    "multi_turn": false,
+    "min_turns": 1,
+    "max_turns": null,
+    "multi_turn_args": null
+}
+2026-10-23 09:24:47 - evalscope - INFO: Test connection successful.
+2026-10-23 09:24:47 - evalscope - INFO: Warmup enabled: 128 warmup requests (total: 144, benchmark: 16)
+2026-10-23 09:24:48 - evalscope - INFO: Using 248060 allowed tokens out of 248077 total tokens (excluded 17 special/byte-fallback tokens)
+2026-10-23 09:24:48 - evalscope - INFO: Sampling input lengths from [6144, 6145)
+2026-10-23 09:25:18 - evalscope - INFO: Generating[requests]  58%| 84/144 [Elapsed: 00:30 < Remaining: 00:21,  2.78it/s]
+2026-10-23 09:25:40 - evalscope - INFO: Generating[requests]  99%| 143/144 [Elapsed: 00:51 < Remaining: 00:00,  2.76it/s]
+2026-10-23 09:25:40 - evalscope - INFO: Save the data base to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_16_number_16/benchmark_data.db
+2026-10-23 09:26:15 - evalscope - INFO: Processing[parallel_16_number_16] 100%| 16/16 [Elapsed: 00:34 < Remaining: 00:00,  3.94it/s]
+2026-10-23 09:26:15 - evalscope - INFO: 
+Benchmarking summary:
+┌──────────────────────────┬─────────────┐
+│ Metric                   │       Value │
+├──────────────────────────┼─────────────┤
+│ ── General ──            │             │
+│ Test Duration (s)        │        7.34 │
+│ Concurrency              │          16 │
+│ Request Rate (req/s)     │          -1 │
+│ Total / Success / Failed │ 16 / 0 / 16 │
+│ Req Throughput (req/s)   │           0 │
+│ ── Latency ──            │             │
+│ Avg Latency (s)          │          -1 │
+│ Avg TTFT (ms)            │       -1000 │
+│ Avg TPOT (ms)            │       -1000 │
+│ ── Tokens ──             │             │
+│ Avg Input Tokens         │          -1 │
+│ Avg Output Tokens        │          -1 │
+└──────────────────────────┴─────────────┘
+2026-10-23 09:26:15 - evalscope - INFO: 
+Percentile results:
+┌────────────────┬───────┬──────┬──────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ Metric         │   min │   1% │   5% │   10% │   25% │   50% │   75% │   90% │   95% │   99% │   max │
+├────────────────┼───────┼──────┼──────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Latency (s)    │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TTFT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ ITL (ms)       │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TPOT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Input tokens   │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output tokens  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Total (tok/s)  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Decode (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+└────────────────┴───────┴──────┴──────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+2026-10-23 09:26:15 - evalscope - INFO: Save the summary to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_16_number_16
+2026-10-23 09:26:15 - evalscope - INFO: Sleeping for 5 seconds before the next run...
+2026-10-23 09:26:20 - evalscope - INFO: Running[perf]  75%| 6/8 [Elapsed: 12:07 < Remaining: 04:06, 123.25s/it]
+2026-10-23 09:26:20 - evalscope - INFO: Starting benchmark with args: 
+2026-10-23 09:26:20 - evalscope - INFO: {
+    "model": "qwen3.8",
+    "model_id": "qwen3.8",
+    "attn_implementation": null,
+    "api": "openai",
+    "tokenizer_path": "/mnt/weight/Qwen3.8-27B-w8a8",
+    "port": 8877,
+    "url": "http://127.0.0.1:8000/v1/completions",
+    "headers": {},
+    "connect_timeout": null,
+    "read_timeout": 1800,
+    "total_timeout": 21600,
+    "api_key": null,
+    "no_test_connection": false,
+    "scenario": null,
+    "number": 20,
+    "parallel": 20,
+    "rate": -1.0,
+    "warmup_num": 128.0,
+    "enable_pd_metrics": false,
+    "open_loop": false,
+    "sleep_interval": 5,
+    "duration": null,
+    "sla_auto_tune": false,
+    "sla_variable": "parallel",
+    "sla_params": null,
+    "sla_num_runs": 3,
+    "sla_upper_bound": 65536,
+    "sla_lower_bound": 1,
+    "sla_fixed_parallel": null,
+    "sla_number_multiplier": null,
+    "db_commit_interval": 1000,
+    "queue_size_multiplier": 5,
+    "in_flight_task_multiplier": 2,
+    "num_workers": 0,
+    "log_every_n_query": 50,
+    "debug": false,
+    "enable_progress_tracker": false,
+    "visualizer": null,
+    "wandb_api_key": null,
+    "swanlab_api_key": null,
+    "swanlab_host": null,
+    "name": null,
+    "outputs_dir": "outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8",
+    "no_timestamp": true,
+    "max_prompt_length": 6144,
+    "min_prompt_length": 6144,
+    "prefix_length": 24576,
+    "prefix_count": 1,
+    "prompt": null,
+    "query_template": null,
+    "apply_chat_template": false,
+    "image_width": 224,
+    "image_height": 224,
+    "image_format": "RGB",
+    "image_num": 1,
+    "image_patch_size": 28,
+    "dataset": "random",
+    "dataset_path": null,
+    "data_source": null,
+    "dataset_offset": 43,
+    "dataset_args": null,
+    "frequency_penalty": null,
+    "repetition_penalty": null,
+    "logprobs": null,
+    "max_tokens": 1024,
+    "min_tokens": 1024,
+    "n_choices": null,
+    "seed": 0,
+    "stop": null,
+    "stop_token_ids": null,
+    "stream": true,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "extra_args": {
+        "ignore_eos": true
+    },
+    "tokenize_prompt": false,
+    "multi_turn": false,
+    "min_turns": 1,
+    "max_turns": null,
+    "multi_turn_args": null
+}
+2026-10-23 09:26:55 - evalscope - INFO: Test connection successful.
+2026-10-23 09:26:55 - evalscope - INFO: Warmup enabled: 128 warmup requests (total: 148, benchmark: 20)
+2026-10-23 09:26:56 - evalscope - INFO: Using 248060 allowed tokens out of 248077 total tokens (excluded 17 special/byte-fallback tokens)
+2026-10-23 09:26:57 - evalscope - INFO: Sampling input lengths from [6144, 6145)
+2026-10-23 09:27:27 - evalscope - INFO: Generating[requests]  57%| 84/148 [Elapsed: 00:30 < Remaining: 00:22,  2.90it/s]
+2026-10-23 09:27:50 - evalscope - INFO: Generating[requests]  99%| 147/148 [Elapsed: 00:53 < Remaining: 00:00,  2.71it/s]
+2026-10-23 09:27:51 - evalscope - INFO: Save the data base to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_20_number_20/benchmark_data.db
+2026-10-23 09:38:49 - evalscope - INFO: Processing[parallel_20_number_20]   5%| 1/20 [Elapsed: 10:58 < Remaining: 3:28:33, 658.60s/it]
+2026-10-23 09:39:55 - evalscope - INFO: Processing[parallel_20_number_20]  45%| 9/20 [Elapsed: 12:04 < Remaining: 03:43, 20.34s/it]
+2026-10-23 09:43:28 - evalscope - INFO: Processing[parallel_20_number_20]  70%| 14/20 [Elapsed: 15:37 < Remaining: 06:23, 63.92s/it]
+2026-10-23 09:43:33 - evalscope - INFO: Processing[parallel_20_number_20] 100%| 20/20 [Elapsed: 15:41 < Remaining: 00:00,  8.03s/it]
+2026-10-23 09:43:33 - evalscope - INFO: 
+Benchmarking summary:
+┌───────────────────────────┬─────────────┐
+│ Metric                    │       Value │
+├───────────────────────────┼─────────────┤
+│ ── General ──             │             │
+│ Test Duration (s)         │      290.64 │
+│ Concurrency               │          20 │
+│ Request Rate (req/s)      │          -1 │
+│ Total / Success / Failed  │ 20 / 7 / 13 │
+│ Req Throughput (req/s)    │        0.02 │
+│ ── Latency ──             │             │
+│ Avg Latency (s)           │     229.512 │
+│ Avg TTFT (ms)             │   157897.25 │
+│ Avg TPOT (ms)             │          70 │
+│ Avg ITL (ms)              │          70 │
+│ ── Tokens ──              │             │
+│ Avg Input Tokens          │       31742 │
+│ Avg Output Tokens         │        1024 │
+│ Output Throughput (tok/s) │       24.66 │
+│ Total Throughput (tok/s)  │      789.15 │
+└───────────────────────────┴─────────────┘
+2026-10-23 09:43:33 - evalscope - INFO: 
+Percentile results:
+┌────────────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┬───────────┐
+│ Metric         │       min │        1% │        5% │       10% │       25% │       50% │       75% │       90% │       95% │       99% │       max │
+├────────────────┼───────────┼───────────┼───────────┼───────────┼───────────┼───────────┼───────────┼───────────┼───────────┼───────────┼───────────┤
+│ Latency (s)    │   193.765 │   193.765 │   193.765 │   193.765 │   200.914 │    215.48 │   279.123 │   286.641 │   286.641 │   286.641 │   286.641 │
+│ TTFT (ms)      │ 143061.33 │ 143061.33 │ 143061.33 │ 143061.33 │ 143754.34 │ 144051.79 │ 193027.45 │ 193415.37 │ 193415.37 │ 193415.37 │ 193415.37 │
+│ ITL (ms)       │     15.54 │     40.71 │     47.84 │     48.94 │     49.16 │     49.31 │     49.46 │     49.85 │     52.25 │     523.1 │     597.8 │
+│ TPOT (ms)      │      48.6 │      48.6 │      48.6 │      48.6 │     55.84 │     70.11 │     84.16 │     91.13 │     91.13 │     91.13 │     91.13 │
+│ Input tokens   │     31742 │     31742 │     31742 │     31742 │     31742 │     31742 │     31742 │     31742 │     31742 │     31742 │     31742 │
+│ Output tokens  │      1024 │      1024 │      1024 │      1024 │      1024 │      1024 │      1024 │      1024 │      1024 │      1024 │      1024 │
+│ Output (tok/s) │      3.57 │      3.57 │      3.57 │      3.57 │      3.67 │      4.75 │       5.1 │      5.28 │      5.28 │      5.28 │      5.28 │
+│ Total (tok/s)  │    114.31 │    114.31 │    114.31 │    114.31 │    117.39 │    152.06 │    163.09 │     169.1 │     169.1 │     169.1 │     169.1 │
+│ Decode (tok/s) │     10.97 │     10.97 │     10.97 │     10.97 │     11.88 │     14.26 │     17.91 │     20.58 │     20.58 │     20.58 │     20.58 │
+└────────────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┘
+2026-10-23 09:43:33 - evalscope - INFO: 
+Workload throughput (7 samples):
+┌─────────────────────┬───────────┬────────────┬─────────────────────┐
+│ Metric (tok/s)      │   Overall │   Last 30s │   Steady (drop 20%) │
+├─────────────────────┼───────────┼────────────┼─────────────────────┤
+│ Total Prompt tok/s  │    764.49 │   47571.95 │            47571.95 │
+│ New Prompt tok/s    │    764.49 │   47571.95 │            47571.95 │
+│ Cached Prompt tok/s │         0 │          0 │                   0 │
+│ Completion tok/s    │     24.66 │    1534.68 │             1534.68 │
+└─────────────────────┴───────────┴────────────┴─────────────────────┘
+2026-10-23 09:43:33 - evalscope - INFO: Save the summary to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_20_number_20
+2026-10-23 09:43:33 - evalscope - INFO: Sleeping for 5 seconds before the next run...
+2026-10-23 09:43:38 - evalscope - INFO: Running[perf]  88%| 7/8 [Elapsed: 29:25 < Remaining: 07:02, 422.17s/it]
+2026-10-23 09:43:38 - evalscope - INFO: Starting benchmark with args: 
+2026-10-23 09:43:38 - evalscope - INFO: {
+    "model": "qwen3.8",
+    "model_id": "qwen3.8",
+    "attn_implementation": null,
+    "api": "openai",
+    "tokenizer_path": "/mnt/weight/Qwen3.8-27B-w8a8",
+    "port": 8877,
+    "url": "http://127.0.0.1:8000/v1/completions",
+    "headers": {},
+    "connect_timeout": null,
+    "read_timeout": 1800,
+    "total_timeout": 21600,
+    "api_key": null,
+    "no_test_connection": false,
+    "scenario": null,
+    "number": 25,
+    "parallel": 25,
+    "rate": -1.0,
+    "warmup_num": 128.0,
+    "enable_pd_metrics": false,
+    "open_loop": false,
+    "sleep_interval": 5,
+    "duration": null,
+    "sla_auto_tune": false,
+    "sla_variable": "parallel",
+    "sla_params": null,
+    "sla_num_runs": 3,
+    "sla_upper_bound": 65536,
+    "sla_lower_bound": 1,
+    "sla_fixed_parallel": null,
+    "sla_number_multiplier": null,
+    "db_commit_interval": 1000,
+    "queue_size_multiplier": 5,
+    "in_flight_task_multiplier": 2,
+    "num_workers": 0,
+    "log_every_n_query": 50,
+    "debug": false,
+    "enable_progress_tracker": false,
+    "visualizer": null,
+    "wandb_api_key": null,
+    "swanlab_api_key": null,
+    "swanlab_host": null,
+    "name": null,
+    "outputs_dir": "outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8",
+    "no_timestamp": true,
+    "max_prompt_length": 6144,
+    "min_prompt_length": 6144,
+    "prefix_length": 24576,
+    "prefix_count": 1,
+    "prompt": null,
+    "query_template": null,
+    "apply_chat_template": false,
+    "image_width": 224,
+    "image_height": 224,
+    "image_format": "RGB",
+    "image_num": 1,
+    "image_patch_size": 28,
+    "dataset": "random",
+    "dataset_path": null,
+    "data_source": null,
+    "dataset_offset": 63,
+    "dataset_args": null,
+    "frequency_penalty": null,
+    "repetition_penalty": null,
+    "logprobs": null,
+    "max_tokens": 1024,
+    "min_tokens": 1024,
+    "n_choices": null,
+    "seed": 0,
+    "stop": null,
+    "stop_token_ids": null,
+    "stream": true,
+    "temperature": 0.0,
+    "top_p": null,
+    "top_k": null,
+    "extra_args": {
+        "ignore_eos": true
+    },
+    "tokenize_prompt": false,
+    "multi_turn": false,
+    "min_turns": 1,
+    "max_turns": null,
+    "multi_turn_args": null
+}
+2026-10-23 09:44:13 - evalscope - INFO: Test connection successful.
+2026-10-23 09:44:13 - evalscope - INFO: Warmup enabled: 128 warmup requests (total: 153, benchmark: 25)
+2026-10-23 09:44:14 - evalscope - INFO: Using 248060 allowed tokens out of 248077 total tokens (excluded 17 special/byte-fallback tokens)
+2026-10-23 09:44:14 - evalscope - INFO: Sampling input lengths from [6144, 6145)
+2026-10-23 09:44:44 - evalscope - INFO: Generating[requests]  54%| 83/153 [Elapsed: 00:30 < Remaining: 00:26,  2.67it/s]
+2026-10-23 09:45:09 - evalscope - INFO: Generating[requests]  99%| 152/153 [Elapsed: 00:55 < Remaining: 00:00,  2.63it/s]
+2026-10-23 09:45:10 - evalscope - INFO: Save the data base to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_25_number_25/benchmark_data.db
+2026-10-23 09:45:42 - evalscope - INFO: Processing[parallel_25_number_25] 100%| 25/25 [Elapsed: 00:32 < Remaining: 00:00,  4.50it/s]
+2026-10-23 09:45:42 - evalscope - INFO: 
+Benchmarking summary:
+┌──────────────────────────┬─────────────┐
+│ Metric                   │       Value │
+├──────────────────────────┼─────────────┤
+│ ── General ──            │             │
+│ Test Duration (s)        │       10.48 │
+│ Concurrency              │          25 │
+│ Request Rate (req/s)     │          -1 │
+│ Total / Success / Failed │ 25 / 0 / 25 │
+│ Req Throughput (req/s)   │           0 │
+│ ── Latency ──            │             │
+│ Avg Latency (s)          │          -1 │
+│ Avg TTFT (ms)            │       -1000 │
+│ Avg TPOT (ms)            │       -1000 │
+│ ── Tokens ──             │             │
+│ Avg Input Tokens         │          -1 │
+│ Avg Output Tokens        │          -1 │
+└──────────────────────────┴─────────────┘
+2026-10-23 09:45:42 - evalscope - INFO: 
+Percentile results:
+┌────────────────┬───────┬──────┬──────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+│ Metric         │   min │   1% │   5% │   10% │   25% │   50% │   75% │   90% │   95% │   99% │   max │
+├────────────────┼───────┼──────┼──────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+│ Latency (s)    │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TTFT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ ITL (ms)       │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ TPOT (ms)      │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Input tokens   │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output tokens  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Output (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Total (tok/s)  │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+│ Decode (tok/s) │     — │    — │    — │     — │     — │     — │     — │     — │     — │     — │     — │
+└────────────────┴───────┴──────┴──────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+2026-10-23 09:45:42 - evalscope - INFO: Save the summary to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/parallel_25_number_25
+2026-10-23 09:45:42 - evalscope - INFO: Running[perf] 100%| 8/8 [Elapsed: 31:29 < Remaining: 00:00, 327.41s/it]
+2026-10-23 09:45:43 - evalscope - INFO: Performance summary saved to: outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/performance_summary.txt
+2026-10-23 09:45:46 - evalscope - INFO: HTML report generated: /home/yangcheng/evalscope/outputs/Qwen3.8-27B-w8a8/cache80/20261023_014912/prompt_30720_tokens_1024/qwen3.8/perf_report.html

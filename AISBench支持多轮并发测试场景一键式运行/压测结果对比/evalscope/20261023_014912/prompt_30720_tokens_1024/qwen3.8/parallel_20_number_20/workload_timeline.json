@@ -1,0 +1,47 @@
+{
+    "wall_start": 1206352.42730913,
+    "points": [
+        {
+            "t": 286.641403,
+            "cum_completion": 1024,
+            "cum_new_prompt": 31742,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 287.405348,
+            "cum_completion": 2048,
+            "cum_new_prompt": 63484,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 288.140689,
+            "cum_completion": 3072,
+            "cum_new_prompt": 95226,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 288.824764,
+            "cum_completion": 4096,
+            "cum_new_prompt": 126968,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 289.479085,
+            "cum_completion": 5120,
+            "cum_new_prompt": 158710,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 290.087334,
+            "cum_completion": 6144,
+            "cum_new_prompt": 190452,
+            "cum_cached_prompt": 0
+        },
+        {
+            "t": 290.644854,
+            "cum_completion": 7168,
+            "cum_new_prompt": 222194,
+            "cum_cached_prompt": 0
+        }
+    ]
+}

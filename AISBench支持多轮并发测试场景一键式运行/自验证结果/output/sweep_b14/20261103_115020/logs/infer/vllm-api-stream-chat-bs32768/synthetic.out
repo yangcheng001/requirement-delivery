@@ -1,0 +1,18 @@
+[2026-11-03 12:06:12,413] [ais_bench] [[32mINFO[0m] Task [vllm-api-stream-chat-bs32768/synthetic]
+[2026-11-03 12:06:13,349] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-11-03 12:06:13,375] [ais_bench] [[32mINFO[0m] prefix length: 0
+Constructing synthetic tokenid datasets ...:   0%|          | 0/8 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 8/8 [00:00<00:00, 909.36it/s]
+[2026-11-03 12:06:13,565] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-11-03 12:06:13,567] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-11-03 12:06:13,570] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 32768
+Warmup:   0%|          | 0/1 [00:00<?, ?case/s]Warmup: 100%|██████████| 1/1 [00:12<00:00, 12.90s/case]Warmup: 100%|██████████| 1/1 [00:12<00:00, 12.90s/case]
+[2026-11-03 12:06:26,472] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.05875587 MB
+[2026-11-03 12:06:26,472] [ais_bench] [[32mINFO[0m] Memory usage check passed: 9.40% < 80% (Available: 1708.57 GB)
+[2026-11-03 12:06:26,474] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-11-03 12:06:26,474] [ais_bench] [[32mINFO[0m] Traffic request rate: 0 RPS with burstiness 1.0.
+[2026-11-03 12:06:26,474] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-11-03 12:06:26,474] [ais_bench] [[32mINFO[0m] Total concurrency: 32768, per worker concurrency: [497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 497, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496]
+[2026-11-03 12:06:26,475] [ais_bench] [[32mINFO[0m] Total data num: 8, per worker data num: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+[2026-11-03 12:06:28,708] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-11-03 12:06:48,839] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 36.43s
+[2026-11-03 12:06:49,118] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

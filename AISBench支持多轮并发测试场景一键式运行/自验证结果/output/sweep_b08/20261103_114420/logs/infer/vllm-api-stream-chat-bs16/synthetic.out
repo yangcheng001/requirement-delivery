@@ -1,0 +1,18 @@
+[2026-11-03 11:45:46,759] [ais_bench] [[32mINFO[0m] Task [vllm-api-stream-chat-bs16/synthetic]
+[2026-11-03 11:45:47,736] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-11-03 11:45:47,771] [ais_bench] [[32mINFO[0m] prefix length: 4096
+Constructing synthetic tokenid datasets ...:   0%|          | 0/32 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...:  31%|███▏      | 10/32 [00:00<00:00, 99.46it/s]Constructing synthetic tokenid datasets ...:  75%|███████▌  | 24/32 [00:00<00:00, 117.59it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 32/32 [00:00<00:00, 115.62it/s]
+[2026-11-03 11:45:48,253] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-11-03 11:45:48,260] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-11-03 11:45:48,264] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 16
+Warmup:   0%|          | 0/1 [00:00<?, ?case/s]Warmup: 100%|██████████| 1/1 [00:14<00:00, 14.81s/case]Warmup: 100%|██████████| 1/1 [00:14<00:00, 14.81s/case]
+[2026-11-03 11:46:03,078] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.92711639 MB
+[2026-11-03 11:46:03,078] [ais_bench] [[32mINFO[0m] Memory usage check passed: 9.20% < 80% (Available: 1712.29 GB)
+[2026-11-03 11:46:03,081] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-11-03 11:46:03,081] [ais_bench] [[32mINFO[0m] Traffic request rate: 0 RPS with burstiness 1.0.
+[2026-11-03 11:46:03,081] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-11-03 11:46:03,081] [ais_bench] [[32mINFO[0m] Total concurrency: 16, per worker concurrency: [16]
+[2026-11-03 11:46:03,081] [ais_bench] [[32mINFO[0m] Total data num: 16, per worker data num: [16]
+[2026-11-03 11:46:03,225] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-11-03 11:46:46,370] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 59.61s
+[2026-11-03 11:46:46,479] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

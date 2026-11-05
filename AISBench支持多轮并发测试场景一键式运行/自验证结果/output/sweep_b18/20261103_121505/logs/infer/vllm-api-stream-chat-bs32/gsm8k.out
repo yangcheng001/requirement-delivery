@@ -1,0 +1,15 @@
+[2026-11-03 12:17:14,171] [ais_bench] [[32mINFO[0m] Task [vllm-api-stream-chat-bs32/gsm8k]
+[2026-11-03 12:17:14,837] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-11-03 12:17:14,842] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-11-03 12:17:14,846] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 32
+Warmup:   0%|          | 0/1 [00:00<?, ?case/s]Warmup: 100%|██████████| 1/1 [00:06<00:00,  6.68s/case]Warmup: 100%|██████████| 1/1 [00:06<00:00,  6.68s/case]
+[2026-11-03 12:17:21,527] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.16170120 MB
+[2026-11-03 12:17:21,527] [ais_bench] [[32mINFO[0m] Memory usage check passed: 9.85% < 80% (Available: 1700.11 GB)
+[2026-11-03 12:17:21,529] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-11-03 12:17:21,529] [ais_bench] [[32mINFO[0m] Traffic request rate: 0 RPS with burstiness 1.0.
+[2026-11-03 12:17:21,529] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-11-03 12:17:21,530] [ais_bench] [[32mINFO[0m] Total concurrency: 32, per worker concurrency: [32]
+[2026-11-03 12:17:21,530] [ais_bench] [[32mINFO[0m] Total data num: 32, per worker data num: [32]
+[2026-11-03 12:17:21,667] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-11-03 12:17:52,801] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 38.63s
+[2026-11-03 12:17:53,294] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

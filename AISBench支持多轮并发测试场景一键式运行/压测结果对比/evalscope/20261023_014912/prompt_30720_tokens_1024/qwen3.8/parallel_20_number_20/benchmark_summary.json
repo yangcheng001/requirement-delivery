@@ -1,0 +1,20 @@
+{
+    "Test Duration (s)": 290.6449,
+    "Concurrency": 20,
+    "Request Rate (req/s)": -1.0,
+    "Total Requests": 20,
+    "Success Requests": 7,
+    "Failed Requests": 13,
+    "Stream Requests": 20,
+    "Non-Stream Requests": 0,
+    "Req Throughput (req/s)": 0.0241,
+    "Avg Latency (s)": 229.5115,
+    "Avg Input Tokens": 31742.0,
+    "Output Throughput (tok/s)": 24.6624,
+    "Total Throughput (tok/s)": 789.1487,
+    "Avg TTFT (ms)": 157897.25,
+    "Avg TPOT (ms)": 70.0,
+    "Avg ITL (ms)": 70.0,
+    "Avg Output Tokens": 1024.0,
+    "Input Throughput (tok/s)": 0.0
+}

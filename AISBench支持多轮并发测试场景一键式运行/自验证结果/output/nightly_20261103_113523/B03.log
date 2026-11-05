@@ -1,0 +1,20 @@
+[2026-11-03 11:39:51,769] [ais_bench] [[32mINFO[0m] Loading vllm_api_stream_chat: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./models/vllm_api/vllm_api_stream_chat.py
+[2026-11-03 11:39:51,777] [ais_bench] [[32mINFO[0m] Loading synthetic_gen_tokenid: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./datasets/synthetic/synthetic_gen_tokenid.py
+[2026-11-03 11:39:51,781] [ais_bench] [[32mINFO[0m] Loading example: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./summarizers/example.py
+[2026-11-03 11:39:51,837] [ais_bench] [[32mINFO[0m] Current exp folder: outputs/default/20261103_113941
+Traceback (most recent call last):
+  File "/home/yangcheng/miniforge3/envs/ais_bench/bin/ais_bench", line 6, in <module>
+    sys.exit(main())
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/main.py", line 6, in main
+    task_manager.run()
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/task_manager.py", line 35, in run
+    cfg = self.config_manager.load_config(self.workflow)
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/config_manager.py", line 122, in load_config
+    self._expand_sweep_configs()
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/config_manager.py", line 132, in _expand_sweep_configs
+    result = expand_sweep_combinations(
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/sweep.py", line 648, in expand_sweep_combinations
+    pairs, pairing_warnings = validate_pairing(
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/sweep.py", line 115, in validate_pairing
+    raise AISBenchConfigError(
+ais_bench.benchmark.utils.logging.exceptions.AISBenchConfigError: [[1m[41m[33mTMAN-CMD-002[0m][1m[31minvalid argument value in command[0m. `--batch-size` and `--num-prompts` must correspond one-to-one (got 3 batch-size value(s) vs 1 num-prompts value(s)); pass the same number of values on both sides. | Visit [4m[35mhttps://ais-bench-benchmark.readthedocs.io/zh-cn/latest/faqs/error_codes.html#tman-cmd-002[0m for further help.

@@ -1,0 +1,18 @@
+[2026-11-03 11:47:07,171] [ais_bench] [[32mINFO[0m] Task [vllm-api-stream-chat-bs32/synthetic]
+[2026-11-03 11:47:08,130] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-11-03 11:47:08,151] [ais_bench] [[32mINFO[0m] prefix length: 4096
+Constructing synthetic tokenid datasets ...:   0%|          | 0/32 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...:  62%|██████▎   | 20/32 [00:00<00:00, 199.04it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 32/32 [00:00<00:00, 197.22it/s]
+[2026-11-03 11:47:08,521] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-11-03 11:47:08,536] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-11-03 11:47:08,540] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 32
+Warmup:   0%|          | 0/1 [00:00<?, ?case/s]Warmup: 100%|██████████| 1/1 [00:07<00:00,  7.08s/case]Warmup: 100%|██████████| 1/1 [00:07<00:00,  7.08s/case]
+[2026-11-03 11:47:15,626] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 1.84715843 MB
+[2026-11-03 11:47:15,626] [ais_bench] [[32mINFO[0m] Memory usage check passed: 9.20% < 80% (Available: 1712.32 GB)
+[2026-11-03 11:47:15,630] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-11-03 11:47:15,630] [ais_bench] [[32mINFO[0m] Traffic request rate: 0 RPS with burstiness 1.0.
+[2026-11-03 11:47:15,630] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-11-03 11:47:15,630] [ais_bench] [[32mINFO[0m] Total concurrency: 32, per worker concurrency: [32]
+[2026-11-03 11:47:15,630] [ais_bench] [[32mINFO[0m] Total data num: 32, per worker data num: [32]
+[2026-11-03 11:47:15,772] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-11-03 11:48:26,947] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 79.78s
+[2026-11-03 11:48:27,431] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

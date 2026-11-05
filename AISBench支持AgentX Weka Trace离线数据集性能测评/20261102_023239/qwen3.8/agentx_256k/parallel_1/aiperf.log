@@ -1,0 +1,157 @@
+02:46:38.650 INFO     Starting AIPerf System (_single_run.py:64)
+02:46:38.664 INFO     Scenario 'inferencex-agentx-mvp': setting profiling-phase timing_mode=agentic_replay. (validator.py:226)
+02:46:38.664 INFO     Scenario 'inferencex-agentx-mvp': forcing --streaming=true (was unset). (validator.py:262)
+02:46:38.664 INFO     Scenario 'inferencex-agentx-mvp': injecting extra_inputs.ignore_eos=true (was absent). (validator.py:285)
+02:46:38.665 INFO     Scenario 'inferencex-agentx-mvp': auto-set --cache-bust=first_turn_prefix (was at default none). (validator.py:538)
+02:46:38.665 INFO     Scenario 'inferencex-agentx-mvp': auto-set --trajectory-start-min-ratio=0.0 (was at default 0.25). (validator.py:628)
+02:46:38.665 INFO     Scenario 'inferencex-agentx-mvp': auto-set --trajectory-start-max-ratio=1.0 (was at default 0.75). (validator.py:628)
+02:46:38.665 INFO     Scenario 'inferencex-agentx-mvp': auto-set --system-idle-gap-cap-seconds=10.0 (was unset). (validator.py:779)
+02:46:38.665 WARNING  Scenario violation (override active): --hf-weka-dataset: got '/home/yangcheng/.cache/modelscope/datasets/evalscope--cc-traces-weka-062126-256k/snapshots/a97a07a0474f9287023827b89a1478e52f1917da', required 'semianalysisai/cc-traces-weka-062126' (scenario 'inferencex-agentx-mvp' only allows --public-dataset weka_hf with hf_weka_dataset=semianalysisai/cc-traces-weka-062126) (validator.py:113)
+02:46:38.665 WARNING  Scenario violation (override active): --benchmark-duration: got 60.0, required '>=900' (scenario 'inferencex-agentx-mvp' requires duration >= 900s to reach steady state and trigger KV offloading) (validator.py:113)
+02:46:39.088 INFO     Server Metrics: Discovered 1 endpoints: ['http://localhost:8000/metrics'] (manager.py:97)
+02:46:39.103 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller.py:411)
+02:46:39.136 INFO     GPU telemetry export enabled: /home/yangcheng/evalscope/outputs/20261102_023239/qwen3.8/agentx_256k/parallel_1/aiperf/gpu_telemetry_export.jsonl (jsonl_writer.py:56)
+02:46:39.137 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller.py:411)
+02:46:39.146 INFO     Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable) (otel_metrics_results_processor.py:127)
+02:46:39.147 INFO     Record metrics export enabled: /home/yangcheng/evalscope/outputs/20261102_023239/qwen3.8/agentx_256k/parallel_1/aiperf/profile_export.jsonl (record_export_jsonl_writer.py:62)
+02:46:39.159 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller.py:411)
+02:46:39.214 INFO     Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager') (system_controller.py:411)
+02:46:39.215 INFO     Registered Records Manager (id: 'records_manager') (system_controller.py:411)
+02:46:39.249 INFO     Registered Record Processor (id: 'record_processor_b3d21b8e') (system_controller.py:411)
+02:46:39.315 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller.py:411)
+02:46:39.423 INFO     Registered Worker (id: 'worker_927c2b5e') (system_controller.py:411)
+02:46:39.555 INFO     AIPerf System is CONFIGURING (system_controller.py:292)
+02:46:39.555 INFO     Configuring all services to start profiling (system_controller.py:305)
+02:46:39.556 INFO     Waiting for dataset to be configured before configuring timing (manager.py:124)
+02:46:39.556 INFO     Tokenization is disabled for this endpoint, skipping tokenizer configuration (inference_result_parser.py:80)
+02:46:39.560 INFO     Configuring tokenizer(s) for dataset manager (dataset_manager.py:240)
+02:46:39.587 INFO     Server Metrics: Capturing baseline metrics... (manager.py:191)
+02:46:39.589 WARNING  GPU Telemetry: http://localhost:9400/metrics is not reachable (manager.py:253)
+02:46:39.591 WARNING  GPU Telemetry: http://localhost:9401/metrics is not reachable (manager.py:253)
+02:46:39.591 INFO     DCGM telemetry skipped: no telemetry sources reachable (system_controller.py:531)
+02:46:39.592 INFO     Waiting for result domains: profile, server_metrics (system_controller.py:824)
+02:46:39.628 INFO     Skipping unsupported summary metric: http_request_size_bytes (data_collector.py:308)
+02:46:39.628 INFO     Skipping unsupported summary metric: http_response_size_bytes (data_collector.py:308)
+02:46:39.630 INFO     Server metrics enabled - 1/1 endpoint(s) reachable. (system_controller.py:559)
+02:46:42.363 INFO     Tokenizer(s) configured in 2.80 seconds (dataset_manager.py:244)
+02:46:42.363 INFO     Configuring dataset for dataset_manager (dataset_manager.py:250)
+02:46:44.599 INFO     Loading HuggingFace dataset '/home/yangcheng/.cache/modelscope/datasets/evalscope--cc-traces-weka-062126-256k/snapshots/a97a07a0474f9287023827b89a1478e52f1917da' (split=train) (base_hf_dataset.py:48)
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 11 examples [00:00, 20.78 examples/s]
+Generating train split: 16 examples [00:01, 11.67 examples/s]
+Generating train split: 31 examples [00:01, 18.55 examples/s]
+Generating train split: 43 examples [00:02, 18.99 examples/s]
+Generating train split: 56 examples [00:03, 19.39 examples/s]
+Generating train split: 61 examples [00:03, 15.44 examples/s]
+Generating train split: 75 examples [00:04, 19.01 examples/s]
+Generating train split: 93 examples [00:04, 23.98 examples/s]
+Generating train split: 102 examples [00:05, 22.22 examples/s]
+Generating train split: 112 examples [00:06, 15.18 examples/s]
+Generating train split: 123 examples [00:06, 16.42 examples/s]
+Generating train split: 137 examples [00:07, 17.39 examples/s]
+Generating train split: 139 examples [00:08, 14.26 examples/s]
+Generating train split: 141 examples [00:09,  8.69 examples/s]
+Generating train split: 150 examples [00:09, 10.86 examples/s]
+Generating train split: 155 examples [00:10, 10.72 examples/s]
+Generating train split: 159 examples [00:10,  9.73 examples/s]
+Generating train split: 168 examples [00:11, 12.02 examples/s]
+Generating train split: 177 examples [00:11, 13.83 examples/s]
+Generating train split: 183 examples [00:12, 13.69 examples/s]
+Generating train split: 200 examples [00:12, 18.87 examples/s]
+Generating train split: 210 examples [00:13, 19.16 examples/s]
+Generating train split: 227 examples [00:14, 19.20 examples/s]
+Generating train split: 232 examples [00:14, 17.26 examples/s]
+Generating train split: 244 examples [00:15, 19.69 examples/s]
+Generating train split: 255 examples [00:15, 19.70 examples/s]
+Generating train split: 271 examples [00:16, 23.99 examples/s]
+Generating train split: 286 examples [00:16, 25.28 examples/s]
+Generating train split: 289 examples [00:17, 19.77 examples/s]
+Generating train split: 291 examples [00:17, 15.08 examples/s]
+Generating train split: 308 examples [00:18, 21.13 examples/s]
+Generating train split: 314 examples [00:19, 11.23 examples/s]
+Generating train split: 317 examples [00:20, 10.06 examples/s]
+Generating train split: 331 examples [00:20, 14.44 examples/s]
+Generating train split: 336 examples [00:23,  6.35 examples/s]
+Generating train split: 350 examples [00:23,  9.56 examples/s]
+Generating train split: 356 examples [00:24,  9.96 examples/s]
+Generating train split: 363 examples [00:24, 11.00 examples/s]
+Generating train split: 375 examples [00:25, 13.42 examples/s]
+Generating train split: 380 examples [00:25, 13.00 examples/s]
+Generating train split: 393 examples [00:26, 17.59 examples/s]
+Generating train split: 393 examples [00:26, 15.07 examples/s]
+02:47:12.462 INFO     weka trace selection [/home/yangcheng/.cache/modelscope/datasets/evalscope--cc-traces-weka-062126-256k/snapshots/a97a07a0474f9287023827b89a1478e52f1917da]: scanned 4, rejected_by_maxctx 0 (--max-context-length=None), eligible 4, loaded 4 (--num-dataset-entries=4), largest_observed_peak_context 255,034 (selection.py:73)
+02:47:12.463 INFO     Loaded 4/393 eligible traces (filter-then-cap; --num-dataset-entries=4, --max-context-length=None) (semianalysis_cc_traces_weka.py:207)
+02:47:12.818 INFO     WekaTraceLoader: reconstructed 1/4 (25%) parent conversations in 0.3s (3.9 traces/s) (weka_trace.py:2157)
+02:47:12.930 INFO     WekaTraceLoader: reconstructed 2/4 (50%) parent conversations in 0.4s (5.4 traces/s) (weka_trace.py:2157)
+02:47:13.092 INFO     WekaTraceLoader: reconstructed 3/4 (75%) parent conversations in 0.5s (5.6 traces/s) (weka_trace.py:2157)
+02:47:13.309 INFO     WekaTraceLoader: reconstructed 4/4 (100%) parent conversations in 0.7s (5.3 traces/s) (weka_trace.py:2157)
+02:47:14.526 WARNING  Authored inter-turn delay exceeds 60s on 41 turn(s) (max observed: 63,370,359.0 ms). The benchmark will sleep for that long before dispatching. Pass --inter-turn-delay-cap-seconds to clamp, or fix the authored delay. (_delay_cap.py:127)
+02:47:14.526 INFO     WekaTraceLoader: flattened-agent detection split 2 trace(s) into 5 extra agent chain(s) (3 aux sidecars [1 reductions], 0 worker-group members, 14 seams merged, 0 empty-hash requests kept on main) (weka_trace.py:1774)
+02:47:14.526 INFO     WekaTraceLoader: reconstructed 19 conversation(s) in 2.0s (total load+synth+reconstruct: 2.0s) (weka_trace.py:1785)
+02:47:14.577 INFO     Memory-mapped backing store initialized (streaming to /tmp/aiperf_mmap_a286926f5107/dataset.dat) (memory_map_utils.py:160)
+02:47:14.762 INFO     Data file finalized: 19 conversations, 16.40 MB (memory_map_utils.py:288)
+02:47:14.763 INFO     Index file created: /tmp/aiperf_mmap_a286926f5107/index.dat (memory_map_utils.py:295)
+02:47:14.764 INFO     Backing store finalized: client_type=DatasetClientStoreType.MEMORY_MAP format=MemoryMapFormat.CONVERSATION data_file_path=PosixPath('/tmp/aiperf_mmap_a286926f5107/dataset.dat') index_file_path=PosixPath('/tmp/aiperf_mmap_a286926f5107/index.dat') conversation_count=19 total_size_bytes=17196494 compressed=False compressed_data_file_path=None compressed_index_file_path=None compressed_size_bytes=0 (dataset_manager.py:969)
+02:47:14.769 INFO     sampling strategy: sequential, unique conversations: 19, unique turn count: 255 (dataset_manager.py:987)
+02:47:14.831 INFO     Skipping inputs.json generation (dataset_manager.py:254)
+02:47:14.842 INFO     TrajectorySource: built 1 trajectories from 4 traces (trajectory_source.py:413)
+02:47:14.842 INFO       range cfg=[0.00, 1.00]  observed sample pct: min= 21% median= 21% max= 21% (trajectory_source.py:418)
+02:47:14.842 INFO         lane=00  sample_time= 21%  root_next= 38/61  ( 62% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+02:47:14.843 INFO     Initialized 2 phase(s): ['Warmup', 'Profiling'] (phase_orchestrator.py:228)
+02:47:15.112 INFO     Dataset client initialized and freed 19 conversations from memory (dataset_manager.py:327)
+02:47:15.141 INFO     Populated mmap cache entry /home/yangcheng/.cache/aiperf/dataset_mmap/6c47e9d8530feebe11ac50861896ccd9 (mmap_cache.py:640)
+02:47:15.142 INFO     Dataset configured in 32.78 seconds (dataset_manager.py:263)
+02:47:15.143 INFO     All services configured in 35.59 seconds (system_controller.py:316)
+02:47:15.144 INFO     AIPerf System is CONFIGURED (system_controller.py:294)
+02:47:15.146 INFO     Server Metrics: Started 1 collector(s) successfully (manager.py:281)
+02:47:15.147 INFO     All services started profiling successfully (system_controller.py:338)
+02:47:15.148 INFO     AIPerf System is PROFILING (system_controller.py:296)
+02:47:15.151 NOTICE   Phase warmup (warmup) started | target: 1 requests (runner.py:559)
+02:47:15.152 INFO     WARMUP execute: dispatching 1 trajectory credits (agentic_replay.py:545)
+02:47:15.152 INFO     Credit phase start: warmup (records_manager.py:943)
+02:47:15.153 INFO     WARMUP spread: 0.0s ramp aligning 1 request(s) on t* (earliest fires at 0, last at 0.0s) (agentic_replay.py:627)
+02:47:15.153 NOTICE   Phase warmup (warmup) sending complete | sent=1, completed=0, in_flight=1 | sessions: sent=1, completed=0 (runner.py:997)
+
+Warmup: 0/1 |[33m          [0m|   0% [00:00<?]
+Warmup: 0/1 |[33m          [0m|   0% [00:00<?]
+Warmup: 0/1 |[33m          [0m|   0% [00:00<?]
+Warmup: 0/1 |[33m          [0m|   0% [00:00<?]
+                                       
+
+                                       
+
+                                       
+02:47:16.213 WARNING  Terminal warmup failure for trace 002001296e8a8c38ad9d7cc436d691afc602; aborting run early (broadcasting ProfileCancelCommand). (callback_handler.py:310)
+02:47:16.214 NOTICE   Phase warmup (warmup) complete | completed=1, cancelled=0, errors=1 | sessions: completed=0, cancelled=0 | elapsed=1.06s (runner.py:1120)
+02:47:16.215 WARNING  Received profile cancel command: {"message_type":"command","service_id":"timing_manager","command":"profile_cancel","command_id":"7ae47cce-ce58-4ffc-94bf-1d72ab85d2b5"} (records_manager.py:1080)
+02:47:16.215 INFO     Processing records results... (records_manager.py:1908)
+02:47:16.215 INFO     Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s (agentic_replay.py:812)
+02:47:16.216 INFO     BranchOrchestrator stats: spawned=0 completed=0 errored=0 suspended=0 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0 (branch_orchestrator.py:1637)
+02:47:16.216 INFO     Session-tree slots for phase warmup: peak_open=0 (target concurrency 1); released 0 still-open at teardown; late_events=0 (runner.py:517)
+
+Warmup: 1/1 |[33m██████████[0m| 100% [00:01<00:00]
+Warmup: 1/1 |[33m██████████[0m| 100% [00:01<00:00]02:47:16.219 INFO     Replay interval barriers active: 255 requests, 20 gated turns, join-widths={1: 19, 2: 1} (replay_dependencies.py:183)
+
+Processing Records: 0/1 |[34m          [0m|   0% [00:00<?]02:47:16.219 INFO     PROFILING setup: 1 trajectory lanes; recycle draws roots from the dataset sampler (agentic_replay.py:411)
+02:47:16.219 NOTICE   Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 60.0s duration (runner.py:559)
+02:47:16.220 INFO     Waiting for event 'profiling phase sending' with timeout of 59.99939925s (runner.py:1178)
+02:47:16.220 INFO     Credit phase start: profiling (records_manager.py:943)
+02:47:16.220 INFO     PROFILING execute: resuming 1 trajectory sessions (spread; first-request spread 0.0s) (agentic_replay.py:1173)
+
+Profiling:   0% |[32m          [0m| [00:00<?]02:47:16.222 INFO     Waiting for result domains: server_metrics (system_controller.py:824)
+02:47:16.281 INFO     All results received, initiating shutdown (system_controller.py:819)
+02:47:16.283 NOTICE   Phase profiling (profiling) sending complete | sent=0, completed=0, in_flight=0 (runner.py:997)
+02:47:16.284 INFO     BranchOrchestrator stats: spawned=0 completed=0 errored=0 suspended=0 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0 (branch_orchestrator.py:1637)
+02:47:16.284 INFO     Session-tree slots for phase profiling: peak_open=0 (target concurrency 1); released 0 still-open at teardown; late_events=0 (runner.py:517)
+02:47:16.284 NOTICE   All credits completed (phase_orchestrator.py:245)
+02:47:16.892 ERROR    No profile results to export (system_controller.py:1116)
+
+╭─ AIPerf System Exit Errors ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ • Service: system_controller                                                                                                                               │
+│    Operation: export_results                                                                                                                               │
+│    Error: Unknown                                                                                                                                          │
+│    Reason: No profile results to export. A required service likely failed before any records could be collected — see prior log output.                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Log File: /home/yangcheng/evalscope/outputs/20261102_023239/qwen3.8/agentx_256k/parallel_1/aiperf/logs/aiperf.log
+

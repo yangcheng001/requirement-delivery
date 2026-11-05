@@ -1,0 +1,167 @@
+cli_args=dict(
+    {'agent': None,
+    'agent_api_key': None,
+    'agent_dataset_path': None,
+    'agent_deps': None,
+    'agent_env': None,
+    'agent_import_path': None,
+    'agent_kwarg': None,
+    'api_base': None,
+    'api_key': None,
+    'batch_size': 64,
+    'cfg_time_str': '20261103_114006',
+    'config': None,
+    'config_dir': 'configs',
+    'custom_dataset_data_type': None,
+    'custom_dataset_infer_method': None,
+    'custom_dataset_meta_path': None,
+    'custom_dataset_path': None,
+    'dataset': None,
+    'dataset_abbr': None,
+    'datasets': [
+        'synthetic_gen_tokenid',
+        ],
+    'debug': False,
+    'delete/__no_delete': None,
+    'dir_time_str': '20261103_114006',
+    'disable_verification': None,
+    'dry_run': False,
+    'dump_eval_details': False,
+    'dump_extract_rate': False,
+    'env_file': None,
+    'environment': None,
+    'exclude_task_name': None,
+    'extra_docker_compose': None,
+    'force_build/__no_force_build': None,
+    'generation_kwargs': None,
+    'host_ip': '127.0.0.1',
+    'host_network': None,
+    'host_port': 8000,
+    'include_task_name': None,
+    'max_num_workers': 1,
+    'max_out_len': None,
+    'max_retries': None,
+    'max_workers_per_gpu': 1,
+    'merge_ds': False,
+    'mode': 'perf',
+    'model': None,
+    'model_abbr': None,
+    'model_name': 'qwen3.8',
+    'models': [
+        'vllm_api_stream_chat',
+        ],
+    'monitor_port': 0,
+    'n_attempts': None,
+    'n_concurrent': None,
+    'n_tasks': None,
+    'num_prompts': 16,
+    'num_warmups': 1,
+    'path': '/mnt/weight/Qwen3.8-27B-w8a8',
+    'pressure': False,
+    'pressure_time': 15,
+    'purge_exception_cases': False,
+    'quiet': None,
+    'request_count': 64,
+    'request_rate': None,
+    'response_anomaly': False,
+    'response_anomaly_payload_retention': None,
+    'retry': None,
+    'reuse': None,
+    'search': False,
+    'spec_decode': False,
+    'stream': None,
+    'string_config_input': None,
+    'string_config_output': None,
+    'summarizer': None,
+    'timeout_multiplier': None,
+    'tokenid_config_prefix_len': 0,
+    'tokenid_config_request_size': 1024,
+    'trust_remote_code': None,
+    'url': None,
+    'use_timestamp': None,
+    'work_dir': '/home/yangcheng/benchmark/output/sweep_b05',
+    'yes': None})
+datasets=[
+    dict(abbr='synthetic',
+        config=dict(
+            RequestCount=64,
+            TokenIdConfig=dict(
+                PrefixLen=0,
+                RequestSize=1024),
+            TrustRemoteCode=False,
+            Type='tokenid'),
+        eval_cfg=dict(
+            evaluator=dict(
+                type='ais_bench.benchmark.datasets.math.MATHEvaluator',
+                version='v2'),
+            pred_postprocessor=dict(
+                type='ais_bench.benchmark.datasets.math.math_postprocess_v2')),
+        infer_cfg=dict(
+            inferencer=dict(
+                type='ais_bench.benchmark.openicl.icl_inferencer.icl_gen_inferencer.GenInferencer'),
+            prompt_template=dict(
+                template='{question}',
+                type='ais_bench.benchmark.openicl.icl_prompt_template.icl_prompt_template.PromptTemplate'),
+            retriever=dict(
+                prompt_template=dict(
+                    template='{question}',
+                    type='ais_bench.benchmark.openicl.icl_prompt_template.icl_prompt_template.PromptTemplate'),
+                type='ais_bench.benchmark.openicl.icl_retriever.icl_zero_retriever.ZeroRetriever')),
+        model_path='/mnt/weight/Qwen3.8-27B-w8a8',
+        reader_cfg=dict(
+            input_columns=[
+                'question',
+                ],
+            output_column='answer',
+            test_range='[:16]'),
+        trust_remote_code=False,
+        type='ais_bench.benchmark.datasets.synthetic.SyntheticDataset'),
+    ]
+infer=dict(
+    partitioner=dict(
+        out_dir='/home/yangcheng/benchmark/output/sweep_b05/20261103_114006/predictions/',
+        type='ais_bench.benchmark.partitioners.naive.NaivePartitioner'),
+    runner=dict(
+        debug=False,
+        max_num_workers=1,
+        max_workers_per_gpu=1,
+        task=dict(
+            type='ais_bench.benchmark.tasks.openicl_api_infer.OpenICLApiInferTask'),
+        type='ais_bench.benchmark.runners.local.LocalRunner'))
+models=[
+    dict(abbr='vllm-api-stream-chat',
+        api_key='',
+        attr='service',
+        batch_size=64,
+        generation_kwargs=dict(
+            ignore_eos=False,
+            temperature=0.01),
+        host_ip='127.0.0.1',
+        host_port=8000,
+        max_out_len=512,
+        model='qwen3.8',
+        path='/mnt/weight/Qwen3.8-27B-w8a8',
+        pred_postprocessor=dict(
+            type='ais_bench.benchmark.utils.postprocess.model_postprocessors.extract_non_reasoning_content'),
+        request_rate=0,
+        retry=2,
+        stream=True,
+        trust_remote_code=False,
+        type='ais_bench.benchmark.models.api_models.vllm_custom_api_chat.VLLMCustomAPIChat',
+        url='',
+        use_timestamp=False),
+    ]
+response_anomaly=dict(
+    enabled=False,
+    msprobe_config_path=None,
+    payload_retention='anomalies',
+    payload_storage=dict(
+        compression='zstd',
+        compression_level=3,
+        format='jsonl',
+        rows_per_shard=2000))
+summarizer=dict(
+    calculator=dict(
+        type='ais_bench.benchmark.calculators.default_perf_metric_calculator.DefaultPerfMetricCalculator'),
+    type='ais_bench.benchmark.summarizers.default_perf.DefaultPerfSummarizer')
+work_dir='/home/yangcheng/benchmark/output/sweep_b05/20261103_114006'

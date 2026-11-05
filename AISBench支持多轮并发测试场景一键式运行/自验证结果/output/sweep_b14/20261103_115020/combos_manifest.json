@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "ais_bench_version": "3.1.0",
+  "created_at": "2026-11-03T11:50:31",
+  "cli_args": {
+    "num_warmups": 1,
+    "batch_size": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536,
+      80000,
+      90000,
+      100000
+    ],
+    "num_prompts": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "request_count": 8,
+    "request_size": 1024,
+    "prefix_len": 0
+  },
+  "warnings": [
+    "`--batch-size`=16 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=32 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=64 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=128 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=256 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=512 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=1024 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=2048 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=4096 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=8192 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=16384 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=32768 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=65536 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=80000 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=90000 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`.",
+    "`--batch-size`=100000 is greater than the effective request count (`--num-prompts`=8): the concurrency window cannot be filled and the actual concurrency never exceeds 8, so the concurrency gain measured at this level is underestimated. Keep `--num-prompts` (or `--request-count`) not smaller than `--batch-size`."
+  ],
+  "combos": [
+    {
+      "index": 0,
+      "model_abbr": "vllm-api-stream-chat-bs1",
+      "dataset_abbr": "synthetic",
+      "batch_size": 1,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 1,
+      "model_abbr": "vllm-api-stream-chat-bs2",
+      "dataset_abbr": "synthetic",
+      "batch_size": 2,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 2,
+      "model_abbr": "vllm-api-stream-chat-bs4",
+      "dataset_abbr": "synthetic",
+      "batch_size": 4,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 3,
+      "model_abbr": "vllm-api-stream-chat-bs8",
+      "dataset_abbr": "synthetic",
+      "batch_size": 8,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 4,
+      "model_abbr": "vllm-api-stream-chat-bs16",
+      "dataset_abbr": "synthetic",
+      "batch_size": 16,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 5,
+      "model_abbr": "vllm-api-stream-chat-bs32",
+      "dataset_abbr": "synthetic",
+      "batch_size": 32,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 6,
+      "model_abbr": "vllm-api-stream-chat-bs64",
+      "dataset_abbr": "synthetic",
+      "batch_size": 64,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 7,
+      "model_abbr": "vllm-api-stream-chat-bs128",
+      "dataset_abbr": "synthetic",
+      "batch_size": 128,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 8,
+      "model_abbr": "vllm-api-stream-chat-bs256",
+      "dataset_abbr": "synthetic",
+      "batch_size": 256,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 9,
+      "model_abbr": "vllm-api-stream-chat-bs512",
+      "dataset_abbr": "synthetic",
+      "batch_size": 512,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 10,
+      "model_abbr": "vllm-api-stream-chat-bs1024",
+      "dataset_abbr": "synthetic",
+      "batch_size": 1024,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 11,
+      "model_abbr": "vllm-api-stream-chat-bs2048",
+      "dataset_abbr": "synthetic",
+      "batch_size": 2048,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 12,
+      "model_abbr": "vllm-api-stream-chat-bs4096",
+      "dataset_abbr": "synthetic",
+      "batch_size": 4096,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 13,
+      "model_abbr": "vllm-api-stream-chat-bs8192",
+      "dataset_abbr": "synthetic",
+      "batch_size": 8192,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 14,
+      "model_abbr": "vllm-api-stream-chat-bs16384",
+      "dataset_abbr": "synthetic",
+      "batch_size": 16384,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 15,
+      "model_abbr": "vllm-api-stream-chat-bs32768",
+      "dataset_abbr": "synthetic",
+      "batch_size": 32768,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 16,
+      "model_abbr": "vllm-api-stream-chat-bs65536",
+      "dataset_abbr": "synthetic",
+      "batch_size": 65536,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 17,
+      "model_abbr": "vllm-api-stream-chat-bs80000",
+      "dataset_abbr": "synthetic",
+      "batch_size": 80000,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 18,
+      "model_abbr": "vllm-api-stream-chat-bs90000",
+      "dataset_abbr": "synthetic",
+      "batch_size": 90000,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    },
+    {
+      "index": 19,
+      "model_abbr": "vllm-api-stream-chat-bs100000",
+      "dataset_abbr": "synthetic",
+      "batch_size": 100000,
+      "num_prompts": 8,
+      "request_count": 8,
+      "model_config": {
+        "abbr": "vllm-api-stream-chat",
+        "model_name": "qwen3.8",
+        "stream": true,
+        "ttft_valid": true,
+        "use_timestamp": false,
+        "max_out_len": 512
+      },
+      "dataset_config": {
+        "Type": "tokenid",
+        "RequestSize": 1024,
+        "PrefixLen": 0
+      }
+    }
+  ]
+}

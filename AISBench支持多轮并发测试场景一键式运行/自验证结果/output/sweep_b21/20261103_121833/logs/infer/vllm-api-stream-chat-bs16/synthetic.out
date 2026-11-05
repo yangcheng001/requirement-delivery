@@ -1,0 +1,18 @@
+[2026-11-03 12:20:46,614] [ais_bench] [[32mINFO[0m] Task [vllm-api-stream-chat-bs16/synthetic]
+[2026-11-03 12:20:47,559] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-11-03 12:20:47,614] [ais_bench] [[32mINFO[0m] prefix length: 0
+Constructing synthetic tokenid datasets ...:   0%|          | 0/16 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 16/16 [00:00<00:00, 794.60it/s]
+[2026-11-03 12:20:47,820] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-11-03 12:20:47,823] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-11-03 12:20:47,827] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 16
+Warmup:   0%|          | 0/1 [00:00<?, ?case/s]Warmup: 100%|██████████| 1/1 [00:11<00:00, 11.08s/case]Warmup: 100%|██████████| 1/1 [00:11<00:00, 11.08s/case]
+[2026-11-03 12:20:58,911] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.11826420 MB
+[2026-11-03 12:20:58,911] [ais_bench] [[32mINFO[0m] Memory usage check passed: 9.44% < 80% (Available: 1707.89 GB)
+[2026-11-03 12:20:58,914] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-11-03 12:20:58,914] [ais_bench] [[32mINFO[0m] Traffic request rate: 0 RPS with burstiness 1.0.
+[2026-11-03 12:20:58,914] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-11-03 12:20:58,915] [ais_bench] [[32mINFO[0m] Total concurrency: 16, per worker concurrency: [16]
+[2026-11-03 12:20:58,915] [ais_bench] [[32mINFO[0m] Total data num: 16, per worker data num: [16]
+[2026-11-03 12:20:59,057] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-11-03 12:21:25,186] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 38.57s
+[2026-11-03 12:21:25,408] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

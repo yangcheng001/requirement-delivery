@@ -1,0 +1,19 @@
+[2026-11-03 11:37:00,341] [ais_bench] [[32mINFO[0m] Task [vllm-api-stream-chat-bs4/synthetic]
+[2026-11-03 11:37:01,293] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-11-03 11:37:01,334] [ais_bench] [[32mINFO[0m] prefix length: 0
+Constructing synthetic tokenid datasets ...:   0%|          | 0/16 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 16/16 [00:00<00:00, 1014.23it/s]
+[2026-11-03 11:37:01,535] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-11-03 11:37:01,536] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-11-03 11:37:01,540] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 4
+Warmup:   0%|          | 0/1 [00:00<?, ?case/s][2026-11-03 11:37:08,534] [ais_bench] [[33mWARNING[0m] Failed to parse JSON from status file '/home/yangcheng/benchmark/output/sweep_b02/20261103_113635/status_tmp/tmp_vllm-api-stream-chat-bs4_synthetic.json': Expecting value: line 1 column 1 (char 0). Starting with empty status list.
+Warmup: 100%|██████████| 1/1 [00:12<00:00, 12.76s/case]Warmup: 100%|██████████| 1/1 [00:12<00:00, 12.76s/case]
+[2026-11-03 11:37:14,305] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.02942181 MB
+[2026-11-03 11:37:14,305] [ais_bench] [[32mINFO[0m] Memory usage check passed: 9.18% < 80% (Available: 1712.75 GB)
+[2026-11-03 11:37:14,307] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-11-03 11:37:14,307] [ais_bench] [[32mINFO[0m] Traffic request rate: 0 RPS with burstiness 1.0.
+[2026-11-03 11:37:14,307] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-11-03 11:37:14,308] [ais_bench] [[32mINFO[0m] Total concurrency: 4, per worker concurrency: [4]
+[2026-11-03 11:37:14,308] [ais_bench] [[32mINFO[0m] Total data num: 4, per worker data num: [4]
+[2026-11-03 11:37:14,450] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-11-03 11:37:31,569] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 31.23s
+[2026-11-03 11:37:31,609] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

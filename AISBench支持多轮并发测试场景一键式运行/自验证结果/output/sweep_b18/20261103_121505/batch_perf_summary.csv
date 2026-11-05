@@ -1,0 +1,30 @@
+Model Abbr,Dataset Abbr,Batch Size,Num Prompts,Task Status,Performance Parameters,Stage,Average,Min,Max,Median,P75,P90,P99,N
+vllm-api-stream-chat-bs8,gsm8k,8,8,success,E2EL,total,13888.5 ms,9992.9 ms,18446.0 ms,12860.1 ms,18323.4 ms,18391.4 ms,18440.6 ms,8
+vllm-api-stream-chat-bs8,gsm8k,8,8,success,TTFT,total,1980.1 ms,188.5 ms,3729.8 ms,2155.6 ms,2722.1 ms,3281.1 ms,3684.9 ms,8
+vllm-api-stream-chat-bs8,gsm8k,8,8,success,TPOT,total,35.2 ms,28.8 ms,43.6 ms,33.7 ms,38.9 ms,40.4 ms,43.3 ms,8
+vllm-api-stream-chat-bs8,gsm8k,8,8,success,ITL,total,33.8 ms,0.1 ms,526.2 ms,29.5 ms,30.5 ms,32.0 ms,288.6 ms,8
+vllm-api-stream-chat-bs8,gsm8k,8,8,success,InputTokens,total,1531.0,1500.0,1585.0,1529.5,1539.25,1555.6,1582.06,8
+vllm-api-stream-chat-bs8,gsm8k,8,8,success,OutputTokens,total,351.0,214.0,512.0,313.0,512.0,512.0,512.0,8
+vllm-api-stream-chat-bs8,gsm8k,8,8,success,OutputTokenThroughput,total,24.5106 token/s,21.2738 token/s,27.9652 token/s,24.2261 token/s,27.7861 token/s,27.9017 token/s,27.9588 token/s,8
+vllm-api-stream-chat-bs8,gsm8k,8,8,success,PrefillTokenThroughput,total,1815.2745 token/s,413.6986 token/s,8160.479 token/s,743.9696 token/s,1474.8881 token/s,3933.0308 token/s,7737.7341 token/s,8
+vllm-api-stream-chat-bs16,gsm8k,16,16,success,E2EL,total,18111.6 ms,11498.8 ms,22593.5 ms,17563.5 ms,22457.1 ms,22552.0 ms,22592.8 ms,16
+vllm-api-stream-chat-bs16,gsm8k,16,16,success,TTFT,total,3138.8 ms,190.4 ms,6124.1 ms,3097.0 ms,4792.9 ms,5286.3 ms,6026.9 ms,16
+vllm-api-stream-chat-bs16,gsm8k,16,16,success,TPOT,total,42.6 ms,34.1 ms,64.2 ms,39.3 ms,48.9 ms,54.1 ms,62.8 ms,16
+vllm-api-stream-chat-bs16,gsm8k,16,16,success,ITL,total,40.3 ms,0.0 ms,546.6 ms,33.5 ms,34.4 ms,36.0 ms,390.2 ms,16
+vllm-api-stream-chat-bs16,gsm8k,16,16,success,InputTokens,total,1537.375,1500.0,1585.0,1534.0,1541.5,1573.0,1583.95,16
+vllm-api-stream-chat-bs16,gsm8k,16,16,success,OutputTokens,total,370.1875,169.0,512.0,344.5,512.0,512.0,512.0,16
+vllm-api-stream-chat-bs16,gsm8k,16,16,success,OutputTokenThroughput,total,19.8315 token/s,14.6972 token/s,22.844 token/s,19.6064 token/s,22.6847 token/s,22.7944 token/s,22.8379 token/s,16
+vllm-api-stream-chat-bs16,gsm8k,16,16,success,PrefillTokenThroughput,total,1124.3981 token/s,256.0379 token/s,8075.9997 token/s,507.9419 token/s,954.092 token/s,1683.7084 token/s,7180.3879 token/s,16
+vllm-api-stream-chat-bs32,gsm8k,32,32,success,E2EL,total,24229.8 ms,17532.2 ms,29649.9 ms,24597.4 ms,27575.4 ms,29485.7 ms,29610.4 ms,32
+vllm-api-stream-chat-bs32,gsm8k,32,32,success,TTFT,total,5304.1 ms,213.2 ms,10751.1 ms,4612.9 ms,7856.4 ms,9641.5 ms,10627.0 ms,32
+vllm-api-stream-chat-bs32,gsm8k,32,32,success,TPOT,total,55.5 ms,40.2 ms,92.8 ms,52.9 ms,58.8 ms,72.2 ms,87.1 ms,32
+vllm-api-stream-chat-bs32,gsm8k,32,32,success,ITL,total,53.8 ms,0.0 ms,572.6 ms,40.7 ms,42.9 ms,45.5 ms,416.5 ms,32
+vllm-api-stream-chat-bs32,gsm8k,32,32,success,InputTokens,total,1532.4062,1500.0,1585.0,1531.0,1539.5,1542.9,1582.83,32
+vllm-api-stream-chat-bs32,gsm8k,32,32,success,OutputTokens,total,350.9375,175.0,512.0,352.5,447.5,512.0,512.0,32
+vllm-api-stream-chat-bs32,gsm8k,32,32,success,OutputTokenThroughput,total,14.1264 token/s,9.7517 token/s,17.3987 token/s,14.2909 token/s,16.2176 token/s,17.3529 token/s,17.3895 token/s,32
+vllm-api-stream-chat-bs32,gsm8k,32,32,success,PrefillTokenThroughput,total,652.4548 token/s,142.9619 token/s,7214.5466 token/s,331.4798 token/s,556.9783 token/s,948.9596 token/s,5612.5977 token/s,32
+
+Model Abbr,Dataset Abbr,Batch Size,Num Prompts,Task Status,Benchmark Duration,Total Requests,Failed Requests,Success Requests,Concurrency,Max Concurrency,Request Throughput,Total Input Tokens,Total Generated Tokens,Input Token Throughput,Output Token Throughput,Total Token Throughput
+vllm-api-stream-chat-bs8,gsm8k,8,8,success,18493.3111 ms,8,0,8,6.008,8,0.4326 req/s,12248,2808,662.2935 token/s,151.8387 token/s,814.1322 token/s
+vllm-api-stream-chat-bs16,gsm8k,16,16,success,22674.3501 ms,16,0,16,12.7803,16,0.7056 req/s,24598,5923,1084.8381 token/s,261.2203 token/s,1346.0584 token/s
+vllm-api-stream-chat-bs32,gsm8k,32,32,success,29777.7113 ms,32,0,32,26.0381,32,1.0746 req/s,49037,11230,1646.7686 token/s,377.1277 token/s,2023.8963 token/s

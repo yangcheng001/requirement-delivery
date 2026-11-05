@@ -1,0 +1,20 @@
+[2026-10-26 12:14:10,264] [ais_bench] [[32mINFO[0m] Task [vllm-api-general-stream/synthetic]
+[2026-10-26 12:14:11,232] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-10-26 12:14:11,274] [ais_bench] [[32mINFO[0m] prefix length: 6554
+Constructing synthetic tokenid datasets ...:   0%|          | 0/64 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...:  89%|████████▉ | 57/64 [00:00<00:00, 566.73it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 64/64 [00:00<00:00, 568.33it/s]
+[2026-10-26 12:14:11,625] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-10-26 12:14:11,631] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-10-26 12:14:11,635] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 16
+Warmup:   0%|          | 0/16 [00:00<?, ?case/s]Warmup:   6%|▋         | 1/16 [01:22<20:33, 82.26s/case]Warmup:  12%|█▎        | 2/16 [01:22<07:55, 34.00s/case]Warmup:  19%|█▉        | 3/16 [01:22<04:01, 18.57s/case]Warmup:  25%|██▌       | 4/16 [01:22<02:16, 11.34s/case]Warmup:  31%|███▏      | 5/16 [01:23<01:20,  7.32s/case]Warmup:  38%|███▊      | 6/16 [01:23<00:49,  4.90s/case]Warmup:  44%|████▍     | 7/16 [01:23<00:30,  3.36s/case]Warmup:  50%|█████     | 8/16 [01:23<00:18,  2.37s/case]Warmup:  56%|█████▋    | 9/16 [01:23<00:11,  1.68s/case]Warmup:  62%|██████▎   | 10/16 [01:24<00:07,  1.22s/case]Warmup:  69%|██████▉   | 11/16 [01:24<00:04,  1.10case/s]Warmup:  75%|███████▌  | 12/16 [01:24<00:02,  1.46case/s]Warmup:  81%|████████▏ | 13/16 [01:24<00:01,  1.90case/s]Warmup:  88%|████████▊ | 14/16 [01:24<00:00,  2.35case/s]Warmup:  94%|█████████▍| 15/16 [01:25<00:00,  2.92case/s]Warmup: 100%|██████████| 16/16 [01:25<00:00,  3.56case/s]Warmup: 100%|██████████| 16/16 [01:25<00:00,  5.32s/case]
+[2026-10-26 12:15:36,801] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.92779446 MB
+[2026-10-26 12:15:36,802] [ais_bench] [[32mINFO[0m] Memory usage check passed: 6.60% < 80% (Available: 1761.35 GB)
+[2026-10-26 12:15:36,805] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-10-26 12:15:36,805] [ais_bench] [[32mINFO[0m] Traffic request rate: 0.0 RPS with burstiness 1.0.
+[2026-10-26 12:15:36,805] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-10-26 12:15:36,805] [ais_bench] [[32mINFO[0m] Total concurrency: 16, per worker concurrency: [16]
+[2026-10-26 12:15:36,805] [ais_bench] [[32mINFO[0m] Total data num: 16, per worker data num: [16]
+[2026-10-26 12:15:36,946] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-10-26 12:15:48,517] [ais_bench] [[33mWARNING[0m] Failed to parse JSON from status file '/home/yangcheng/benchmark/outputs/aisbench_qwen38/cache80/20261026_115837/bs16/20261026_121345/status_tmp/tmp_vllm-api-general-stream_synthetic.json': Expecting value: line 1 column 1 (char 0). Starting with empty status list.
+[2026-10-26 12:16:28,610] [ais_bench] [[33mWARNING[0m] Failed to parse JSON from status file '/home/yangcheng/benchmark/outputs/aisbench_qwen38/cache80/20261026_115837/bs16/20261026_121345/status_tmp/tmp_vllm-api-general-stream_synthetic.json': Extra data: line 1 column 3 (char 2). Starting with empty status list.
+[2026-10-26 12:17:04,138] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 173.88s
+[2026-10-26 12:17:04,193] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

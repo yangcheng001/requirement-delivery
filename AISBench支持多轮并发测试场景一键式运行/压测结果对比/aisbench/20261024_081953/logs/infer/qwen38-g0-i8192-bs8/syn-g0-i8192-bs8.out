@@ -1,0 +1,18 @@
+[2026-10-24 08:30:52,047] [ais_bench] [[32mINFO[0m] Task [qwen38-g0-i8192-bs8/syn-g0-i8192-bs8]
+[2026-10-24 08:30:53,002] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-10-24 08:30:53,017] [ais_bench] [[32mINFO[0m] prefix length: 6554
+Constructing synthetic tokenid datasets ...:   0%|          | 0/8 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 8/8 [00:00<00:00, 705.44it/s]
+[2026-10-24 08:30:53,225] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-10-24 08:30:53,228] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-10-24 08:30:53,232] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 8
+Warmup:   0%|          | 0/16 [00:00<?, ?case/s]Warmup:   6%|▋         | 1/16 [00:50<12:38, 50.58s/case]Warmup:  19%|█▉        | 3/16 [00:50<02:51, 13.18s/case]Warmup:  31%|███▏      | 5/16 [00:51<01:13,  6.71s/case]Warmup:  38%|███▊      | 6/16 [00:52<00:50,  5.02s/case]Warmup:  44%|████▍     | 7/16 [00:52<00:33,  3.74s/case]Warmup:  50%|█████     | 8/16 [00:53<00:22,  2.80s/case]Warmup:  56%|█████▋    | 9/16 [01:37<01:42, 14.67s/case]Warmup:  69%|██████▉   | 11/16 [01:37<00:40,  8.07s/case]Warmup:  81%|████████▏ | 13/16 [01:37<00:14,  4.93s/case]Warmup:  94%|█████████▍| 15/16 [01:37<00:03,  3.19s/case]Warmup: 100%|██████████| 16/16 [01:37<00:00,  6.10s/case]
+[2026-10-24 08:32:30,859] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.46137524 MB
+[2026-10-24 08:32:30,860] [ais_bench] [[32mINFO[0m] Memory usage check passed: 9.40% < 80% (Available: 1708.52 GB)
+[2026-10-24 08:32:30,862] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-10-24 08:32:30,862] [ais_bench] [[32mINFO[0m] Traffic request rate: 0 RPS with burstiness 1.0.
+[2026-10-24 08:32:30,862] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-10-24 08:32:30,863] [ais_bench] [[32mINFO[0m] Total concurrency: 8, per worker concurrency: [8]
+[2026-10-24 08:32:30,863] [ais_bench] [[32mINFO[0m] Total data num: 8, per worker data num: [8]
+[2026-10-24 08:32:31,005] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-10-24 08:33:19,156] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 147.11s
+[2026-10-24 08:33:19,519] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

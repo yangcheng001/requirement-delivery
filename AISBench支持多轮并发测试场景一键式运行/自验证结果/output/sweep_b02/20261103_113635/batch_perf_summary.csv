@@ -1,0 +1,30 @@
+Model Abbr,Dataset Abbr,Batch Size,Num Prompts,Task Status,Performance Parameters,Stage,Average,Min,Max,Median,P75,P90,P99,N
+vllm-api-stream-chat-bs4,synthetic,4,4,success,E2EL,total,12510.7 ms,9161.1 ms,15400.0 ms,12740.8 ms,15388.0 ms,15395.2 ms,15399.5 ms,4
+vllm-api-stream-chat-bs4,synthetic,4,4,success,TTFT,total,1087.7 ms,342.7 ms,1823.5 ms,1092.3 ms,1458.1 ms,1677.3 ms,1808.9 ms,4
+vllm-api-stream-chat-bs4,synthetic,4,4,success,TPOT,total,29.1 ms,26.6 ms,32.3 ms,28.9 ms,30.7 ms,31.7 ms,32.2 ms,4
+vllm-api-stream-chat-bs4,synthetic,4,4,success,ITL,total,28.4 ms,0.1 ms,494.4 ms,27.1 ms,27.3 ms,27.4 ms,30.6 ms,4
+vllm-api-stream-chat-bs4,synthetic,4,4,success,InputTokens,total,1150.0,1135.0,1175.0,1145.0,1154.0,1166.6,1174.16,4
+vllm-api-stream-chat-bs4,synthetic,4,4,success,OutputTokens,total,401.25,274.0,512.0,409.5,512.0,512.0,512.0,4
+vllm-api-stream-chat-bs4,synthetic,4,4,success,OutputTokenThroughput,total,31.71 token/s,29.9091 token/s,33.2814 token/s,31.8248 token/s,33.2554 token/s,33.271 token/s,33.2804 token/s,4
+vllm-api-stream-chat-bs4,synthetic,4,4,success,PrefillTokenThroughput,total,1547.2489 token/s,622.4241 token/s,3335.1717 token/s,1115.6998 token/s,1847.8448 token/s,2740.241 token/s,3275.6786 token/s,4
+vllm-api-stream-chat-bs8,synthetic,8,8,success,E2EL,total,17129.2 ms,9055.8 ms,18355.8 ms,18273.0 ms,18311.5 ms,18344.3 ms,18354.7 ms,8
+vllm-api-stream-chat-bs8,synthetic,8,8,success,TTFT,total,1711.4 ms,348.5 ms,3096.0 ms,1668.7 ms,2446.7 ms,2834.8 ms,3069.9 ms,8
+vllm-api-stream-chat-bs8,synthetic,8,8,success,TPOT,total,32.7 ms,29.9 ms,34.9 ms,33.2 ms,33.7 ms,34.5 ms,34.9 ms,8
+vllm-api-stream-chat-bs8,synthetic,8,8,success,ITL,total,32.5 ms,0.0 ms,507.6 ms,29.9 ms,30.1 ms,30.6 ms,34.0 ms,8
+vllm-api-stream-chat-bs8,synthetic,8,8,success,InputTokens,total,1136.625,1128.0,1159.0,1133.0,1137.75,1149.9,1158.09,8
+vllm-api-stream-chat-bs8,synthetic,8,8,success,OutputTokens,total,473.125,201.0,512.0,512.0,512.0,512.0,512.0,8
+vllm-api-stream-chat-bs8,synthetic,8,8,success,OutputTokenThroughput,total,27.279 token/s,22.1958 token/s,28.1424 token/s,27.9895 token/s,28.0434 token/s,28.0907 token/s,28.1372 token/s,8
+vllm-api-stream-chat-bs8,synthetic,8,8,success,PrefillTokenThroughput,total,1060.9263 token/s,366.2754 token/s,3257.2505 token/s,685.3493 token/s,1154.5327 token/s,2070.7168 token/s,3138.5971 token/s,8
+vllm-api-stream-chat-bs16,synthetic,16,16,success,E2EL,total,21949.2 ms,13269.6 ms,23655.0 ms,23463.0 ms,23545.5 ms,23619.4 ms,23652.5 ms,16
+vllm-api-stream-chat-bs16,synthetic,16,16,success,TTFT,total,3404.3 ms,356.7 ms,6562.5 ms,3297.9 ms,4993.5 ms,5966.4 ms,6509.8 ms,16
+vllm-api-stream-chat-bs16,synthetic,16,16,success,TPOT,total,40.5 ms,33.4 ms,55.8 ms,40.3 ms,42.2 ms,44.6 ms,54.2 ms,16
+vllm-api-stream-chat-bs16,synthetic,16,16,success,ITL,total,39.8 ms,0.0 ms,500.6 ms,33.5 ms,34.1 ms,35.1 ms,368.9 ms,16
+vllm-api-stream-chat-bs16,synthetic,16,16,success,InputTokens,total,1149.375,1133.0,1167.0,1150.0,1153.75,1163.0,1166.7,16
+vllm-api-stream-chat-bs16,synthetic,16,16,success,OutputTokens,total,465.375,202.0,512.0,512.0,512.0,512.0,512.0,16
+vllm-api-stream-chat-bs16,synthetic,16,16,success,OutputTokenThroughput,total,20.8982 token/s,15.2228 token/s,21.9816 token/s,21.7596 token/s,21.8384 token/s,21.9045 token/s,21.9737 token/s,16
+vllm-api-stream-chat-bs16,synthetic,16,16,success,PrefillTokenThroughput,total,649.0299 token/s,174.7812 token/s,3232.6611 token/s,348.1277 token/s,636.5075 token/s,1301.3026 token/s,2981.9887 token/s,16
+
+Model Abbr,Dataset Abbr,Batch Size,Num Prompts,Task Status,Benchmark Duration,Total Requests,Failed Requests,Success Requests,Concurrency,Max Concurrency,Request Throughput,Total Input Tokens,Total Generated Tokens,Input Token Throughput,Output Token Throughput,Total Token Throughput
+vllm-api-stream-chat-bs4,synthetic,4,4,success,15422.6076 ms,4,0,4,3.2448,4,0.2594 req/s,4600,1605,298.2634 token/s,104.068 token/s,402.3314 token/s
+vllm-api-stream-chat-bs8,synthetic,8,8,success,18407.1929 ms,8,0,8,7.4446,8,0.4346 req/s,9093,3785,493.9917 token/s,205.6261 token/s,699.6178 token/s
+vllm-api-stream-chat-bs16,synthetic,16,16,success,23758.8693 ms,16,0,16,14.7813,16,0.6734 req/s,18390,7446,774.0267 token/s,313.3988 token/s,1087.4255 token/s

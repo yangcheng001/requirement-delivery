@@ -1,0 +1,18 @@
+[2026-11-04 03:26:48,722] [ais_bench] [[32mINFO[0m] Task [vllm-api-stream-chat-bs4/synthetic]
+[2026-11-04 03:26:49,706] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-11-04 03:26:49,761] [ais_bench] [[32mINFO[0m] prefix length: 0
+Constructing synthetic tokenid datasets ...:   0%|          | 0/16 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 16/16 [00:00<00:00, 713.35it/s]
+[2026-11-04 03:26:49,986] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-11-04 03:26:49,987] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-11-04 03:26:49,990] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 4
+Warmup:   0%|          | 0/1 [00:00<?, ?case/s]Warmup: 100%|██████████| 1/1 [00:07<00:00,  7.31s/case]Warmup: 100%|██████████| 1/1 [00:07<00:00,  7.31s/case]
+[2026-11-04 03:26:57,304] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.02972984 MB
+[2026-11-04 03:26:57,304] [ais_bench] [[32mINFO[0m] Memory usage check passed: 8.64% < 80% (Available: 1722.82 GB)
+[2026-11-04 03:26:57,306] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-11-04 03:26:57,306] [ais_bench] [[32mINFO[0m] Traffic request rate: 0 RPS with burstiness 1.0.
+[2026-11-04 03:26:57,306] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-11-04 03:26:57,307] [ais_bench] [[32mINFO[0m] Total concurrency: 4, per worker concurrency: [4]
+[2026-11-04 03:26:57,307] [ais_bench] [[32mINFO[0m] Total data num: 4, per worker data num: [4]
+[2026-11-04 03:26:57,448] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-11-04 03:27:14,565] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 25.84s
+[2026-11-04 03:27:14,838] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

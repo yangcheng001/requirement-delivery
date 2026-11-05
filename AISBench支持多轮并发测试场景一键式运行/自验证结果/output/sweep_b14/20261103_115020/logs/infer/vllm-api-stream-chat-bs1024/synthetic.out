@@ -1,0 +1,18 @@
+[2026-11-03 12:01:49,056] [ais_bench] [[32mINFO[0m] Task [vllm-api-stream-chat-bs1024/synthetic]
+[2026-11-03 12:01:49,985] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-11-03 12:01:50,027] [ais_bench] [[32mINFO[0m] prefix length: 0
+Constructing synthetic tokenid datasets ...:   0%|          | 0/8 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 8/8 [00:00<00:00, 1013.58it/s]
+[2026-11-03 12:01:50,225] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-11-03 12:01:50,227] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-11-03 12:01:50,231] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 1024
+Warmup:   0%|          | 0/1 [00:00<?, ?case/s]Warmup: 100%|██████████| 1/1 [00:09<00:00,  9.28s/case]Warmup: 100%|██████████| 1/1 [00:09<00:00,  9.28s/case]
+[2026-11-03 12:01:59,510] [ais_bench] [[32mINFO[0m] Dataset needed memory size: 0.05820179 MB
+[2026-11-03 12:01:59,511] [ais_bench] [[32mINFO[0m] Memory usage check passed: 9.37% < 80% (Available: 1709.18 GB)
+[2026-11-03 12:01:59,512] [ais_bench] [[33mWARNING[0m] The request rate is below 0.1, resulting in an excessively long interval between two consecutive requests.
+[2026-11-03 12:01:59,512] [ais_bench] [[32mINFO[0m] Traffic request rate: 0 RPS with burstiness 1.0.
+[2026-11-03 12:01:59,513] [ais_bench] [[32mINFO[0m] Request rate (0.0) or ramp end rps (None) < 0.001, sending all requests simultaneously
+[2026-11-03 12:01:59,513] [ais_bench] [[32mINFO[0m] Total concurrency: 1024, per worker concurrency: [342, 341, 341]
+[2026-11-03 12:01:59,513] [ais_bench] [[32mINFO[0m] Total data num: 8, per worker data num: [2, 3, 3]
+[2026-11-03 12:01:59,700] [ais_bench] [[32mINFO[0m] All subprocesses have finished deserializing the first batch of data
+[2026-11-03 12:02:19,824] [ais_bench] [[32mINFO[0m] Api infer task time elapsed: 30.77s
+[2026-11-03 12:02:20,053] [ais_bench] [[32mINFO[0m] Task state is finish, exit loop

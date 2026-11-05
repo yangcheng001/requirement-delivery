@@ -1,0 +1,5 @@
+Performance Parameters,Stage,Average,Min,Max,Median,P75,P90,P99,N
+E2EL,total,13129.5 ms,6594.6 ms,15345.7 ms,15288.9 ms,15319.1 ms,15335.1 ms,15344.7 ms,4
+InputTokens,total,1143.5,1129.0,1151.0,1147.0,1150.25,1150.7,1150.97,4
+OutputTokens,total,431.0,188.0,512.0,512.0,512.0,512.0,512.0,4
+OutputTokenThroughput,total,32.2123 token/s,28.5081 token/s,33.535 token/s,33.4031 token/s,33.4651 token/s,33.507 token/s,33.5322 token/s,4

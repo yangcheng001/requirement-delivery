@@ -1,0 +1,90 @@
+2026-11-02 02:46:38.650 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-11-02 02:46:38.664 - aiperf.common.scenario.validator - INFO - Scenario 'inferencex-agentx-mvp': setting profiling-phase timing_mode=agentic_replay.
+2026-11-02 02:46:38.664 - aiperf.common.scenario.validator - INFO - Scenario 'inferencex-agentx-mvp': forcing --streaming=true (was unset).
+2026-11-02 02:46:38.664 - aiperf.common.scenario.validator - INFO - Scenario 'inferencex-agentx-mvp': injecting extra_inputs.ignore_eos=true (was absent).
+2026-11-02 02:46:38.665 - aiperf.common.scenario.validator - INFO - Scenario 'inferencex-agentx-mvp': auto-set --cache-bust=first_turn_prefix (was at default none).
+2026-11-02 02:46:38.665 - aiperf.common.scenario.validator - INFO - Scenario 'inferencex-agentx-mvp': auto-set --trajectory-start-min-ratio=0.0 (was at default 0.25).
+2026-11-02 02:46:38.665 - aiperf.common.scenario.validator - INFO - Scenario 'inferencex-agentx-mvp': auto-set --trajectory-start-max-ratio=1.0 (was at default 0.75).
+2026-11-02 02:46:38.665 - aiperf.common.scenario.validator - INFO - Scenario 'inferencex-agentx-mvp': auto-set --system-idle-gap-cap-seconds=10.0 (was unset).
+2026-11-02 02:46:38.665 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --hf-weka-dataset: got '/home/yangcheng/.cache/modelscope/datasets/evalscope--cc-traces-weka-062126-256k/snapshots/a97a07a0474f9287023827b89a1478e52f1917da', required 'semianalysisai/cc-traces-weka-062126' (scenario 'inferencex-agentx-mvp' only allows --public-dataset weka_hf with hf_weka_dataset=semianalysisai/cc-traces-weka-062126)
+2026-11-02 02:46:38.665 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --benchmark-duration: got 60.0, required '>=900' (scenario 'inferencex-agentx-mvp' requires duration >= 900s to reach steady state and trigger KV offloading)
+2026-11-02 02:46:39.088 - server_metrics_manager - INFO - Server Metrics: Discovered 1 endpoints: ['http://localhost:8000/metrics']
+2026-11-02 02:46:39.103 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-11-02 02:46:39.136 - GPUTelemetryJSONLWriter_2a710c04 - INFO - GPU telemetry export enabled: /home/yangcheng/evalscope/outputs/20261102_023239/qwen3.8/agentx_256k/parallel_1/aiperf/gpu_telemetry_export.jsonl
+2026-11-02 02:46:39.137 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-11-02 02:46:39.146 - OTelMetricsResultsProcessor_f3ea0ce7 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-11-02 02:46:39.147 - RecordExportJSONLWriter_28b18899 - INFO - Record metrics export enabled: /home/yangcheng/evalscope/outputs/20261102_023239/qwen3.8/agentx_256k/parallel_1/aiperf/profile_export.jsonl
+2026-11-02 02:46:39.159 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-11-02 02:46:39.214 - system_controller - INFO - Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager')
+2026-11-02 02:46:39.215 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-11-02 02:46:39.249 - system_controller - INFO - Registered Record Processor (id: 'record_processor_b3d21b8e')
+2026-11-02 02:46:39.315 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-11-02 02:46:39.423 - system_controller - INFO - Registered Worker (id: 'worker_927c2b5e')
+2026-11-02 02:46:39.555 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-11-02 02:46:39.555 - system_controller - INFO - Configuring all services to start profiling
+2026-11-02 02:46:39.556 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-11-02 02:46:39.556 - InferenceResultParser_6e3f5f34 - INFO - Tokenization is disabled for this endpoint, skipping tokenizer configuration
+2026-11-02 02:46:39.560 - dataset_manager - INFO - Configuring tokenizer(s) for dataset manager
+2026-11-02 02:46:39.587 - server_metrics_manager - INFO - Server Metrics: Capturing baseline metrics...
+2026-11-02 02:46:39.589 - gpu_telemetry_manager - WARNING - GPU Telemetry: http://localhost:9400/metrics is not reachable
+2026-11-02 02:46:39.591 - gpu_telemetry_manager - WARNING - GPU Telemetry: http://localhost:9401/metrics is not reachable
+2026-11-02 02:46:39.591 - system_controller - INFO - DCGM telemetry skipped: no telemetry sources reachable
+2026-11-02 02:46:39.592 - system_controller - INFO - Waiting for result domains: profile, server_metrics
+2026-11-02 02:46:39.628 - http://localhost:8000/metrics - INFO - Skipping unsupported summary metric: http_request_size_bytes
+2026-11-02 02:46:39.628 - http://localhost:8000/metrics - INFO - Skipping unsupported summary metric: http_response_size_bytes
+2026-11-02 02:46:39.630 - system_controller - INFO - Server metrics enabled - 1/1 endpoint(s) reachable.
+2026-11-02 02:46:42.363 - dataset_manager - INFO - Tokenizer(s) configured in 2.80 seconds
+2026-11-02 02:46:42.363 - dataset_manager - INFO - Configuring dataset for dataset_manager
+2026-11-02 02:46:44.599 - SemiAnalysisCCTracesWekaLoader - INFO - Loading HuggingFace dataset '/home/yangcheng/.cache/modelscope/datasets/evalscope--cc-traces-weka-062126-256k/snapshots/a97a07a0474f9287023827b89a1478e52f1917da' (split=train)
+2026-11-02 02:47:12.462 - aiperf.dataset.loader.selection - INFO - weka trace selection [/home/yangcheng/.cache/modelscope/datasets/evalscope--cc-traces-weka-062126-256k/snapshots/a97a07a0474f9287023827b89a1478e52f1917da]: scanned 4, rejected_by_maxctx 0 (--max-context-length=None), eligible 4, loaded 4 (--num-dataset-entries=4), largest_observed_peak_context 255,034
+2026-11-02 02:47:12.463 - SemiAnalysisCCTracesWekaLoader - INFO - Loaded 4/393 eligible traces (filter-then-cap; --num-dataset-entries=4, --max-context-length=None)
+2026-11-02 02:47:12.818 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: reconstructed 1/4 (25%) parent conversations in 0.3s (3.9 traces/s)
+2026-11-02 02:47:12.930 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: reconstructed 2/4 (50%) parent conversations in 0.4s (5.4 traces/s)
+2026-11-02 02:47:13.092 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: reconstructed 3/4 (75%) parent conversations in 0.5s (5.6 traces/s)
+2026-11-02 02:47:13.309 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: reconstructed 4/4 (100%) parent conversations in 0.7s (5.3 traces/s)
+2026-11-02 02:47:14.526 - aiperf.dataset.loader.weka_trace - WARNING - Authored inter-turn delay exceeds 60s on 41 turn(s) (max observed: 63,370,359.0 ms). The benchmark will sleep for that long before dispatching. Pass --inter-turn-delay-cap-seconds to clamp, or fix the authored delay.
+2026-11-02 02:47:14.526 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: flattened-agent detection split 2 trace(s) into 5 extra agent chain(s) (3 aux sidecars [1 reductions], 0 worker-group members, 14 seams merged, 0 empty-hash requests kept on main)
+2026-11-02 02:47:14.526 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: reconstructed 19 conversation(s) in 2.0s (total load+synth+reconstruct: 2.0s)
+2026-11-02 02:47:14.577 - MemoryMapDatasetBackingStore_400f7c4f - INFO - Memory-mapped backing store initialized (streaming to /tmp/aiperf_mmap_a286926f5107/dataset.dat)
+2026-11-02 02:47:14.762 - MemoryMapDatasetBackingStore_400f7c4f - INFO - Data file finalized: 19 conversations, 16.40 MB
+2026-11-02 02:47:14.763 - MemoryMapDatasetBackingStore_400f7c4f - INFO - Index file created: /tmp/aiperf_mmap_a286926f5107/index.dat
+2026-11-02 02:47:14.764 - dataset_manager - INFO - Backing store finalized: client_type=DatasetClientStoreType.MEMORY_MAP format=MemoryMapFormat.CONVERSATION data_file_path=PosixPath('/tmp/aiperf_mmap_a286926f5107/dataset.dat') index_file_path=PosixPath('/tmp/aiperf_mmap_a286926f5107/index.dat') conversation_count=19 total_size_bytes=17196494 compressed=False compressed_data_file_path=None compressed_index_file_path=None compressed_size_bytes=0
+2026-11-02 02:47:14.769 - dataset_manager - INFO - sampling strategy: sequential, unique conversations: 19, unique turn count: 255
+2026-11-02 02:47:14.831 - dataset_manager - INFO - Skipping inputs.json generation
+2026-11-02 02:47:14.842 - aiperf.timing.trajectory_source - INFO - TrajectorySource: built 1 trajectories from 4 traces
+2026-11-02 02:47:14.842 - aiperf.timing.trajectory_source - INFO -   range cfg=[0.00, 1.00]  observed sample pct: min= 21% median= 21% max= 21%
+2026-11-02 02:47:14.842 - aiperf.timing.trajectory_source - INFO -     lane=00  sample_time= 21%  root_next= 38/61  ( 62% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602
+2026-11-02 02:47:14.843 - PhaseOrchestrator_24f5f14e - INFO - Initialized 2 phase(s): ['Warmup', 'Profiling']
+2026-11-02 02:47:15.112 - dataset_manager - INFO - Dataset client initialized and freed 19 conversations from memory
+2026-11-02 02:47:15.141 - aiperf.dataset.mmap_cache - INFO - Populated mmap cache entry /home/yangcheng/.cache/aiperf/dataset_mmap/6c47e9d8530feebe11ac50861896ccd9
+2026-11-02 02:47:15.142 - dataset_manager - INFO - Dataset configured in 32.78 seconds
+2026-11-02 02:47:15.143 - system_controller - INFO - All services configured in 35.59 seconds
+2026-11-02 02:47:15.144 - system_controller - INFO - AIPerf System is CONFIGURED
+2026-11-02 02:47:15.146 - server_metrics_manager - INFO - Server Metrics: Started 1 collector(s) successfully
+2026-11-02 02:47:15.147 - system_controller - INFO - All services started profiling successfully
+2026-11-02 02:47:15.148 - system_controller - INFO - AIPerf System is PROFILING
+2026-11-02 02:47:15.151 - PhaseRunner - NOTICE - Phase warmup (warmup) started | target: 1 requests
+2026-11-02 02:47:15.152 - AgenticReplayTiming - INFO - WARMUP execute: dispatching 1 trajectory credits
+2026-11-02 02:47:15.152 - records_manager - INFO - Credit phase start: warmup
+2026-11-02 02:47:15.153 - AgenticReplayTiming - INFO - WARMUP spread: 0.0s ramp aligning 1 request(s) on t* (earliest fires at 0, last at 0.0s)
+2026-11-02 02:47:15.153 - PhaseRunner - NOTICE - Phase warmup (warmup) sending complete | sent=1, completed=0, in_flight=1 | sessions: sent=1, completed=0
+2026-11-02 02:47:16.213 - aiperf.credit.callback_handler - WARNING - Terminal warmup failure for trace 002001296e8a8c38ad9d7cc436d691afc602; aborting run early (broadcasting ProfileCancelCommand).
+2026-11-02 02:47:16.214 - PhaseRunner - NOTICE - Phase warmup (warmup) complete | completed=1, cancelled=0, errors=1 | sessions: completed=0, cancelled=0 | elapsed=1.06s
+2026-11-02 02:47:16.215 - records_manager - WARNING - Received profile cancel command: {"message_type":"command","service_id":"timing_manager","command":"profile_cancel","command_id":"7ae47cce-ce58-4ffc-94bf-1d72ab85d2b5"}
+2026-11-02 02:47:16.215 - records_manager - INFO - Processing records results...
+2026-11-02 02:47:16.215 - AgenticReplayTiming - INFO - Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s
+2026-11-02 02:47:16.216 - aiperf.timing.branch_orchestrator - INFO - BranchOrchestrator stats: spawned=0 completed=0 errored=0 suspended=0 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0
+2026-11-02 02:47:16.216 - PhaseRunner - INFO - Session-tree slots for phase warmup: peak_open=0 (target concurrency 1); released 0 still-open at teardown; late_events=0
+2026-11-02 02:47:16.219 - aiperf.timing.replay_dependencies - INFO - Replay interval barriers active: 255 requests, 20 gated turns, join-widths={1: 19, 2: 1}
+2026-11-02 02:47:16.219 - AgenticReplayTiming - INFO - PROFILING setup: 1 trajectory lanes; recycle draws roots from the dataset sampler
+2026-11-02 02:47:16.219 - PhaseRunner - NOTICE - Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 60.0s duration
+2026-11-02 02:47:16.220 - PhaseRunner - INFO - Waiting for event 'profiling phase sending' with timeout of 59.99939925s
+2026-11-02 02:47:16.220 - records_manager - INFO - Credit phase start: profiling
+2026-11-02 02:47:16.220 - AgenticReplayTiming - INFO - PROFILING execute: resuming 1 trajectory sessions (spread; first-request spread 0.0s)
+2026-11-02 02:47:16.222 - system_controller - INFO - Waiting for result domains: server_metrics
+2026-11-02 02:47:16.281 - system_controller - INFO - All results received, initiating shutdown
+2026-11-02 02:47:16.283 - PhaseRunner - NOTICE - Phase profiling (profiling) sending complete | sent=0, completed=0, in_flight=0
+2026-11-02 02:47:16.284 - aiperf.timing.branch_orchestrator - INFO - BranchOrchestrator stats: spawned=0 completed=0 errored=0 suspended=0 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0
+2026-11-02 02:47:16.284 - PhaseRunner - INFO - Session-tree slots for phase profiling: peak_open=0 (target concurrency 1); released 0 still-open at teardown; late_events=0
+2026-11-02 02:47:16.284 - PhaseOrchestrator_24f5f14e - NOTICE - All credits completed
+2026-11-02 02:47:16.892 - system_controller - ERROR - No profile results to export

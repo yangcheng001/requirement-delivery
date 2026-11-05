@@ -1,0 +1,58 @@
+2026-11-03 11:35:23 仓库=/home/yangcheng/benchmark 输出=/home/yangcheng/benchmark/output 日志=/home/yangcheng/benchmark/output/nightly_20261103_113523
+2026-11-03 11:35:23 模型=qwen3.8 服务=http://127.0.0.1:8000
+2026-11-03 11:35:23 模型校验通过：qwen3.8（服务端可用：qwen3.8）
+2026-11-03 11:35:23 已清理 /home/yangcheng/benchmark/output/sweep_b* 旧目录
+2026-11-03 11:35:23 >>> B01 开始
+2026-11-03 11:36:34 B01  PASS exit=0，71s，未生成 manifest，无 Cooldown
+2026-11-03 11:36:34 >>> B02 开始
+2026-11-03 11:39:40 B02  PASS exit=0，186s，3 组合 + CSV/HTML（/home/yangcheng/benchmark/output/sweep_b02/20261103_113635）
+2026-11-03 11:39:40 >>> B03 开始
+2026-11-03 11:39:53 B03  PASS exit=1（一侧列表一侧标量被拒，要求一一对应）
+2026-11-03 11:39:53 >>> B04 开始
+2026-11-03 11:40:06 B04  PASS exit=1（双列表不等长被拒）
+2026-11-03 11:40:06 >>> B05 开始
+2026-11-03 11:41:16 B05  PASS exit=0，含并发窗口告警，70s
+2026-11-03 11:41:16 >>> B07 开始
+2026-11-03 11:44:20 B07  PASS exit=0，非流式组合 ttft_valid=false
+2026-11-03 11:44:20 >>> B08 开始
+2026-11-03 11:48:40 B08  PASS exit=0，数据集字段写入 manifest
+2026-11-03 11:48:40 >>> B10 开始
+2026-11-03 11:48:53 B10  PASS exit=1（abbr 冲突被拒）
+2026-11-03 11:48:53 >>> B11 开始
+2026-11-03 11:50:20 B11  FAIL 退出码 0（预期非 0），耗时 87s，见 B11.log
+2026-11-03 11:50:20 >>> B12 开始
+2026-11-03 11:50:20 B12  PASS CSV/HTML 齐全（/home/yangcheng/benchmark/output/sweep_b02/20261103_113635），CSV 共 30 行，无 api_key
+2026-11-03 11:50:20 >>> B14 开始
+2026-11-03 12:11:57 B14  PASS exit=0，20 组合，1297s
+2026-11-03 12:11:57 >>> B15 开始
+2026-11-03 12:13:05 B15  PASS exit=0，单元素列表等价单值路径
+2026-11-03 12:13:05 >>> B16 开始
+2026-11-03 12:14:52 B16  PASS exit=0，string 数据集 sweep 完成
+2026-11-03 12:14:52 >>> B17 开始
+2026-11-03 12:15:05 B17  PASS exit=1（tokenid 参数误用于 string 数据集被拒）
+2026-11-03 12:15:05 >>> B18 开始
+2026-11-03 12:18:07 B18  PASS exit=0，非合成数据集 3 组合
+2026-11-03 12:18:07 >>> B19 开始
+2026-11-03 12:18:20 B19  PASS exit=1（generation-kwargs 含 stream 被拒）
+2026-11-03 12:18:20 >>> B20 开始
+2026-11-03 12:18:33 B20  PASS exit=1（重复 batch-size 被拒）
+2026-11-03 12:18:33 >>> B21 开始
+2026-11-03 12:21:39 B21  PASS exit=0，3 任务串行，Cooldown 2 次
+B01  PASS exit=0，71s，未生成 manifest，无 Cooldown
+B02  PASS exit=0，186s，3 组合 + CSV/HTML（/home/yangcheng/benchmark/output/sweep_b02/20261103_113635）
+B03  PASS exit=1（一侧列表一侧标量被拒，要求一一对应）
+B04  PASS exit=1（双列表不等长被拒）
+B05  PASS exit=0，含并发窗口告警，70s
+B07  PASS exit=0，非流式组合 ttft_valid=false
+B08  PASS exit=0，数据集字段写入 manifest
+B10  PASS exit=1（abbr 冲突被拒）
+B11  FAIL 退出码 0（预期非 0），耗时 87s，见 B11.log
+B12  PASS CSV/HTML 齐全（/home/yangcheng/benchmark/output/sweep_b02/20261103_113635），CSV 共 30 行，无 api_key
+B14  PASS exit=0，20 组合，1297s
+B15  PASS exit=0，单元素列表等价单值路径
+B16  PASS exit=0，string 数据集 sweep 完成
+B17  PASS exit=1（tokenid 参数误用于 string 数据集被拒）
+B18  PASS exit=0，非合成数据集 3 组合
+B19  PASS exit=1（generation-kwargs 含 stream 被拒）
+B20  PASS exit=1（重复 batch-size 被拒）
+B21  PASS exit=0，3 任务串行，Cooldown 2 次

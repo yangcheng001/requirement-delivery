@@ -1,0 +1,19 @@
+[2026-10-24 09:27:13,257] [ais_bench] [[32mINFO[0m] Task [qwen38-g2-i29696-bs2/syn-g2-i29696-bs2]
+[2026-10-24 09:27:14,265] [ais_bench] [[32mINFO[0m] Current tokenizer model: Qwen3_5Tokenizer
+[2026-10-24 09:27:14,327] [ais_bench] [[32mINFO[0m] prefix length: 23757
+Constructing synthetic tokenid datasets ...:   0%|          | 0/2 [00:00<?, ?it/s]Constructing synthetic tokenid datasets ...: 100%|██████████| 2/2 [00:00<00:00, 68.77it/s]
+[2026-10-24 09:27:14,612] [ais_bench] [[32mINFO[0m] Zero Retriever initialized, returning empty shot case for all queries
+[2026-10-24 09:27:14,614] [ais_bench] [[32mINFO[0m] Apply ice template finished
+[2026-10-24 09:27:14,618] [ais_bench] [[32mINFO[0m] Start warmup, run with concurrency: 2
+Warmup:   0%|          | 0/16 [00:00<?, ?case/s]Warmup:   6%|▋         | 1/16 [00:00<00:03,  3.78case/s]Warmup:  12%|█▎        | 2/16 [00:00<00:03,  4.40case/s]Warmup:  19%|█▉        | 3/16 [00:00<00:02,  4.54case/s]Warmup:  25%|██▌       | 4/16 [00:00<00:02,  4.69case/s]Warmup:  31%|███▏      | 5/16 [00:01<00:02,  4.76case/s]Warmup:  38%|███▊      | 6/16 [00:01<00:02,  4.81case/s]Warmup:  44%|████▍     | 7/16 [00:01<00:01,  4.79case/s]Warmup:  50%|█████     | 8/16 [00:01<00:01,  4.78case/s]Warmup:  56%|█████▋    | 9/16 [00:01<00:01,  4.81case/s]Warmup:  62%|██████▎   | 10/16 [00:02<00:01,  4.75case/s]Warmup:  69%|██████▉   | 11/16 [00:02<00:01,  4.82case/s]Warmup:  75%|███████▌  | 12/16 [00:02<00:00,  4.79case/s]Warmup:  81%|████████▏ | 13/16 [00:02<00:00,  4.77case/s]Warmup:  88%|████████▊ | 14/16 [00:02<00:00,  4.84case/s]Warmup:  94%|█████████▍| 15/16 [00:03<00:00,  4.89case/s]Warmup: 100%|██████████| 16/16 [00:03<00:00,  4.93case/s]Warmup: 100%|██████████| 16/16 [00:03<00:00,  4.77case/s]
+Traceback (most recent call last):
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/tasks/openicl_api_infer.py", line 704, in <module>
+    raise e
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/tasks/openicl_api_infer.py", line 701, in <module>
+    inferencer.run(task_state_manager)
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/tasks/openicl_api_infer.py", line 488, in run
+    self.warm_up(data_list, task_state_manager)
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/tasks/openicl_api_infer.py", line 467, in warm_up
+    raise AISBenchRuntimeError(
+ais_bench.benchmark.utils.logging.exceptions.AISBenchRuntimeError: [[1m[41m[33mTINFER-RUNTIME-001[0m][1m[31mwarmup failed[0m. Exit task because all warmup requests failed, failed reasons: {'Bad Request': 16} | Visit [4m[35mhttps://ais-bench-benchmark.readthedocs.io/zh-cn/latest/faqs/error_codes.html#tinfer-runtime-001[0m for further help.
+[2026-10-24 09:27:18,333] [ais_bench] [[33mWARNING[0m] Task state is error, exit loop
