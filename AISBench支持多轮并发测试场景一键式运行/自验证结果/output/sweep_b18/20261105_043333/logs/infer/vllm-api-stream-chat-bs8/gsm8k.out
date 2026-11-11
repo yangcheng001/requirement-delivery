@@ -1,0 +1,31 @@
+[2026-11-05 04:33:53,407] [ais_bench] [[32mINFO[0m] Task [vllm-api-stream-chat-bs8/gsm8k]
+Traceback (most recent call last):
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/tasks/openicl_api_infer.py", line 704, in <module>
+    raise e
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/tasks/openicl_api_infer.py", line 701, in <module>
+    inferencer.run(task_state_manager)
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/tasks/openicl_api_infer.py", line 480, in run
+    data_list, finish_data_count, global_indexes = self._get_data_list()
+                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/tasks/openicl_api_infer.py", line 167, in _get_data_list
+    dataset = build_dataset_from_cfg(dataset_cfg, task_state_manager=self.task_state_manager)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/utils/config/build.py", line 120, in build_dataset_from_cfg
+    return LOAD_DATASET.build(dataset_cfg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/aisbench-py311/lib/python3.11/site-packages/mmengine/registry/registry.py", line 570, in build
+    return self.build_func(cfg, *args, **kwargs, registry=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/aisbench-py311/lib/python3.11/site-packages/mmengine/registry/build_functions.py", line 121, in build_from_cfg
+    obj = obj_cls(**args)  # type: ignore
+          ^^^^^^^^^^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/datasets/base.py", line 43, in __init__
+    self.dataset = self.load(**kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/datasets/gsm8k.py", line 25, in load
+    path = get_data_path(path, local_mode=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/datasets/utils/datasets.py", line 60, in get_data_path
+    raise FileExistsError(f"Dataset path: {local_path} is not exist! " +
+FileExistsError: Dataset path: /home/yangcheng/aisbench/benchmark/ais_bench/benchmark/datasets/utils/../../../../ais_bench/datasets/gsm8k is not exist! Please check section "--datasets支持的数据集" of /home/yangcheng/aisbench/benchmark/ais_bench/benchmark/datasets/utils/../../../../README.md to check how to prepare supported datasets.
+[2026-11-05 04:33:53,911] [ais_bench] [[33mWARNING[0m] Task state is error, exit loop

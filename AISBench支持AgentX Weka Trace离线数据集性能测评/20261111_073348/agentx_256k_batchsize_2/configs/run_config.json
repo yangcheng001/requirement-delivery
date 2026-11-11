@@ -1,0 +1,38 @@
+{
+  "schema_version": "aisbench_agentx_run_config/v1",
+  "run_id": "agentx_256k_batchsize_2",
+  "work_dir": "/tmp/yangcheng/agentx_benchmark/20261111_073348",
+  "run_mode": "benchmark",
+  "concurrency": 2,
+  "model": {
+    "name": "qwen3.8",
+    "abbr": "qwen3.8",
+    "path": "/mnt/weight/Qwen3.8-27B-w8a8",
+    "url": "http://127.0.0.1:8000",
+    "endpoint": "/v1/chat/completions",
+    "trust_remote_code": false
+  },
+  "dataset": {
+    "abbr": "agentx-weka-trace",
+    "variant": "256k",
+    "source": "local",
+    "path": "/home/yangcheng/hf_cache/cc-traces-weka-062126-256K",
+    "registry_alias": "semianalysis_cc_traces_weka_062126_256k",
+    "repo": "semianalysisai/cc-traces-weka-062126-256k",
+    "revision": "8fecd2fc56694469f758f0afbbb6335ad3043740",
+    "expected_sha256": "e39cd2ff3eba21d4a3664be51da743ac3d2149a1933898cafc7bfeac8147eeef"
+  },
+  "args": {
+    "agentx_python": "/home/yangcheng/miniforge3/envs/agentx/bin/python",
+    "concurrency": [
+      1,
+      2
+    ],
+    "cooldown": 5,
+    "dataset_path": "/home/yangcheng/hf_cache/cc-traces-weka-062126-256K",
+    "duration": 900.0,
+    "run_mode": "benchmark",
+    "variant": "256k"
+  },
+  "cooldown": 5.0
+}

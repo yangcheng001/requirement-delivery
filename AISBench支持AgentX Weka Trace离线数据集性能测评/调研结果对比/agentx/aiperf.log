@@ -1,0 +1,186 @@
+2026-11-05 07:02:26.525 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-11-05 07:02:26.530 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': setting profiling-phase timing_mode=agentic_replay.
+2026-11-05 07:02:26.531 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': injecting extra_inputs.ignore_eos=true (was absent).
+2026-11-05 07:02:26.532 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --cache-bust=first_turn_prefix (was at default none).
+2026-11-05 07:02:26.533 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --system-idle-gap-cap-seconds=10.0 (was unset).
+2026-11-05 07:02:26.534 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --benchmark-duration: got 60.0, required '>=900' (scenario 'agentx' requires duration >= 900s to reach steady state and trigger KV offloading)
+2026-11-05 07:02:26.684 - system_controller - INFO - GPU telemetry disabled via --no-gpu-telemetry
+2026-11-05 07:02:26.707 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-11-05 07:02:26.732 - server_metrics_manager - INFO - Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8000/metrics']
+2026-11-05 07:02:26.769 - system_controller - INFO - Registered Record Processor (id: 'record_processor_fcb4270a')
+2026-11-05 07:02:26.800 - OTelMetricsResultsProcessor_e3e0ac64 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-11-05 07:02:26.803 - RecordExportJSONLWriter_adebb9eb - INFO - Record metrics export enabled: /home/yangcheng/agentx/.resultssmoke/profile_export.jsonl
+2026-11-05 07:02:26.817 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-11-05 07:02:26.841 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-11-05 07:02:26.847 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-11-05 07:02:27.048 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-11-05 07:02:27.142 - system_controller - INFO - Registered Worker (id: 'worker_186d8393')
+2026-11-05 07:02:27.196 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-11-05 07:02:27.198 - system_controller - INFO - Configuring all services to start profiling
+2026-11-05 07:02:27.201 - InferenceResultParser_3d29d98f - INFO - Tokenization is disabled for this endpoint, skipping tokenizer configuration
+2026-11-05 07:02:27.201 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-11-05 07:02:27.205 - dataset_manager - INFO - Configuring tokenizer(s) for dataset manager
+2026-11-05 07:02:27.239 - server_metrics_manager - INFO - Server Metrics: Capturing baseline metrics...
+2026-11-05 07:02:27.289 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_request_size_bytes
+2026-11-05 07:02:27.290 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_response_size_bytes
+2026-11-05 07:02:27.297 - system_controller - INFO - Server metrics enabled - 1/1 endpoint(s) reachable.
+2026-11-05 07:02:27.299 - system_controller - INFO - Waiting for result domains: profile, server_metrics
+2026-11-05 07:02:30.078 - dataset_manager - INFO - Tokenizer(s) configured in 2.87 seconds
+2026-11-05 07:02:30.080 - dataset_manager - INFO - Configuring dataset for dataset_manager
+2026-11-05 07:02:32.075 - SemiAnalysisCCTracesWekaLoader - INFO - Loading HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k' (split=train)
+2026-11-05 07:02:45.251 - huggingface_hub.utils._http - WARNING - '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1018)' thrown while requesting HEAD https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:02:45.256 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2026-11-05 07:02:50.532 - huggingface_hub.utils._http - WARNING - '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1018)' thrown while requesting HEAD https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:02:50.536 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2026-11-05 07:02:56.803 - huggingface_hub.utils._http - WARNING - '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1018)' thrown while requesting HEAD https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:02:56.807 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2026-11-05 07:03:05.071 - huggingface_hub.utils._http - WARNING - '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1018)' thrown while requesting HEAD https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:03:05.074 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2026-11-05 07:03:17.427 - huggingface_hub.utils._http - WARNING - '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1018)' thrown while requesting HEAD https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:03:17.431 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2026-11-05 07:03:29.688 - huggingface_hub.utils._http - WARNING - '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1018)' thrown while requesting HEAD https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:03:29.702 - dataset_manager - ERROR - Dataset configuration failed: DatasetLoaderError("Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.")
+Traceback (most recent call last):
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/loader/base_hf_dataset.py", line 52, in load_dataset
+    dataset = await asyncio.get_running_loop().run_in_executor(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/loader/base_hf_dataset.py", line 78, in _load_hf_dataset
+    return hf_load_dataset(
+           ^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/datasets/load.py", line 1667, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/datasets/load.py", line 1290, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/datasets/load.py", line 1182, in dataset_module_factory
+    raise e1 from None
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/datasets/load.py", line 1115, in dataset_module_factory
+    raise ConnectionError(f"Couldn't reach '{path}' on the Hub ({e.__class__.__name__})") from e
+ConnectionError: Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 172, in _profile_configure_command
+    await self._do_profile_configure(message)
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 225, in _do_profile_configure
+    await self._configure_dataset_locked()
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 264, in _configure_dataset_locked
+    await self._configure_dataset()
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 983, in _configure_dataset
+    conversations = await self._load_public_dataset()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 552, in _load_public_dataset
+    return await composer.create_dataset_async()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/composer/public.py", line 53, in create_dataset_async
+    data = await loader.load_dataset()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/loader/semianalysis_cc_traces_weka.py", line 111, in load_dataset
+    raw = await super().load_dataset()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/loader/base_hf_dataset.py", line 58, in load_dataset
+    raise DatasetLoaderError(
+aiperf.common.exceptions.DatasetLoaderError: Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.
+2026-11-05 07:03:30.664 - dataset_manager - ERROR - Failed to handle command profile_configure with hook @on_command 🡒 DatasetManager._profile_configure_command: Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.
+2026-11-05 07:03:30.676 - timing_manager - ERROR - Received dataset configuration failed notification from dataset_manager: DatasetLoaderError: Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.
+2026-11-05 07:03:30.702 - timing_manager - ERROR - Failed to handle command profile_configure with hook @on_command 🡒 TimingManager._profile_configure_command: Dataset configuration failed: DatasetLoaderError: Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.
+2026-11-05 07:03:30.750 - system_controller - ERROR - Error running Hook(func=<bound method SystemController._start_services of <SystemController system_controller (state=starting)>>, params=None) hook for SystemController: Failed to perform operation 'Configure Profiling'
+2026-11-05 07:03:30.789 - system_controller - ERROR - Failed for SystemController (id=system_controller): SystemController._start_services: Failed to perform operation 'Configure Profiling'
+2026-11-05 07:15:26.630 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-11-05 07:15:26.636 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': setting profiling-phase timing_mode=agentic_replay.
+2026-11-05 07:15:26.637 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': injecting extra_inputs.ignore_eos=true (was absent).
+2026-11-05 07:15:26.638 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --cache-bust=first_turn_prefix (was at default none).
+2026-11-05 07:15:26.639 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --system-idle-gap-cap-seconds=10.0 (was unset).
+2026-11-05 07:15:26.640 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --benchmark-duration: got 60.0, required '>=900' (scenario 'agentx' requires duration >= 900s to reach steady state and trigger KV offloading)
+2026-11-05 07:15:26.772 - system_controller - INFO - GPU telemetry disabled via --no-gpu-telemetry
+2026-11-05 07:15:26.791 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-11-05 07:15:26.816 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-11-05 07:15:26.904 - server_metrics_manager - INFO - Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8000/metrics']
+2026-11-05 07:15:27.015 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-11-05 07:15:27.075 - system_controller - INFO - Registered Record Processor (id: 'record_processor_7dfc27b5')
+2026-11-05 07:15:27.094 - OTelMetricsResultsProcessor_c01a4856 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-11-05 07:15:27.110 - RecordExportJSONLWriter_3e77cc79 - INFO - Record metrics export enabled: /home/yangcheng/agentx/.resultssmoke/profile_export.jsonl
+2026-11-05 07:15:27.190 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-11-05 07:15:27.405 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-11-05 07:15:27.470 - system_controller - INFO - Registered Worker (id: 'worker_18dcf31d')
+2026-11-05 07:15:27.794 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-11-05 07:15:27.796 - system_controller - INFO - Configuring all services to start profiling
+2026-11-05 07:15:27.798 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-11-05 07:15:27.799 - InferenceResultParser_6bd8fded - INFO - Tokenization is disabled for this endpoint, skipping tokenizer configuration
+2026-11-05 07:15:27.803 - dataset_manager - INFO - Configuring tokenizer(s) for dataset manager
+2026-11-05 07:15:27.842 - server_metrics_manager - INFO - Server Metrics: Capturing baseline metrics...
+2026-11-05 07:15:27.887 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_request_size_bytes
+2026-11-05 07:15:27.888 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_response_size_bytes
+2026-11-05 07:15:27.893 - system_controller - INFO - Server metrics enabled - 1/1 endpoint(s) reachable.
+2026-11-05 07:15:27.898 - system_controller - INFO - Waiting for result domains: profile, server_metrics
+2026-11-05 07:15:30.663 - dataset_manager - INFO - Tokenizer(s) configured in 2.86 seconds
+2026-11-05 07:15:30.665 - dataset_manager - INFO - Configuring dataset for dataset_manager
+2026-11-05 07:15:32.813 - SemiAnalysisCCTracesWekaLoader - INFO - Loading HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k' (split=train)
+2026-11-05 07:15:36.391 - huggingface_hub.utils._http - WARNING - '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)' thrown while requesting HEAD https://hf-mirror.com/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:15:36.393 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2026-11-05 07:15:38.331 - huggingface_hub.utils._http - WARNING - '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)' thrown while requesting HEAD https://hf-mirror.com/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:15:38.334 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2026-11-05 07:15:41.109 - huggingface_hub.utils._http - WARNING - '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)' thrown while requesting HEAD https://hf-mirror.com/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:15:41.113 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2026-11-05 07:15:45.840 - huggingface_hub.utils._http - WARNING - '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)' thrown while requesting HEAD https://hf-mirror.com/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:15:45.844 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2026-11-05 07:15:54.621 - huggingface_hub.utils._http - WARNING - '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)' thrown while requesting HEAD https://hf-mirror.com/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:15:54.625 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2026-11-05 07:16:03.385 - huggingface_hub.utils._http - WARNING - '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)' thrown while requesting HEAD https://hf-mirror.com/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/main/README.md
+2026-11-05 07:16:03.401 - dataset_manager - ERROR - Dataset configuration failed: DatasetLoaderError("Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.")
+Traceback (most recent call last):
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/loader/base_hf_dataset.py", line 52, in load_dataset
+    dataset = await asyncio.get_running_loop().run_in_executor(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/loader/base_hf_dataset.py", line 78, in _load_hf_dataset
+    return hf_load_dataset(
+           ^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/datasets/load.py", line 1667, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/datasets/load.py", line 1290, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/datasets/load.py", line 1182, in dataset_module_factory
+    raise e1 from None
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/datasets/load.py", line 1115, in dataset_module_factory
+    raise ConnectionError(f"Couldn't reach '{path}' on the Hub ({e.__class__.__name__})") from e
+ConnectionError: Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 172, in _profile_configure_command
+    await self._do_profile_configure(message)
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 225, in _do_profile_configure
+    await self._configure_dataset_locked()
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 264, in _configure_dataset_locked
+    await self._configure_dataset()
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 983, in _configure_dataset
+    conversations = await self._load_public_dataset()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/dataset_manager.py", line 552, in _load_public_dataset
+    return await composer.create_dataset_async()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/composer/public.py", line 53, in create_dataset_async
+    data = await loader.load_dataset()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/loader/semianalysis_cc_traces_weka.py", line 111, in load_dataset
+    raw = await super().load_dataset()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/miniforge3/envs/agentx/lib/python3.11/site-packages/aiperf/dataset/loader/base_hf_dataset.py", line 58, in load_dataset
+    raise DatasetLoaderError(
+aiperf.common.exceptions.DatasetLoaderError: Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.
+2026-11-05 07:16:04.355 - dataset_manager - ERROR - Failed to handle command profile_configure with hook @on_command 🡒 DatasetManager._profile_configure_command: Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.
+2026-11-05 07:16:04.360 - system_controller - ERROR - Error running Hook(func=<bound method SystemController._start_services of <SystemController system_controller (state=starting)>>, params=None) hook for SystemController: Failed to perform operation 'Configure Profiling'
+2026-11-05 07:16:04.356 - timing_manager - ERROR - Received dataset configuration failed notification from dataset_manager: DatasetLoaderError: Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.
+2026-11-05 07:16:04.362 - system_controller - ERROR - Failed for SystemController (id=system_controller): SystemController._start_services: Failed to perform operation 'Configure Profiling'
+2026-11-05 07:16:04.363 - timing_manager - ERROR - Failed to handle command profile_configure with hook @on_command 🡒 TimingManager._profile_configure_command: Dataset configuration failed: DatasetLoaderError: Failed to load HuggingFace dataset 'semianalysisai/cc-traces-weka-062126-256k': Couldn't reach 'semianalysisai/cc-traces-weka-062126-256k' on the Hub (LocalEntryNotFoundError). If the dataset is gated, authenticate with 'uv run hf auth login' and accept the terms on the dataset's HuggingFace page.

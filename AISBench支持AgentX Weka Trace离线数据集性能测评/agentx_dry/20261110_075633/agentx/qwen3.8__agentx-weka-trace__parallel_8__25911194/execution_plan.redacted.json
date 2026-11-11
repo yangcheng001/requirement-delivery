@@ -1,0 +1,61 @@
+{
+  "run_id": "qwen3.8__agentx-weka-trace__parallel_8__25911194",
+  "run_mode": "benchmark",
+  "concurrency": 8,
+  "cooldown": 5.0,
+  "duration": null,
+  "trace_limit": null,
+  "argv": [
+    "/home/yangcheng/miniforge3/envs/agentx/bin/agentx",
+    "profile",
+    "--scenario",
+    "agentx",
+    "--url",
+    "http://127.0.0.1:8000",
+    "--endpoint",
+    "/v1/chat/completions",
+    "--model",
+    "qwen3.8",
+    "--concurrency",
+    "8",
+    "--output-artifact-dir",
+    "/tmp/agentx_dry/20261110_075633/agentx/qwen3.8__agentx-weka-trace__parallel_8__25911194/artifacts",
+    "--public-dataset",
+    "semianalysis_cc_traces_weka_062126",
+    "--tokenizer",
+    "/mnt/weight/Qwen3.8-27B-w8a8"
+  ],
+  "env": {},
+  "cwd": "/tmp/agentx_dry/20261110_075633",
+  "artifact_dir": "/tmp/agentx_dry/20261110_075633/agentx/qwen3.8__agentx-weka-trace__parallel_8__25911194/artifacts",
+  "summary_path": "/tmp/agentx_dry/20261110_075633/agentx/qwen3.8__agentx-weka-trace__parallel_8__25911194/artifacts/profile_export_aiperf.json",
+  "log_path": "/tmp/agentx_dry/20261110_075633/logs/agentx/qwen3.8__agentx-weka-trace__parallel_8__25911194.log",
+  "adapter_log": "/tmp/agentx_dry/20261110_075633/logs/agentx/qwen3.8__agentx-weka-trace__parallel_8__25911194.adapter.log",
+  "result_path": "/tmp/agentx_dry/20261110_075633/results/agentx/qwen3.8__agentx-weka-trace__parallel_8__25911194.json",
+  "harness": {
+    "python_version": "3.11.18",
+    "agentx_version": "1.0.13",
+    "upstream_aiperf": false,
+    "distribution": "agentx-harness",
+    "version": "1.0.13",
+    "python": "/home/yangcheng/miniforge3/envs/agentx/bin/python",
+    "platform": "Linux-5.15.0-94-generic-aarch64-with-glibc2.35",
+    "entry": [
+      "/home/yangcheng/miniforge3/envs/agentx/bin/agentx"
+    ]
+  },
+  "dataset": {
+    "variant": "full",
+    "registry_alias": "semianalysis_cc_traces_weka_062126",
+    "repo": "semianalysisai/cc-traces-weka-062126",
+    "revision": "23f152f6f0f9399a85901b89a6458def0ef16729",
+    "expected_sha256": "29b6a19e751ff5230771519aab755f80a0f43a4ba9cf96b72d3a6a437ec99276",
+    "actual_sha256": null,
+    "source": "public",
+    "alias": "semianalysis_cc_traces_weka_062126",
+    "verification": [
+      "not_verified"
+    ],
+    "sha256_mismatch": false
+  }
+}

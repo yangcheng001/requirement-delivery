@@ -1,79 +1,23 @@
-[2026-11-03 11:49:04,297] [ais_bench] [[32mINFO[0m] Loading vllm_api_stream_chat: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./models/vllm_api/vllm_api_stream_chat.py
-[2026-11-03 11:49:04,306] [ais_bench] [[32mINFO[0m] Loading synthetic_gen_tokenid: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./datasets/synthetic/synthetic_gen_tokenid.py
-[2026-11-03 11:49:04,314] [ais_bench] [[32mINFO[0m] Loading synthetic_gen: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./datasets/synthetic/synthetic_gen.py
-[2026-11-03 11:49:04,343] [ais_bench] [[32mINFO[0m] Loading example: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./summarizers/example.py
-[2026-11-03 11:49:04,399] [ais_bench] [[32mINFO[0m] Current exp folder: outputs/default/20261103_114853
-[2026-11-03 11:49:04,507] [ais_bench] [[32mINFO[0m] Starting inference tasks...
-[2026-11-03 11:49:04,510] [ais_bench] [[32mINFO[0m] Partitioned into 4 tasks.
-[2026-11-03 11:49:04,511] [ais_bench] [[32mINFO[0m] Merging datasets with the same model and inferencer...
-[?1049h[22;0;0t[1;24r(B[m[4l[?7h[?25l[24;1H[?12l[?25h[?1049l[23;0;0t[?1l>[2026-11-03 11:49:04,566] [ais_bench] [[33mWARNING[0m] Can't set cursor because of endwin() returned ERR, running in background mode
-[2026-11-03 11:49:04,566] [ais_bench] [[32mINFO[0m] Launch TasksMonitor, PID: 270561, Refresh interval: 0.5, Run in background: True
-Monitoring tasks progress:   0%|          | 0/1 [00:00<?, ?it/s][2026-11-03 11:49:04,569] [ais_bench] [[33mWARNING[0m] Failed to read status file 'outputs/default/20261103_114853/status_tmp/tmp_vllm-api-stream-chat_synthetic.json': [Errno 2] No such file or directory: 'outputs/default/20261103_114853/status_tmp/tmp_vllm-api-stream-chat_synthetic.json'. Attempting to clear and continuing.
-Monitoring tasks progress: 100%|██████████| 1/1 [01:06<00:00, 66.20s/it]Monitoring tasks progress: 100%|██████████| 1/1 [01:06<00:00, 66.21s/it]
-[2026-11-03 11:50:12,232] [ais_bench] [[32mINFO[0m] Inference tasks completed.
-[2026-11-03 11:50:12,234] [ais_bench] [[32mINFO[0m] Summarizing performance results...
-Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:01<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:01<?, ?it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00, 13.20it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00, 12.19it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00, 11.32it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00, 10.56it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00,  9.91it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00,  9.90it/s]
-/home/yangcheng/miniforge3/envs/ais_bench/lib/python3.10/site-packages/plotly/offline/offline.py:150: UserWarning: 
-Unrecognized config options supplied: ['showLink']
-  warnings.warn(
-[2026-11-03 11:50:15,759] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to outputs/default/20261103_114853/performances/vllm-api-stream-chat/synthetic_plot.html
-[2026-11-03 11:50:15,759] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in outputs/default/20261103_114853/performances/vllm-api-stream-chat/synthetic_plot.html
-[2026-11-03 11:50:15,760] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
-[2026-11-03 11:50:15,761] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
-Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details:   0%|          | 0/16 [00:00<?, ?it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00, 15.86it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00, 14.42it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00, 13.22it/s]Calculating performance details: 100%|██████████| 16/16 [00:01<00:00, 13.22it/s]
-[2026-11-03 11:50:18,471] [ais_bench] [[32mINFO[0m] Request timeline and concurrency chart saved to outputs/default/20261103_114853/performances/vllm-api-stream-chat/synthetic_plot.html
-[2026-11-03 11:50:18,471] [ais_bench] [[32mINFO[0m] The synthetic_plot has been saved in outputs/default/20261103_114853/performances/vllm-api-stream-chat/synthetic_plot.html
-[2026-11-03 11:50:18,475] [ais_bench] [[32mINFO[0m] Converting performance results for stage...
-[2026-11-03 11:50:18,475] [ais_bench] [[32mINFO[0m] Performance results conversion completed!
-[2026-11-03 11:50:18,475] [ais_bench] [[32mINFO[0m] Starting metrics calculation...
-[2026-11-03 11:50:18,484] [ais_bench] [[32mINFO[0m] Starting common metrics calculation...
-[2026-11-03 11:50:18,484] [ais_bench] [[32mINFO[0m] Adding units to metrics...
-[2026-11-03 11:50:18,484] [ais_bench] [[32mINFO[0m] Performance data calculation completed!
-[2026-11-03 11:50:18,492] [ais_bench] [[32mINFO[0m] Performance Results of task [vllm-api-stream-chat/synthetic]: 
-╒══════════════════════════╤═════════╤═══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤══════════════════╤═══════════════════╤═══════════════════╤═════╕
-│ Performance Parameters   │ Stage   │ Average           │ Min              │ Max               │ Median            │ P75              │ P90               │ P99               │  N  │
-╞══════════════════════════╪═════════╪═══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪══════════════════╪═══════════════════╪═══════════════════╪═════╡
-│ E2EL                     │ total   │ 15979.6 ms        │ 6830.5 ms        │ 21287.0 ms        │ 16184.0 ms        │ 19052.6 ms       │ 20962.8 ms        │ 21279.2 ms        │ 16  │
-├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
-│ TTFT                     │ total   │ 1212.5 ms         │ 421.4 ms         │ 3385.2 ms         │ 518.1 ms          │ 1897.8 ms        │ 2773.7 ms         │ 3330.3 ms         │ 16  │
-├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
-│ TPOT                     │ total   │ 34.4 ms           │ 28.8 ms          │ 41.4 ms           │ 34.6 ms           │ 36.7 ms          │ 38.2 ms           │ 41.0 ms           │ 16  │
-├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
-│ ITL                      │ total   │ 33.9 ms           │ 0.0 ms           │ 507.8 ms          │ 29.9 ms           │ 30.1 ms          │ 30.5 ms           │ 368.8 ms          │ 16  │
-├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
-│ InputTokens              │ total   │ 1146.3125         │ 1121.0           │ 1166.0            │ 1146.5            │ 1157.25          │ 1160.5            │ 1165.4            │ 16  │
-├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
-│ OutputTokens             │ total   │ 434.4375          │ 190.0            │ 512.0             │ 512.0             │ 512.0            │ 512.0             │ 512.0             │ 16  │
-├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
-│ OutputTokenThroughput    │ total   │ 27.2346 token/s   │ 21.8311 token/s  │ 33.8007 token/s   │ 26.6454 token/s   │ 29.7327 token/s  │ 32.3735 token/s   │ 33.6411 token/s   │ 16  │
-├──────────────────────────┼─────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼──────────────────┼───────────────────┼───────────────────┼─────┤
-│ PrefillTokenThroughput   │ total   │ 1692.3895 token/s │ 331.1495 token/s │ 2709.8615 token/s │ 2235.7226 token/s │ 2623.805 token/s │ 2674.6829 token/s │ 2705.4832 token/s │ 16  │
-╘══════════════════════════╧═════════╧═══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧══════════════════╧═══════════════════╧═══════════════════╧═════╛
-[2026-11-03 11:50:18,499] [ais_bench] [[32mINFO[0m] Performance Result files located in outputs/default/20261103_114853/performances/vllm-api-stream-chat.
-╒═════════════════════════╤═════════╤══════════════════╕
-│ Common Metric           │ Stage   │ Value            │
-╞═════════════════════════╪═════════╪══════════════════╡
-│ Benchmark Duration      │ total   │ 36415.8012 ms    │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Total Requests          │ total   │ 16               │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Failed Requests         │ total   │ 0                │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Success Requests        │ total   │ 16               │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Concurrency             │ total   │ 7.021            │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Max Concurrency         │ total   │ 8                │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Request Throughput      │ total   │ 0.4394 req/s     │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Total Input Tokens      │ total   │ 18341            │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Total Generated Tokens  │ total   │ 6951             │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Input Token Throughput  │ total   │ 503.655 token/s  │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Output Token Throughput │ total   │ 190.8787 token/s │
-├─────────────────────────┼─────────┼──────────────────┤
-│ Total Token Throughput  │ total   │ 694.5337 token/s │
-╘═════════════════════════╧═════════╧══════════════════╛
+[2026-11-03 12:43:28,220] [ais_bench] [[32mINFO[0m] Loading vllm_api_stream_chat: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./models/vllm_api/vllm_api_stream_chat.py
+[2026-11-03 12:43:28,229] [ais_bench] [[32mINFO[0m] Loading synthetic_gen_tokenid: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./datasets/synthetic/synthetic_gen_tokenid.py
+[2026-11-03 12:43:28,237] [ais_bench] [[32mINFO[0m] Loading synthetic_gen: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./datasets/synthetic/synthetic_gen.py
+[2026-11-03 12:43:28,267] [ais_bench] [[32mINFO[0m] Loading example: /home/yangcheng/benchmark/ais_bench/benchmark/configs/./summarizers/example.py
+[2026-11-03 12:43:28,325] [ais_bench] [[32mINFO[0m] Current exp folder: outputs/default/20261103_124317
+Traceback (most recent call last):
+  File "/home/yangcheng/miniforge3/envs/ais_bench/bin/ais_bench", line 6, in <module>
+    sys.exit(main())
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/main.py", line 6, in main
+    task_manager.run()
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/task_manager.py", line 35, in run
+    cfg = self.config_manager.load_config(self.workflow)
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/config_manager.py", line 122, in load_config
+    self._expand_sweep_configs()
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/config_manager.py", line 132, in _expand_sweep_configs
+    result = expand_sweep_combinations(
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/sweep.py", line 687, in expand_sweep_combinations
+    warnings = validate_config_fields(
+  File "/home/yangcheng/benchmark/ais_bench/benchmark/cli/sweep.py", line 508, in validate_config_fields
+    raise AISBenchConfigError(
+ais_bench.benchmark.utils.logging.exceptions.AISBenchConfigError: [[1m[41m[33mTMAN-CMD-002[0m][1m[31minvalid argument value in command[0m. Sweep argument validation failed:
+  - Duplicate dataset abbr 'synthetic': entry #1 conflicts with entry #2
+  - Only one random synthetic dataset is supported in a multi-combo sweep, but 2 were detected (multiple ones are merged into a single task by _merge_datasets and the results become indistinguishable; use an outer loop for multiple specs) | Visit [4m[35mhttps://ais-bench-benchmark.readthedocs.io/zh-cn/latest/faqs/error_codes.html#tman-cmd-002[0m for further help.
