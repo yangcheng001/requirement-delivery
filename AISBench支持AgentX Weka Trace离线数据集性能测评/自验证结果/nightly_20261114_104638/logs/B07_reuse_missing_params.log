@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/yangcheng/miniforge3/envs/aisbench-py311/bin/ais_bench", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/main.py", line 6, in main
+    task_manager.run()
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/task_manager.py", line 42, in run
+    cfg = self.config_manager.load_config(self.workflow)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/config_manager.py", line 127, in load_config
+    self.cfg = self._get_config_from_arg()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/config_manager.py", line 738, in _get_config_from_arg
+    return self._build_agentx_config_from_cli()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/config_manager.py", line 802, in _build_agentx_config_from_cli
+    raise AISBenchConfigError(
+ais_bench.benchmark.utils.logging.exceptions.AISBenchConfigError: [[1m[41m[33mTMAN-CMD-002[0m][1m[31minvalid argument value in command[0m. --mode agentx without a config file requires --url, --model-name, --path. | Visit [4m[35mhttps://ais-bench-benchmark.readthedocs.io/zh-cn/latest/faqs/error_codes.html#tman-cmd-002[0m for further help.

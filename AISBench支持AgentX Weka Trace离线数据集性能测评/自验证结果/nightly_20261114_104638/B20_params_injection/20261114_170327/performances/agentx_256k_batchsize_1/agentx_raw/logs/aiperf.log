@@ -1,0 +1,131 @@
+2026-11-14 17:03:40.664 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-11-14 17:03:40.666 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': setting profiling-phase timing_mode=agentic_replay.
+2026-11-14 17:03:40.666 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': injecting extra_inputs.ignore_eos=true (was absent).
+2026-11-14 17:03:40.666 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --cache-bust=first_turn_prefix (was at default none).
+2026-11-14 17:03:40.666 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --system-idle-gap-cap-seconds=10.0 (was unset).
+2026-11-14 17:03:40.666 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --hf-weka-dataset: got '/home/yangcheng/hf_cache/cc-traces-weka-062126-256K', required 'semianalysisai/cc-traces-weka-062126' (scenario 'agentx' only allows --public-dataset weka_hf with hf_weka_dataset=semianalysisai/cc-traces-weka-062126)
+2026-11-14 17:03:40.667 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --benchmark-duration: got 60.0, required '>=900' (scenario 'agentx' requires duration >= 900s to reach steady state and trigger KV offloading)
+2026-11-14 17:03:40.794 - system_controller - INFO - GPU telemetry disabled via --no-gpu-telemetry
+2026-11-14 17:03:40.813 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-11-14 17:03:40.834 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-11-14 17:03:40.849 - server_metrics_manager - INFO - Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8000/metrics']
+2026-11-14 17:03:40.909 - OTelMetricsResultsProcessor_dc725ac9 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-11-14 17:03:40.911 - RecordExportJSONLWriter_27ca4712 - INFO - Record metrics export enabled: /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B20_params_injection/20261114_170327/performances/agentx_256k_batchsize_1/agentx_raw/profile_export.jsonl
+2026-11-14 17:03:40.931 - system_controller - INFO - Registered Record Processor (id: 'record_processor_aa0506f1')
+2026-11-14 17:03:40.943 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-11-14 17:03:40.957 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-11-14 17:03:41.121 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-11-14 17:03:41.186 - system_controller - INFO - Registered Worker (id: 'worker_0623971b')
+2026-11-14 17:03:41.305 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-11-14 17:03:41.305 - system_controller - INFO - Configuring all services to start profiling
+2026-11-14 17:03:41.307 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-11-14 17:03:41.307 - InferenceResultParser_eda25945 - INFO - Tokenization is disabled for this endpoint, skipping tokenizer configuration
+2026-11-14 17:03:41.312 - dataset_manager - INFO - Memory-mapped dataset cache HIT (key=781474b8ec1d3b6c39f9ce38807d9526); skipping tokenizer + composer.
+2026-11-14 17:03:41.314 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file dataset.dat via hardlink in 0.000s (0.02 GiB)
+2026-11-14 17:03:41.314 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file index.dat via hardlink in 0.000s (0.00 GiB)
+2026-11-14 17:03:41.314 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache files in 0.001s via dataset=hardlink index=hardlink (dataset=0.02 GiB, index=0.00 GiB)
+2026-11-14 17:03:41.322 - dataset_manager - INFO - sampling strategy: sequential, unique conversations: 19, unique turn count: 255
+2026-11-14 17:03:41.334 - server_metrics_manager - INFO - Server Metrics: Capturing baseline metrics...
+2026-11-14 17:03:41.335 - aiperf.timing.trajectory_source - INFO - TrajectorySource: built 1 trajectories from 4 traces
+2026-11-14 17:03:41.335 - aiperf.timing.trajectory_source - INFO -   range cfg=[0.25, 0.75]  observed sample pct: min= 53% median= 53% max= 53%
+2026-11-14 17:03:41.335 - aiperf.timing.trajectory_source - INFO -     lane=00  sample_time= 53%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602
+2026-11-14 17:03:41.336 - PhaseOrchestrator_7082dcf2 - INFO - Initialized 2 phase(s): ['Warmup', 'Profiling']
+2026-11-14 17:03:41.373 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_request_size_bytes
+2026-11-14 17:03:41.373 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_response_size_bytes
+2026-11-14 17:03:41.375 - system_controller - INFO - Server metrics enabled - 1/1 endpoint(s) reachable.
+2026-11-14 17:03:41.376 - system_controller - INFO - Waiting for result domains: profile, server_metrics
+2026-11-14 17:03:41.610 - dataset_manager - INFO - Dataset client initialized and freed 0 conversations from memory
+2026-11-14 17:03:41.612 - system_controller - INFO - All services configured in 0.31 seconds
+2026-11-14 17:03:41.612 - system_controller - INFO - AIPerf System is CONFIGURED
+2026-11-14 17:03:41.614 - server_metrics_manager - INFO - Server Metrics: Started 1 collector(s) successfully
+2026-11-14 17:03:41.616 - system_controller - INFO - All services started profiling successfully
+2026-11-14 17:03:41.616 - system_controller - INFO - AIPerf System is PROFILING
+2026-11-14 17:03:41.620 - PhaseRunner - NOTICE - Phase warmup (warmup) started | target: 11 requests
+2026-11-14 17:03:41.621 - AgenticReplayTiming - INFO - WARMUP execute: dispatching 1 trajectory credits
+2026-11-14 17:03:41.621 - records_manager - INFO - Credit phase start: warmup
+2026-11-14 17:03:41.621 - AgenticReplayTiming - INFO - WARMUP count budget: 10 additional requests per lane after 1 mandatory snapshot primers
+2026-11-14 17:03:41.621 - AgenticReplayTiming - INFO - WARMUP spread: 0.0s ramp aligning 1 request(s) on t* (earliest fires at 0, last at 0.0s)
+2026-11-14 17:04:11.633 - PhaseRunner - INFO - Phase warmup progress | returned=0/11 | sent=1 | in_flight=1 | errors=0 | elapsed=30.0s
+2026-11-14 17:04:32.274 - aiperf.timing.replay_dependencies - INFO - Replay interval barriers active: 255 requests, 20 gated turns, join-widths={1: 19, 2: 1}
+2026-11-14 17:04:32.274 - AgenticReplayTiming - INFO - WARMUP cache pressure: replaying live trajectories until each lane reaches 10 additional requests with zero idle delay and max_tokens=1
+2026-11-14 17:04:32.281 - records_manager - WARNING - Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default).
+2026-11-14 17:04:32.281 - MetricsAccumulator_22513611 - WARNING - Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default).
+2026-11-14 17:04:41.642 - PhaseRunner - INFO - Phase warmup progress | returned=4/11 | sent=7 | in_flight=3 | errors=0 | elapsed=60.0s
+2026-11-14 17:04:46.328 - AgenticReplayTiming - INFO - WARMUP cache pressure request budget reached: 10 additional requests on each of 1 lanes; draining requests
+2026-11-14 17:04:46.329 - PhaseRunner - NOTICE - Phase warmup (warmup) sending complete | sent=11, completed=8, in_flight=3 | sessions: sent=1, completed=0
+2026-11-14 17:04:47.630 - PhaseRunner - INFO - All accelerated-warmup wire requests returned; preserving paused DAG work for profiling handoff.
+2026-11-14 17:04:47.631 - PhaseRunner - NOTICE - Phase warmup (warmup) complete | completed=11, cancelled=0, errors=0 | sessions: completed=0, cancelled=0 | elapsed=66.01s
+2026-11-14 17:04:47.632 - AgenticReplayTiming - INFO - Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s
+2026-11-14 17:04:47.633 - AgenticReplayTiming - INFO - WARMUP cache pressure handoff: persisted 4 live streams
+2026-11-14 17:04:47.634 - aiperf.timing.branch_orchestrator - INFO - BranchOrchestrator stats: spawned=3 completed=0 errored=0 suspended=1 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0
+2026-11-14 17:04:47.633 - server_metrics_manager - INFO - Server Metrics: Warmup complete, capturing final warmup metrics...
+2026-11-14 17:04:47.634 - PhaseRunner - INFO - Session-tree slots for phase warmup: peak_open=1 (target concurrency 1); released 1 still-open at teardown; late_events=0
+2026-11-14 17:04:47.637 - aiperf.timing.replay_dependencies - INFO - Replay interval barriers active: 255 requests, 20 gated turns, join-widths={1: 19, 2: 1}
+2026-11-14 17:04:47.638 - AgenticReplayTiming - INFO - PROFILING setup: 1 trajectory lanes; recycle draws roots from the dataset sampler
+2026-11-14 17:04:47.638 - AgenticReplayTiming - INFO - PROFILING: 0 rootless + 1 gated-parent lanes of 1 dispatch no root credit at start and hold a lane credit instead (so they still count toward concurrency); rootless lanes recycle into a fresh root once their background subagents drain
+2026-11-14 17:04:47.638 - PhaseRunner - NOTICE - Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 60.0s duration
+2026-11-14 17:04:47.638 - PhaseRunner - INFO - Waiting for event 'profiling phase sending' with timeout of 59.99952728s
+2026-11-14 17:04:47.639 - AgenticReplayTiming - INFO - PROFILING execute: resuming 1 trajectory sessions (spread; first-request spread 0.0s)
+2026-11-14 17:04:47.639 - records_manager - INFO - Credit phase start: profiling
+2026-11-14 17:05:10.970 - records_manager - INFO - [realtime 00:23 profiling]
+2026-11-14 17:05:10.970 - records_manager - INFO -   rps=0.3 (avg 0.3)  tput_in=9,696/s  tput_out=38/s  done=5 ok=5 err=0
+2026-11-14 17:05:10.970 - records_manager - INFO -   ttft    p50=  571ms  p75=  589ms  p95=  595ms  p99=  596ms
+2026-11-14 17:05:10.970 - records_manager - INFO -   itl     p50=   29ms  p75=   30ms  p95=   56ms  p99=   61ms
+2026-11-14 17:05:10.971 - records_manager - INFO -   e2e     p50=3,680ms  p75=6,490ms  p95=8,252ms  p99=8,604ms
+2026-11-14 17:05:10.971 - records_manager - INFO -   intvty  p50=     34  p75=     37  p95=     39  p99=     39  (1/tpot tok/s)
+2026-11-14 17:05:10.971 - records_manager - INFO -   isl     p50= 36,503  p75= 36,567  p90= 36,652  p99= 36,703  (tokens)
+2026-11-14 17:05:10.971 - records_manager - INFO -   osl     p50=    116  p75=    121  p90=    217  p99=    275  (tokens)
+2026-11-14 17:05:10.971 - records_manager - INFO -   tot     in=182,507  out=714
+2026-11-14 17:05:10.971 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=96.2%
+2026-11-14 17:05:10.971 - records_manager - INFO -   srv    prefix_cache_hit=93.1% unique_in_srv=20,949 kv_usage=5.9% queue=3r/0w tput_in_srv=13,259/s tput_out_srv=49/s
+2026-11-14 17:05:40.985 - records_manager - INFO - [realtime 00:53 profiling]
+2026-11-14 17:05:40.986 - records_manager - INFO -   rps=0.3 (avg 0.3)  tput_in=10,752/s  tput_out=44/s  done=14 ok=14 err=0
+2026-11-14 17:05:40.986 - records_manager - INFO -   ttft    p50=  650ms  p75=  987ms  p95= 3,302ms  p99= 3,516ms
+2026-11-14 17:05:40.986 - records_manager - INFO -   itl     p50=   31ms  p75=   46ms  p95=    58ms  p99=    62ms
+2026-11-14 17:05:40.986 - records_manager - INFO -   e2e     p50=6,642ms  p75=8,021ms  p95=15,106ms  p99=20,229ms
+2026-11-14 17:05:40.986 - records_manager - INFO -   intvty  p50=     33  p75=     35  p95=      38  p99=      39  (1/tpot tok/s)
+2026-11-14 17:05:40.986 - records_manager - INFO -   isl     p50= 37,510  p75= 39,558  p90=  50,056  p99=  57,214  (tokens)
+2026-11-14 17:05:40.986 - records_manager - INFO -   osl     p50=    112  p75=    151  p90=     324  p99=     455  (tokens)
+2026-11-14 17:05:40.986 - records_manager - INFO -   tot     in=568,158  out=2,343
+2026-11-14 17:05:40.986 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=95.0%
+2026-11-14 17:05:40.986 - records_manager - INFO -   srv    prefix_cache_hit=90.7% unique_in_srv=63,799 kv_usage=8.1% queue=2r/0w tput_in_srv=12,992/s tput_out_srv=53/s
+2026-11-14 17:05:47.639 - PhaseRunner - INFO - Timeout of 59.99952728s elapsed for event 'profiling phase sending'
+2026-11-14 17:05:47.639 - PhaseRunner - NOTICE - Phase profiling (profiling) sending complete | sent=18, completed=15, in_flight=3 | sessions: sent=1, completed=0 | timeout_triggered=True
+2026-11-14 17:05:47.640 - PhaseRunner - INFO - Waiting for event 'profiling phase credits returned' with timeout of 29.99833117s
+2026-11-14 17:05:47.641 - records_manager - INFO - Sent 18 requests. Waiting for all to complete...
+2026-11-14 17:06:10.995 - records_manager - INFO - [realtime 01:23 profiling]
+2026-11-14 17:06:10.995 - records_manager - INFO -   rps=0.1 (avg 0.3)  tput_in=10,835/s  tput_out=48/s  done=17 ok=17 err=0
+2026-11-14 17:06:10.995 - records_manager - INFO -   ttft    p50=  866ms  p75=  996ms  p95= 3,240ms  p99= 3,503ms
+2026-11-14 17:06:10.995 - records_manager - INFO -   itl     p50=   31ms  p75=   41ms  p95=    57ms  p99=    62ms
+2026-11-14 17:06:10.995 - records_manager - INFO -   e2e     p50=6,644ms  p75=8,343ms  p95=19,766ms  p99=21,161ms
+2026-11-14 17:06:10.995 - records_manager - INFO -   intvty  p50=     32  p75=     35  p95=      38  p99=      39  (1/tpot tok/s)
+2026-11-14 17:06:10.995 - records_manager - INFO -   isl     p50= 38,547  p75= 46,884  p90=  51,981  p99=  57,205  (tokens)
+2026-11-14 17:06:10.995 - records_manager - INFO -   osl     p50=    116  p75=    209  p90=     390  p99=     470  (tokens)
+2026-11-14 17:06:10.995 - records_manager - INFO -   tot     in=713,023  out=3,185
+2026-11-14 17:06:10.995 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=95.0%
+2026-11-14 17:06:10.995 - records_manager - INFO -   srv    prefix_cache_hit=91.3% unique_in_srv=68,010 kv_usage=6.2% queue=1r/0w tput_in_srv=9,420/s tput_out_srv=53/s
+2026-11-14 17:06:17.638 - PhaseRunner - INFO - Timeout of 29.99833117s elapsed for event 'profiling phase credits returned'
+2026-11-14 17:06:17.638 - PhaseRunner - WARNING - Phase profiling timed out, cancelling all credits. Stats: sent=18, completed=17, cancelled=0, in_flight=1
+2026-11-14 17:06:17.639 - StickyCreditRouter_160362b9 - INFO - Sent cancellation requests for 1 in-flight credits across 1 workers
+2026-11-14 17:06:17.639 - PhaseRunner - INFO - Waiting for all cancelled credits to be returned for phase profiling. Need 1 more credits.
+2026-11-14 17:06:17.641 - PhaseRunner - INFO - All cancelled credits returned for phase profiling
+2026-11-14 17:06:17.641 - PhaseRunner - NOTICE - Phase profiling (profiling) complete | completed=17, cancelled=1, errors=0 | sessions: completed=0, cancelled=0 | elapsed=90.00s | grace_period_timeout=True
+2026-11-14 17:06:17.642 - AgenticReplayTiming - INFO - Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s
+2026-11-14 17:06:17.642 - aiperf.timing.branch_orchestrator - INFO - BranchOrchestrator stats: spawned=3 completed=1 errored=0 suspended=1 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=1 delayed=0
+2026-11-14 17:06:17.642 - PhaseRunner - INFO - Session-tree slots for phase profiling: peak_open=1 (target concurrency 1); released 1 still-open at teardown; late_events=0
+2026-11-14 17:06:17.642 - PhaseOrchestrator_7082dcf2 - NOTICE - All credits completed
+2026-11-14 17:06:17.643 - records_manager - INFO - Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1794675887638358150, sent_end_ns=1794675947639417560, requests_end_ns=1794675977641261470, baseline_start_ns=1794675887638331270, baseline_end_ns=1794675977641278190, total_expected_requests=None, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=17, final_requests_cancelled=1, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=True, grace_period_timeout_triggered=True, was_cancelled=False, records_end_ns=None, success_records=17, error_records=0)
+2026-11-14 17:06:17.643 - records_manager - NOTICE - All requests have completed, please wait for the results to be processed (currently 17 of 17 records processed)...
+2026-11-14 17:06:17.643 - system_controller - INFO - Received credits complete from 'timing_manager'
+2026-11-14 17:06:17.644 - records_manager - INFO - Processed 17 valid requests and 0 errors (17 total).
+2026-11-14 17:06:17.644 - records_manager - INFO - Received all records, processing now...
+2026-11-14 17:06:17.645 - records_manager - INFO - All credits complete, please wait for the results to be processed...
+2026-11-14 17:06:17.646 - server_metrics_manager - INFO - Server Metrics: Profiling complete, capturing final metrics...
+2026-11-14 17:06:17.647 - records_manager - INFO - Waiting 2.0s for server metrics flush period...
+2026-11-14 17:06:19.642 - records_manager - INFO - Processing records results...
+2026-11-14 17:06:19.830 - records_manager - INFO - Skipping profiling metric coverage validation for 'profiling': configured duration 60.0s is below scenario minimum 900s.
+2026-11-14 17:06:19.871 - system_controller - INFO - Waiting for result domains: server_metrics
+2026-11-14 17:06:20.645 - records_manager - INFO - _finalize_and_process_results completed
+2026-11-14 17:06:20.901 - system_controller - INFO - All results received, initiating shutdown
+2026-11-14 17:06:21.509 - ExporterManager - INFO - Exporting all records
+2026-11-14 17:06:21.832 - ExporterManager - INFO - Exporting console data

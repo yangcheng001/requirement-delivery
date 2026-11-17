@@ -1,0 +1,11 @@
++---------+-------------------+---------------+--------------------+-----------+-------------------+
+| model   | dataset           |   concurrency | comparison_scope   | status    | benchmark_valid   |
++=========+===================+===============+====================+===========+===================+
+| qwen3.8 | agentx-weka-trace |             8 | smoke              | completed | False             |
++---------+-------------------+---------------+--------------------+-----------+-------------------+
+invalid reasons: ["run_mode_not_benchmark"]
+
+run_id: agentx_raw_batchsize_8
+manifest_path: performances/agentx_raw_batchsize_8/manifest.json
+raw_summary_path: performances/agentx_raw_batchsize_8/agentx_summary.json
+summary_csv_path: performances/agentx_raw_batchsize_8/agentx_summary.csv

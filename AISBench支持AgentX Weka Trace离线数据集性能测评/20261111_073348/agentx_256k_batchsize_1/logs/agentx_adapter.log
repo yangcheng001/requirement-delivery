@@ -1,4 +1,0 @@
-2026-11-11T07:33:58.930703+00:00 prepared run_id=agentx_256k_batchsize_1 concurrency=1 command=/home/yangcheng/miniforge3/envs/agentx/bin/agentx profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /tmp/yangcheng/agentx_benchmark/20261111_073348/agentx_256k_batchsize_1/performances/agentx_raw --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900.0
-2026-11-11T07:33:58.936275+00:00 started run_id=agentx_256k_batchsize_1 pid=657094
-2026-11-11T07:50:55.264232+00:00 finished status=completed parse=success return_code=0 manifest=/tmp/yangcheng/agentx_benchmark/20261111_073348/agentx_256k_batchsize_1/manifest.json
-2026-11-11T07:50:55.264905+00:00 cooldown 5s before next concurrency level

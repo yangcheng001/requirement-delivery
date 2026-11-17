@@ -1,0 +1,85 @@
++---------+-----------------------------------------+---------------+--------------------+-----------+-------------------+
+| model   | dataset                                 |   concurrency | comparison_scope   | status    | benchmark_valid   |
++=========+=========================================+===============+====================+===========+===================+
+| qwen3.8 | semianalysis_cc_traces_weka_062126_256k |             1 | smoke              | completed | False             |
++---------+-----------------------------------------+---------------+--------------------+-----------+-------------------+
+invalid reasons: ["run_mode_not_benchmark"]
+
+run_id: agentx_256k_batchsize_1
+manifest_path: performances/agentx_256k_batchsize_1/manifest.json
+raw_summary_path: performances/agentx_256k_batchsize_1/agentx_summary.json
+summary_csv_path: performances/agentx_256k_batchsize_1/agentx_summary.csv
+
+
+
+                                              LLM Metrics: Effective                                               
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                    Metric ┃       avg ┃      min ┃        max ┃        p99 ┃        p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│          Effective Concurrency (requests) │      1.49 │     0.00 │       3.00 │       3.00 │       3.00 │      2.00 │      1.12 │
+│  Effective Decode Throughput (tokens/sec) │     35.20 │     0.00 │   5,784.05 │     106.77 │     101.95 │      5.99 │     50.37 │
+│ Effective Prefill Throughput (tokens/sec) │  7,922.09 │     0.00 │ 129,407.22 │  66,863.81 │  39,521.30 │      0.00 │ 17,801.01 │
+│   Effective Decode Concurrency (requests) │      1.27 │     0.00 │       3.00 │       3.00 │       3.00 │      1.00 │      1.03 │
+│  Effective Prefill Concurrency (requests) │      0.22 │     0.00 │       2.00 │       1.00 │       1.00 │      0.00 │      0.43 │
+│   Effective Total Throughput (tokens/sec) │  7,957.29 │     0.00 │ 129,407.22 │  66,890.12 │  39,578.90 │     47.01 │ 17,797.94 │
+│      Effective Decode Throughput Per User │     18.63 │     0.00 │   3,046.46 │      43.88 │      37.79 │      3.00 │     24.70 │
+│                         (tokens/sec/user) │           │          │            │            │            │           │           │
+│     Effective Prefill Throughput Per User │  7,680.47 │     0.00 │  70,289.20 │  66,863.81 │  39,521.30 │      0.00 │ 17,144.06 │
+│                         (tokens/sec/user) │           │          │            │            │            │           │           │
+│                 Tokens In Flight (tokens) │ 65,407.66 │     0.00 │ 148,647.00 │ 148,556.00 │ 136,295.05 │ 73,278.95 │ 49,653.31 │
+│         Effective Latency (CO-aware) (ms) │  7,916.97 │ 3,548.98 │  21,445.81 │  21,092.95 │  14,662.86 │  6,587.75 │  5,021.00 │
+└───────────────────────────────────────────┴───────────┴──────────┴────────────┴────────────┴────────────┴───────────┴───────────┘
+                                              LLM Metrics: Active                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                 Metric ┃       avg ┃       min ┃        max ┃       p99 ┃       p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│  Active Decode Throughput (tokens/sec) │     50.20 │      0.00 │   5,784.05 │    108.26 │    103.32 │     39.55 │     53.53 │
+│ Active Prefill Throughput (tokens/sec) │ 36,867.58 │ 14,552.25 │ 129,407.22 │ 74,736.69 │ 65,663.20 │ 39,521.30 │ 20,187.09 │
+│      Active Decode Throughput Per User │     26.56 │      0.00 │   3,046.46 │     46.26 │     38.98 │     34.16 │     25.68 │
+│                      (tokens/sec/user) │           │           │            │           │           │           │           │
+│     Active Prefill Throughput Per User │ 35,743.15 │ 14,552.25 │  70,289.20 │ 70,289.20 │ 65,355.93 │ 29,384.80 │ 19,099.27 │
+│                      (tokens/sec/user) │           │           │            │           │           │           │           │
+│   Active Total Throughput (tokens/sec) │ 11,017.16 │     16.13 │ 129,407.22 │ 70,289.20 │ 46,761.51 │     68.81 │ 20,121.24 │
+└────────────────────────────────────────┴───────────┴───────────┴────────────┴───────────┴───────────┴───────────┴───────────┘
+                                              LLM Metrics: Usage                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃                                 Metric ┃        avg ┃       min ┃       max ┃       p99 ┃       p90 ┃       p50 ┃      std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│           Usage Prompt Tokens (tokens) │  41,942.53 │ 36,364.00 │ 58,081.00 │ 57,204.68 │ 51,981.20 │ 38,547.00 │ 6,941.54 │
+│       Usage Completion Tokens (tokens) │     187.35 │     95.00 │    472.00 │    470.24 │    389.60 │    116.00 │   121.84 │
+│            Usage Total Tokens (tokens) │  42,129.88 │ 36,465.00 │ 58,192.00 │ 57,325.44 │ 52,326.60 │ 38,795.00 │ 6,976.26 │
+│     Total Usage Prompt Tokens (tokens) │ 713,023.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│ Total Usage Completion Tokens (tokens) │   3,185.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│      Total Usage Total Tokens (tokens) │ 716,208.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+└────────────────────────────────────────┴────────────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┘
+                                                     LLM Metrics                                                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃                                         Metric ┃       avg ┃       min ┃       max ┃       p99 ┃       p90 ┃       p50 ┃      std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│                       Time to First Token (ms) │  1,174.54 │    517.35 │  3,533.13 │  3,469.64 │  2,500.23 │    827.24 │   895.63 │
+│                      Time to Second Token (ms) │      1.42 │      0.29 │      8.52 │      7.83 │      3.34 │      0.63 │     2.03 │
+│                Time to First Output Token (ms) │  1,174.54 │    517.35 │  3,533.13 │  3,469.64 │  2,500.23 │    827.24 │   895.63 │
+│                           Request Latency (ms) │  7,914.82 │  3,547.85 │ 21,444.01 │ 21,091.15 │ 14,661.07 │  6,585.26 │ 5,020.94 │
+│                           Decode Duration (ms) │  6,740.28 │  2,935.84 │ 18,307.69 │ 18,175.86 │ 13,413.71 │  5,828.91 │ 4,608.19 │
+│                      Full Decode Duration (ms) │  6,740.37 │  2,935.91 │ 18,307.76 │ 18,175.94 │ 13,413.79 │  5,828.96 │ 4,608.19 │
+│                       Inter Token Latency (ms) │     36.92 │     25.29 │     62.01 │     61.00 │     55.55 │     31.38 │    11.30 │
+│              Full-Response Inter Token Latency │     36.92 │     25.29 │     62.01 │     61.00 │     55.55 │     31.38 │    11.30 │
+│                                           (ms) │           │           │           │           │           │           │          │
+│               Output Token Throughput Per User │     29.29 │     16.13 │     39.54 │     39.25 │     36.72 │     31.87 │     7.36 │
+│                              (tokens/sec/user) │           │           │           │           │           │           │          │
+│  E2E Output Token Throughput (tokens/sec/user) │     24.35 │     14.79 │     33.69 │     33.45 │     31.89 │     26.57 │     6.29 │
+│ Full-Response Output Token Throughput Per User │     29.29 │     16.13 │     39.54 │     39.25 │     36.72 │     31.87 │     7.36 │
+│                              (tokens/sec/user) │           │           │           │           │           │           │          │
+│                Output Sequence Length (tokens) │    187.35 │     95.00 │    472.00 │    470.24 │    389.60 │    116.00 │   121.84 │
+│                 Input Sequence Length (tokens) │ 41,942.53 │ 36,364.00 │ 58,081.00 │ 57,204.68 │ 51,981.20 │ 38,547.00 │ 6,941.54 │
+│           Output Token Throughput (tokens/sec) │     35.39 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│            Input Token Throughput (tokens/sec) │  7,922.09 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│              Request Throughput (requests/sec) │      0.19 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│                         Request Error Rate (%) │      0.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│                       Request Count (requests) │     17.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│               Theoretical Prefix Cache Hit (%) │     93.92 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+└────────────────────────────────────────────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┘
+
+Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses 
+prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang 
+--enable-cache-report (TRT-LLM reports it by default).

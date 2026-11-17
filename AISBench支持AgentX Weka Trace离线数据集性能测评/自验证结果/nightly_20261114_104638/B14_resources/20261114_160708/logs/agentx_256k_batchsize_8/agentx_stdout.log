@@ -1,0 +1,316 @@
+AISBench AgentX run_id=agentx_256k_batchsize_8
+16:07:20.942 INFO     Starting AIPerf System (_single_run.py:64)
+16:07:20.943 INFO     Scenario 'agentx': setting profiling-phase timing_mode=agentic_replay. (validator.py:226)
+16:07:20.944 INFO     Scenario 'agentx': injecting extra_inputs.ignore_eos=true (was absent). (validator.py:285)
+16:07:20.944 INFO     Scenario 'agentx': auto-set --cache-bust=first_turn_prefix (was at default none). (validator.py:538)
+16:07:20.944 INFO     Scenario 'agentx': auto-set --system-idle-gap-cap-seconds=10.0 (was unset). (validator.py:779)
+16:07:20.944 WARNING  Scenario violation (override active): --hf-weka-dataset: got '/home/yangcheng/hf_cache/cc-traces-weka-062126-256K', required 'semianalysisai/cc-traces-weka-062126' (scenario 'agentx' only allows --public-dataset weka_hf with hf_weka_dataset=semianalysisai/cc-traces-weka-062126) (validator.py:113)
+16:07:20.945 WARNING  Scenario violation (override active): --benchmark-duration: got 60.0, required '>=900' (scenario 'agentx' requires duration >= 900s to reach steady state and trigger KV offloading) (validator.py:113)
+16:07:21.071 INFO     GPU telemetry disabled via --no-gpu-telemetry (system_controller.py:269)
+16:07:21.090 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller.py:413)
+16:07:21.127 INFO     Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8000/metrics'] (manager.py:97)
+16:07:21.187 INFO     Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable) (otel_metrics_results_processor.py:127)
+16:07:21.188 INFO     Record metrics export enabled: /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B14_resources/20261114_160708/performances/agentx_256k_batchsize_8/agentx_raw/profile_export.jsonl (record_export_jsonl_writer.py:62)
+16:07:21.271 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller.py:413)
+16:07:21.272 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller.py:413)
+16:07:21.291 INFO     Registered Records Manager (id: 'records_manager') (system_controller.py:413)
+16:07:21.306 INFO     Registered Record Processor (id: 'record_processor_83bfbc72') (system_controller.py:413)
+16:07:21.320 INFO     Registered Record Processor (id: 'record_processor_274fe6bc') (system_controller.py:413)
+16:07:21.449 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller.py:413)
+16:07:21.504 INFO     Registered Worker (id: 'worker_3f15dbef') (system_controller.py:413)
+16:07:21.510 INFO     Registered Worker (id: 'worker_b2a0a35b') (system_controller.py:413)
+16:07:21.512 INFO     Registered Worker (id: 'worker_12938dc9') (system_controller.py:413)
+16:07:21.513 INFO     Registered Worker (id: 'worker_fabdc0eb') (system_controller.py:413)
+16:07:21.544 INFO     Registered Worker (id: 'worker_15217630') (system_controller.py:413)
+16:07:21.582 INFO     AIPerf System is CONFIGURING (system_controller.py:294)
+16:07:21.582 INFO     Configuring all services to start profiling (system_controller.py:307)
+16:07:21.584 INFO     Waiting for dataset to be configured before configuring timing (manager.py:124)
+16:07:21.584 INFO     Tokenization is disabled for this endpoint, skipping tokenizer configuration (inference_result_parser.py:110)
+16:07:21.584 INFO     Tokenization is disabled for this endpoint, skipping tokenizer configuration (inference_result_parser.py:110)
+16:07:21.587 INFO     Memory-mapped dataset cache HIT (key=38645d7234653aaded703b5fa4a1ea7f); skipping tokenizer + composer. (dataset_manager.py:206)
+16:07:21.588 INFO     Restored mmap cache file dataset.dat via hardlink in 0.000s (0.01 GiB) (mmap_cache.py:514)
+16:07:21.588 INFO     Restored mmap cache file index.dat via hardlink in 0.000s (0.00 GiB) (mmap_cache.py:514)
+16:07:21.588 INFO     Restored mmap cache files in 0.001s via dataset=hardlink index=hardlink (dataset=0.01 GiB, index=0.00 GiB) (mmap_cache.py:558)
+16:07:21.590 INFO     sampling strategy: sequential, unique conversations: 6, unique turn count: 129 (dataset_manager.py:920)
+16:07:21.594 INFO     Registered Worker (id: 'worker_8b2ac346') (system_controller.py:413)
+16:07:21.601 INFO     Sampled 8 trajectory lanes from 1 distinct traces (avg 8.0 lanes per trace). Each lane snapshots at its own t*; cache-bust marker keeps repeated-trace traffic distinct when cache_bust.target != NONE. (trajectory_source.py:303)
+16:07:21.601 INFO     TrajectorySource: built 8 trajectories from 1 traces (trajectory_source.py:413)
+16:07:21.601 INFO       range cfg=[0.25, 0.75]  observed sample pct: min= 38% median= 48% max= 67% (trajectory_source.py:418)
+16:07:21.602 INFO         lane=00  sample_time= 53%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+16:07:21.602 INFO         lane=01  sample_time= 49%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+16:07:21.602 INFO         lane=02  sample_time= 58%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+16:07:21.602 INFO         lane=03  sample_time= 47%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+16:07:21.602 INFO         lane=04  sample_time= 38%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+16:07:21.602 INFO         lane=05  sample_time= 48%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+16:07:21.602 INFO         lane=06  sample_time= 40%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+16:07:21.602 INFO         lane=07  sample_time= 67%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+16:07:21.602 INFO     Initialized 2 phase(s): ['Warmup', 'Profiling'] (phase_orchestrator.py:235)
+16:07:21.606 INFO     Server Metrics: Capturing baseline metrics... (manager.py:191)
+16:07:21.614 INFO     Registered Worker (id: 'worker_cef2ac1c') (system_controller.py:413)
+16:07:21.642 INFO     Skipping unsupported summary metric: http_request_size_bytes (data_collector.py:308)
+16:07:21.643 INFO     Skipping unsupported summary metric: http_response_size_bytes (data_collector.py:308)
+16:07:21.644 INFO     Registered Worker (id: 'worker_dde1e08b') (system_controller.py:413)
+16:07:21.645 INFO     Server metrics enabled - 1/1 endpoint(s) reachable. (system_controller.py:592)
+16:07:21.645 INFO     Waiting for result domains: profile, server_metrics (system_controller.py:869)
+16:07:21.864 INFO     Dataset client initialized and freed 0 conversations from memory (dataset_manager.py:345)
+16:07:21.866 INFO     All services configured in 0.28 seconds (system_controller.py:318)
+16:07:21.867 INFO     AIPerf System is CONFIGURED (system_controller.py:296)
+16:07:21.869 INFO     Server Metrics: Started 1 collector(s) successfully (manager.py:281)
+16:07:21.872 INFO     All services started profiling successfully (system_controller.py:340)
+16:07:21.872 INFO     AIPerf System is PROFILING (system_controller.py:298)
+16:07:21.873 NOTICE   Phase warmup (warmup) started | target: 88 requests (runner.py:600)
+16:07:21.874 INFO     WARMUP execute: dispatching 8 trajectory credits (agentic_replay.py:655)
+16:07:21.875 INFO     WARMUP count budget: 10 additional requests per lane after 8 mandatory snapshot primers (agentic_replay.py:714)
+16:07:21.875 INFO     WARMUP spread: 0.0s ramp aligning 8 request(s) on t* (earliest fires at 0, last at 0.0s) (agentic_replay.py:753)
+16:07:21.875 INFO     Credit phase start: warmup (records_manager.py:1171)
+16:07:51.888 INFO     Phase warmup progress | returned=0/88 | sent=8 | in_flight=8 | errors=0 | elapsed=30.0s (runner.py:1300)
+16:08:12.863 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (records_manager.py:935)
+16:08:12.864 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (accumulator.py:258)
+16:08:21.902 INFO     Phase warmup progress | returned=1/88 | sent=8 | in_flight=7 | errors=0 | elapsed=60.0s (runner.py:1300)
+16:08:51.916 INFO     Phase warmup progress | returned=1/88 | sent=8 | in_flight=7 | errors=0 | elapsed=90.0s (runner.py:1300)
+16:09:21.926 INFO     Phase warmup progress | returned=2/88 | sent=8 | in_flight=6 | errors=0 | elapsed=120.1s (runner.py:1300)
+16:09:51.937 INFO     Phase warmup progress | returned=3/88 | sent=8 | in_flight=5 | errors=0 | elapsed=150.1s (runner.py:1300)
+16:10:21.950 INFO     Phase warmup progress | returned=3/88 | sent=8 | in_flight=5 | errors=0 | elapsed=180.1s (runner.py:1300)
+16:10:51.964 INFO     Phase warmup progress | returned=4/88 | sent=8 | in_flight=4 | errors=0 | elapsed=210.1s (runner.py:1300)
+16:11:21.972 INFO     Phase warmup progress | returned=4/88 | sent=8 | in_flight=4 | errors=0 | elapsed=240.1s (runner.py:1300)
+16:11:51.982 INFO     Phase warmup progress | returned=5/88 | sent=8 | in_flight=3 | errors=0 | elapsed=270.1s (runner.py:1300)
+16:12:21.994 INFO     Phase warmup progress | returned=6/88 | sent=8 | in_flight=2 | errors=0 | elapsed=300.1s (runner.py:1300)
+16:12:51.998 INFO     Phase warmup progress | returned=6/88 | sent=8 | in_flight=2 | errors=0 | elapsed=330.1s (runner.py:1300)
+16:13:22.007 INFO     Phase warmup progress | returned=7/88 | sent=8 | in_flight=1 | errors=0 | elapsed=360.1s (runner.py:1300)
+16:13:52.014 INFO     Phase warmup progress | returned=7/88 | sent=8 | in_flight=1 | errors=0 | elapsed=390.1s (runner.py:1300)
+16:13:57.842 INFO     Replay interval barriers active: 129 requests, 1 gated turns, join-widths={1: 1} (replay_dependencies.py:231)
+16:13:57.842 INFO     WARMUP cache pressure: replaying live trajectories until each lane reaches 10 additional requests with zero idle delay and max_tokens=1 (agentic_replay.py:804)
+16:14:22.022 INFO     Phase warmup progress | returned=9/88 | sent=17 | in_flight=8 | errors=0 | elapsed=420.1s (runner.py:1300)
+16:14:52.028 INFO     Phase warmup progress | returned=10/88 | sent=18 | in_flight=8 | errors=0 | elapsed=450.2s (runner.py:1300)
+16:15:22.038 INFO     Phase warmup progress | returned=10/88 | sent=18 | in_flight=8 | errors=0 | elapsed=480.2s (runner.py:1300)
+16:15:52.047 INFO     Phase warmup progress | returned=11/88 | sent=19 | in_flight=8 | errors=0 | elapsed=510.2s (runner.py:1300)
+16:16:22.056 INFO     Phase warmup progress | returned=11/88 | sent=19 | in_flight=8 | errors=0 | elapsed=540.2s (runner.py:1300)
+16:16:52.065 INFO     Phase warmup progress | returned=12/88 | sent=20 | in_flight=8 | errors=0 | elapsed=570.2s (runner.py:1300)
+16:17:22.074 INFO     Phase warmup progress | returned=13/88 | sent=21 | in_flight=8 | errors=0 | elapsed=600.2s (runner.py:1300)
+16:17:52.084 INFO     Phase warmup progress | returned=13/88 | sent=21 | in_flight=8 | errors=0 | elapsed=630.2s (runner.py:1300)
+16:18:22.090 INFO     Phase warmup progress | returned=14/88 | sent=22 | in_flight=8 | errors=0 | elapsed=660.2s (runner.py:1300)
+16:18:52.099 INFO     Phase warmup progress | returned=14/88 | sent=22 | in_flight=8 | errors=0 | elapsed=690.2s (runner.py:1300)
+16:19:22.108 INFO     Phase warmup progress | returned=15/88 | sent=23 | in_flight=8 | errors=0 | elapsed=720.2s (runner.py:1300)
+16:19:52.119 INFO     Phase warmup progress | returned=16/88 | sent=24 | in_flight=8 | errors=0 | elapsed=750.2s (runner.py:1300)
+16:20:22.126 INFO     Phase warmup progress | returned=16/88 | sent=24 | in_flight=8 | errors=0 | elapsed=780.3s (runner.py:1300)
+16:20:52.139 INFO     Phase warmup progress | returned=17/88 | sent=28 | in_flight=11 | errors=0 | elapsed=810.3s (runner.py:1300)
+16:21:22.155 INFO     Phase warmup progress | returned=17/88 | sent=28 | in_flight=11 | errors=0 | elapsed=840.3s (runner.py:1300)
+16:21:52.165 INFO     Phase warmup progress | returned=18/88 | sent=32 | in_flight=14 | errors=0 | elapsed=870.3s (runner.py:1300)
+16:22:22.174 INFO     Phase warmup progress | returned=19/88 | sent=36 | in_flight=17 | errors=0 | elapsed=900.3s (runner.py:1300)
+16:22:52.181 INFO     Phase warmup progress | returned=19/88 | sent=36 | in_flight=17 | errors=0 | elapsed=930.3s (runner.py:1300)
+16:23:22.187 INFO     Phase warmup progress | returned=20/88 | sent=40 | in_flight=20 | errors=0 | elapsed=960.3s (runner.py:1300)
+16:23:52.195 INFO     Phase warmup progress | returned=20/88 | sent=40 | in_flight=20 | errors=0 | elapsed=990.3s (runner.py:1300)
+16:24:22.204 INFO     Phase warmup progress | returned=21/88 | sent=44 | in_flight=23 | errors=0 | elapsed=1020.3s (runner.py:1300)
+16:24:52.208 INFO     Phase warmup progress | returned=22/88 | sent=48 | in_flight=26 | errors=0 | elapsed=1050.3s (runner.py:1300)
+16:25:22.216 INFO     Phase warmup progress | returned=22/88 | sent=48 | in_flight=26 | errors=0 | elapsed=1080.3s (runner.py:1300)
+16:25:52.227 INFO     Phase warmup progress | returned=23/88 | sent=52 | in_flight=29 | errors=0 | elapsed=1110.4s (runner.py:1300)
+16:26:22.235 INFO     Phase warmup progress | returned=23/88 | sent=52 | in_flight=29 | errors=0 | elapsed=1140.4s (runner.py:1300)
+16:26:52.247 INFO     Phase warmup progress | returned=24/88 | sent=56 | in_flight=32 | errors=0 | elapsed=1170.4s (runner.py:1300)
+16:27:22.256 INFO     Phase warmup progress | returned=25/88 | sent=56 | in_flight=31 | errors=0 | elapsed=1200.4s (runner.py:1300)
+16:27:52.265 INFO     Phase warmup progress | returned=28/88 | sent=59 | in_flight=31 | errors=0 | elapsed=1230.4s (runner.py:1300)
+16:28:22.276 INFO     Phase warmup progress | returned=29/88 | sent=59 | in_flight=30 | errors=0 | elapsed=1260.4s (runner.py:1300)
+16:28:52.289 INFO     Phase warmup progress | returned=32/88 | sent=62 | in_flight=30 | errors=0 | elapsed=1290.4s (runner.py:1300)
+16:29:22.300 INFO     Phase warmup progress | returned=36/88 | sent=65 | in_flight=29 | errors=0 | elapsed=1320.4s (runner.py:1300)
+16:29:52.309 INFO     Phase warmup progress | returned=36/88 | sent=65 | in_flight=29 | errors=0 | elapsed=1350.4s (runner.py:1300)
+16:30:22.319 INFO     Phase warmup progress | returned=40/88 | sent=68 | in_flight=28 | errors=0 | elapsed=1380.4s (runner.py:1300)
+16:30:52.330 INFO     Phase warmup progress | returned=40/88 | sent=68 | in_flight=28 | errors=0 | elapsed=1410.5s (runner.py:1300)
+16:31:22.342 INFO     Phase warmup progress | returned=44/88 | sent=71 | in_flight=27 | errors=0 | elapsed=1440.5s (runner.py:1300)
+16:31:52.351 INFO     Phase warmup progress | returned=44/88 | sent=71 | in_flight=27 | errors=0 | elapsed=1470.5s (runner.py:1300)
+16:32:22.360 INFO     Phase warmup progress | returned=48/88 | sent=74 | in_flight=26 | errors=0 | elapsed=1500.5s (runner.py:1300)
+16:32:52.366 INFO     Phase warmup progress | returned=48/88 | sent=74 | in_flight=26 | errors=0 | elapsed=1530.5s (runner.py:1300)
+16:33:22.373 INFO     Phase warmup progress | returned=52/88 | sent=77 | in_flight=25 | errors=0 | elapsed=1560.5s (runner.py:1300)
+16:33:52.379 INFO     Phase warmup progress | returned=52/88 | sent=77 | in_flight=25 | errors=0 | elapsed=1590.5s (runner.py:1300)
+16:34:22.391 INFO     Phase warmup progress | returned=56/88 | sent=80 | in_flight=24 | errors=0 | elapsed=1620.5s (runner.py:1300)
+16:34:52.403 INFO     Phase warmup progress | returned=68/88 | sent=84 | in_flight=16 | errors=0 | elapsed=1650.5s (runner.py:1300)
+16:35:11.316 INFO     WARMUP cache pressure request budget reached: 10 additional requests on each of 8 lanes; draining requests (agentic_replay.py:495)
+16:35:11.317 NOTICE   Phase warmup (warmup) sending complete | sent=88, completed=78, in_flight=10 | sessions: sent=8, completed=0 (runner.py:1047)
+16:35:14.724 INFO     All accelerated-warmup wire requests returned; preserving paused DAG work for profiling handoff. (runner.py:996)
+16:35:14.725 NOTICE   Phase warmup (warmup) complete | completed=88, cancelled=0, errors=0 | sessions: completed=0, cancelled=0 | elapsed=1672.85s (runner.py:1170)
+16:35:14.726 INFO     Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s (agentic_replay.py:957)
+16:35:14.728 INFO     WARMUP cache pressure handoff: persisted 32 live streams (agentic_replay.py:973)
+16:35:14.728 INFO     BranchOrchestrator stats: spawned=24 completed=0 errored=0 suspended=8 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0 (branch_orchestrator.py:1876)
+16:35:14.729 INFO     Session-tree slots for phase warmup: peak_open=8 (target concurrency 8); released 8 still-open at teardown; late_events=0 (runner.py:556)
+16:35:14.733 INFO     Server Metrics: Warmup complete, capturing final warmup metrics... (manager.py:304)
+16:35:14.734 INFO     Replay interval barriers active: 129 requests, 1 gated turns, join-widths={1: 1} (replay_dependencies.py:231)
+16:35:14.734 INFO     PROFILING setup: 8 trajectory lanes; recycle draws roots from the dataset sampler (agentic_replay.py:430)
+16:35:14.734 INFO     PROFILING: 0 rootless + 8 gated-parent lanes of 8 dispatch no root credit at start and hold a lane credit instead (so they still count toward concurrency); rootless lanes recycle into a fresh root once their background subagents drain (agentic_replay.py:436)
+16:35:14.734 NOTICE   Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 60.0s duration (runner.py:600)
+16:35:14.735 INFO     Waiting for event 'profiling phase sending' with timeout of 59.99893657s (runner.py:1236)
+16:35:14.736 INFO     PROFILING execute: resuming 8 trajectory sessions (spread; first-request spread 26843.6s) (agentic_replay.py:1329)
+16:35:14.736 INFO     Credit phase start: profiling (records_manager.py:1171)
+16:35:21.461 INFO     [realtime 00:06 profiling] (records_manager.py:1521)
+16:35:21.461 INFO       rps=0.3 (avg 0.3)  tput_in=9,716/s  tput_out=32/s  done=1 ok=1 err=0 (records_manager.py:1521)
+16:35:21.461 INFO       ttft    p50=  701ms  p75=  701ms  p95=  701ms  p99=  701ms (records_manager.py:1521)
+16:35:21.461 INFO       itl     p50=   25ms  p75=   25ms  p95=   25ms  p99=   25ms (records_manager.py:1521)
+16:35:21.461 INFO       e2e     p50=3,743ms  p75=3,743ms  p95=3,743ms  p99=3,743ms (records_manager.py:1521)
+16:35:21.461 INFO       intvty  p50=     39  p75=     39  p95=     39  p99=     39  (1/tpot tok/s) (records_manager.py:1521)
+16:35:21.461 INFO       isl     p50= 36,363  p75= 36,363  p90= 36,363  p99= 36,363  (tokens) (records_manager.py:1521)
+16:35:21.461 INFO       osl     p50=    121  p75=    121  p90=    121  p99=    121  (tokens) (records_manager.py:1521)
+16:35:21.461 INFO       tot     in=36,363  out=121 (records_manager.py:1521)
+16:35:21.461 INFO       trace  theoretical_prefix_cache_hit=95.8% (records_manager.py:1521)
+16:35:21.461 INFO       srv    prefix_cache_hit=97.0% unique_in_srv=3,244 kv_usage=4.0% queue=2r/0w tput_in_srv=16,517/s tput_out_srv=38/s (records_manager.py:1521)
+16:35:51.474 INFO     [realtime 00:36 profiling] (records_manager.py:1521)
+16:35:51.474 INFO       rps=0.2 (avg 0.3)  tput_in=10,038/s  tput_out=43/s  done=8 ok=8 err=0 (records_manager.py:1521)
+16:35:51.474 INFO       ttft    p50=  709ms  p75=  885ms  p95= 1,301ms  p99= 1,328ms (records_manager.py:1521)
+16:35:51.474 INFO       itl     p50=   29ms  p75=   31ms  p95=    54ms  p99=    63ms (records_manager.py:1521)
+16:35:51.474 INFO       e2e     p50=4,012ms  p75=7,332ms  p95=11,303ms  p99=12,296ms (records_manager.py:1521)
+16:35:51.474 INFO       intvty  p50=     34  p75=     35  p95=      39  p99=      39  (1/tpot tok/s) (records_manager.py:1521)
+16:35:51.475 INFO       isl     p50= 36,637  p75= 37,237  p90=  37,771  p99=  38,469  (tokens) (records_manager.py:1521)
+16:35:51.475 INFO       osl     p50=    112  p75=    161  p90=     299  p99=     338  (tokens) (records_manager.py:1521)
+16:35:51.475 INFO       tot     in=295,657  out=1,267 (records_manager.py:1521)
+16:35:51.475 INFO       trace  theoretical_prefix_cache_hit=95.9% (records_manager.py:1521)
+16:35:51.475 INFO       srv    prefix_cache_hit=91.8% unique_in_srv=35,246 kv_usage=6.9% queue=3r/0w tput_in_srv=11,782/s tput_out_srv=52/s (records_manager.py:1521)
+16:36:14.735 INFO     Timeout of 59.99893657s elapsed for event 'profiling phase sending' (runner.py:1224)
+16:36:14.737 NOTICE   Phase profiling (profiling) sending complete | sent=17, completed=14, in_flight=3 | sessions: sent=8, completed=0 | timeout_triggered=True (runner.py:1047)
+16:36:14.737 INFO     Waiting for event 'profiling phase credits returned' with timeout of 29.996802950000003s (runner.py:1236)
+16:36:14.738 INFO     Sent 17 requests. Waiting for all to complete... (records_manager.py:1188)
+16:36:21.485 INFO     [realtime 01:06 profiling] (records_manager.py:1521)
+16:36:21.485 INFO       rps=0.3 (avg 0.3)  tput_in=10,483/s  tput_out=48/s  done=16 ok=16 err=0 (records_manager.py:1521)
+16:36:21.485 INFO       ttft    p50=  855ms  p75=1,533ms  p95= 3,412ms  p99= 3,851ms (records_manager.py:1521)
+16:36:21.485 INFO       itl     p50=   32ms  p75=   44ms  p95=    62ms  p99=    64ms (records_manager.py:1521)
+16:36:21.485 INFO       e2e     p50=7,222ms  p75=8,690ms  p95=20,733ms  p99=22,442ms (records_manager.py:1521)
+16:36:21.486 INFO       intvty  p50=     32  p75=     35  p95=      38  p99=      39  (1/tpot tok/s) (records_manager.py:1521)
+16:36:21.486 INFO       isl     p50= 38,063  p75= 42,241  p90=  51,490  p99=  57,103  (tokens) (records_manager.py:1521)
+16:36:21.486 INFO       osl     p50=    114  p75=    227  p90=     402  p99=     470  (tokens) (records_manager.py:1521)
+16:36:21.486 INFO       tot     in=660,403  out=3,013 (records_manager.py:1521)
+16:36:21.486 INFO       trace  theoretical_prefix_cache_hit=95.6% (records_manager.py:1521)
+16:36:21.486 INFO       srv    prefix_cache_hit=90.9% unique_in_srv=66,077 kv_usage=6.2% queue=1r/0w tput_in_srv=10,948/s tput_out_srv=53/s (records_manager.py:1521)
+16:36:44.735 INFO     Timeout of 29.996802950000003s elapsed for event 'profiling phase credits returned' (runner.py:1224)
+16:36:44.736 WARNING  Phase profiling timed out, cancelling all credits. Stats: sent=17, completed=16, cancelled=0, in_flight=1 (runner.py:1111)
+16:36:44.736 INFO     Sent cancellation requests for 1 in-flight credits across 1 workers (sticky_router.py:511)
+16:36:44.736 INFO     Waiting for all cancelled credits to be returned for phase profiling. Need 1 more credits. (runner.py:1125)
+16:36:44.738 INFO     All cancelled credits returned for phase profiling (runner.py:1144)
+16:36:44.739 NOTICE   Phase profiling (profiling) complete | completed=16, cancelled=1, errors=0 | sessions: completed=0, cancelled=0 | elapsed=90.00s | grace_period_timeout=True (runner.py:1170)
+16:36:44.739 INFO     Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s (agentic_replay.py:957)
+16:36:44.739 INFO     BranchOrchestrator stats: spawned=24 completed=1 errored=0 suspended=8 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=8 delayed=0 (branch_orchestrator.py:1876)
+16:36:44.739 INFO     Session-tree slots for phase profiling: peak_open=8 (target concurrency 8); released 8 still-open at teardown; late_events=0 (runner.py:556)
+16:36:44.740 NOTICE   All credits completed (phase_orchestrator.py:252)
+16:36:44.741 INFO     Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1794674114734455000, sent_end_ns=1794674174736084730, requests_end_ns=1794674204738824930, baseline_start_ns=1794674114734418170, baseline_end_ns=1794674204738836580, total_expected_requests=None, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=16, final_requests_cancelled=1, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=True, grace_period_timeout_triggered=True, was_cancelled=False, records_end_ns=None, success_records=16, error_records=0) (records_manager.py:1216)
+16:36:44.741 NOTICE   All requests have completed, please wait for the results to be processed (currently 16 of 16 records processed)... (records_manager.py:1227)
+16:36:44.742 INFO     Processed 16 valid requests and 0 errors (16 total). (records_manager.py:1084)
+16:36:44.742 INFO     Received all records, processing now... (records_manager.py:1090)
+16:36:44.743 INFO     All credits complete, please wait for the results to be processed... (records_manager.py:1253)
+16:36:44.742 INFO     Received credits complete from 'timing_manager' (system_controller.py:448)
+16:36:44.744 INFO     Server Metrics: Profiling complete, capturing final metrics... (manager.py:355)
+16:36:44.745 INFO     Waiting 2.0s for server metrics flush period... (records_manager.py:1144)
+16:36:46.740 INFO     Processing records results... (records_manager.py:2259)
+16:36:47.251 INFO     Skipping profiling metric coverage validation for 'profiling': configured duration 60.0s is below scenario minimum 900s. (records_manager.py:1943)
+16:36:47.285 INFO     Waiting for result domains: server_metrics (system_controller.py:869)
+16:36:55.863 INFO     _finalize_and_process_results completed (records_manager.py:1151)
+16:36:55.873 INFO     [realtime 01:30 profiling] (records_manager.py:1521)
+16:36:55.873 INFO       rps=0.0 (avg 0.3)  tput_in=10,483/s  tput_out=48/s  done=16 ok=16 err=0 (records_manager.py:1521)
+16:36:55.873 INFO       ttft    p50=  855ms  p75=1,533ms  p95= 3,412ms  p99= 3,851ms (records_manager.py:1521)
+16:36:55.873 INFO       itl     p50=   32ms  p75=   44ms  p95=    62ms  p99=    64ms (records_manager.py:1521)
+16:36:55.874 INFO       e2e     p50=7,222ms  p75=8,690ms  p95=20,733ms  p99=22,442ms (records_manager.py:1521)
+16:36:55.874 INFO       intvty  p50=     32  p75=     35  p95=      38  p99=      39  (1/tpot tok/s) (records_manager.py:1521)
+16:36:55.874 INFO       isl     p50= 38,063  p75= 42,241  p90=  51,490  p99=  57,103  (tokens) (records_manager.py:1521)
+16:36:55.874 INFO       osl     p50=    114  p75=    227  p90=     402  p99=     470  (tokens) (records_manager.py:1521)
+16:36:55.874 INFO       tot     in=660,403  out=3,013 (records_manager.py:1521)
+16:36:55.874 INFO       trace  theoretical_prefix_cache_hit=95.6% (records_manager.py:1521)
+16:36:55.874 INFO       srv    prefix_cache_hit=90.9% unique_in_srv=66,077 kv_usage=6.2% queue=1r/0w tput_in_srv=8,104/s tput_out_srv=49/s (records_manager.py:1521)
+16:36:58.032 INFO     All results received, initiating shutdown (system_controller.py:864)
+16:36:58.642 INFO     Exporting all records (exporter_manager.py:69)
+16:37:00.463 INFO     Exporting console data (exporter_manager.py:326)
+
+
+                                              LLM Metrics: Effective                                               
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                    Metric ┃       avg ┃      min ┃        max ┃        p99 ┃        p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│          Effective Concurrency (requests) │      1.50 │     0.00 │       3.00 │       3.00 │       3.00 │      2.00 │      1.17 │
+│  Effective Decode Throughput (tokens/sec) │     33.30 │     0.00 │   4,949.04 │     107.70 │     101.96 │      5.16 │     47.19 │
+│ Effective Prefill Throughput (tokens/sec) │  7,337.45 │     0.00 │ 118,655.55 │  62,018.86 │  30,055.85 │      0.00 │ 15,825.17 │
+│   Effective Decode Concurrency (requests) │      1.26 │     0.00 │       3.00 │       3.00 │       3.00 │      1.00 │      1.07 │
+│  Effective Prefill Concurrency (requests) │      0.25 │     0.00 │       2.00 │       2.00 │       1.00 │      0.00 │      0.47 │
+│   Effective Total Throughput (tokens/sec) │  7,370.75 │     0.00 │ 118,655.55 │  62,052.03 │  30,110.26 │     46.15 │ 15,821.82 │
+│      Effective Decode Throughput Per User │     16.60 │     0.00 │   2,421.40 │      43.53 │      37.52 │      2.79 │     21.33 │
+│                         (tokens/sec/user) │           │          │            │            │            │           │           │
+│     Effective Prefill Throughput Per User │  6,819.54 │     0.00 │  62,018.86 │  56,636.70 │  28,864.57 │      0.00 │ 14,656.00 │
+│                         (tokens/sec/user) │           │          │            │            │            │           │           │
+│                 Tokens In Flight (tokens) │ 65,281.73 │     0.00 │ 148,647.00 │ 148,555.00 │ 136,268.00 │ 73,373.00 │ 52,083.62 │
+│         Effective Latency (CO-aware) (ms) │  8,463.47 │ 3,657.00 │  22,871.47 │  22,444.06 │  16,283.79 │  7,225.16 │  5,447.39 │
+└───────────────────────────────────────────┴───────────┴──────────┴────────────┴────────────┴────────────┴───────────┴───────────┘
+                                              LLM Metrics: Active                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                 Metric ┃       avg ┃       min ┃        max ┃       p99 ┃       p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│  Active Decode Throughput (tokens/sec) │     50.13 │      0.00 │   4,949.04 │    108.97 │    103.16 │     43.53 │     50.09 │
+│ Active Prefill Throughput (tokens/sec) │ 32,263.57 │ 12,982.62 │ 118,655.55 │ 62,837.40 │ 53,934.62 │ 28,864.57 │ 17,233.34 │
+│      Active Decode Throughput Per User │     24.99 │      0.00 │   2,421.40 │     46.81 │     38.85 │     33.84 │     21.81 │
+│                      (tokens/sec/user) │           │           │            │           │           │           │           │
+│     Active Prefill Throughput Per User │ 29,986.25 │ 12,982.62 │  62,018.86 │ 62,018.86 │ 52,341.52 │ 24,279.06 │ 15,805.32 │
+│                      (tokens/sec/user) │           │           │            │           │           │           │           │
+│   Active Total Throughput (tokens/sec) │ 10,688.67 │     15.42 │ 118,655.55 │ 62,837.40 │ 48,851.74 │     70.36 │ 18,098.37 │
+└────────────────────────────────────────┴───────────┴───────────┴────────────┴───────────┴───────────┴───────────┴───────────┘
+                                              LLM Metrics: Usage                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃                                 Metric ┃        avg ┃       min ┃       max ┃       p99 ┃       p90 ┃       p50 ┃      std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│           Usage Prompt Tokens (tokens) │  41,275.19 │ 36,363.00 │ 58,080.00 │ 57,102.75 │ 51,489.50 │ 38,063.00 │ 6,606.69 │
+│       Usage Completion Tokens (tokens) │     188.31 │     95.00 │    472.00 │    470.35 │    401.50 │    114.00 │   125.53 │
+│            Usage Total Tokens (tokens) │  41,463.50 │ 36,464.00 │ 58,191.00 │ 57,266.25 │ 51,775.50 │ 38,241.50 │ 6,647.06 │
+│     Total Usage Prompt Tokens (tokens) │ 660,403.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│ Total Usage Completion Tokens (tokens) │   3,013.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│      Total Usage Total Tokens (tokens) │ 663,416.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+└────────────────────────────────────────┴────────────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┘
+                                                     LLM Metrics                                                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃                                         Metric ┃       avg ┃       min ┃       max ┃       p99 ┃       p90 ┃       p50 ┃      std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│                       Time to First Token (ms) │  1,388.44 │    588.56 │  3,960.22 │  3,850.67 │  2,946.29 │    855.06 │ 1,008.94 │
+│                      Time to Second Token (ms) │     23.49 │      0.36 │    316.66 │    271.42 │     13.33 │      2.74 │    75.81 │
+│                Time to First Output Token (ms) │  1,388.44 │    588.56 │  3,960.22 │  3,850.67 │  2,946.29 │    855.06 │ 1,008.94 │
+│                           Request Latency (ms) │  8,461.50 │  3,655.96 │ 22,869.76 │ 22,442.32 │ 16,282.16 │  7,222.45 │ 5,447.35 │
+│                           Decode Duration (ms) │  7,073.06 │  2,946.16 │ 19,639.87 │ 19,378.34 │ 14,552.53 │  6,072.01 │ 4,999.35 │
+│                      Full Decode Duration (ms) │  7,073.14 │  2,946.23 │ 19,639.98 │ 19,378.44 │ 14,552.63 │  6,072.06 │ 4,999.35 │
+│                       Inter Token Latency (ms) │     38.54 │     25.34 │     64.85 │     64.19 │     59.57 │     31.50 │    12.70 │
+│              Full-Response Inter Token Latency │     38.54 │     25.34 │     64.85 │     64.19 │     59.57 │     31.51 │    12.70 │
+│                                           (ms) │           │           │           │           │           │           │          │
+│               Output Token Throughput Per User │     28.44 │     15.42 │     39.46 │     39.10 │     36.16 │     31.80 │     7.76 │
+│                              (tokens/sec/user) │           │           │           │           │           │           │          │
+│  E2E Output Token Throughput (tokens/sec/user) │     22.99 │     14.02 │     32.33 │     32.16 │     30.80 │     23.83 │     6.44 │
+│ Full-Response Output Token Throughput Per User │     28.44 │     15.42 │     39.46 │     39.10 │     36.15 │     31.80 │     7.76 │
+│                              (tokens/sec/user) │           │           │           │           │           │           │          │
+│                Output Sequence Length (tokens) │    188.31 │     95.00 │    472.00 │    470.35 │    401.50 │    114.00 │   125.53 │
+│                 Input Sequence Length (tokens) │ 41,275.19 │ 36,363.00 │ 58,080.00 │ 57,102.75 │ 51,489.50 │ 38,063.00 │ 6,606.69 │
+│           Output Token Throughput (tokens/sec) │     33.48 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│            Input Token Throughput (tokens/sec) │  7,337.45 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│              Request Throughput (requests/sec) │      0.18 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│                         Request Error Rate (%) │      0.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│                       Request Count (requests) │     16.00 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+│               Theoretical Prefix Cache Hit (%) │     93.60 │       N/A │       N/A │       N/A │       N/A │       N/A │      N/A │
+└────────────────────────────────────────────────┴───────────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┘
+
+Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses 
+prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang 
+--enable-cache-report (TRT-LLM reports it by default).
+
+CLI Command: aiperf profile --scenario 'agentx' --url 'http://127.0.0.1:8000' --endpoint 
+'/v1/chat/completions' --model 'qwen3.8' --concurrency 8 --output-artifact-dir 
+'/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B14_resources/20261114_1
+60708/performances/agentx_256k_batchsize_8/agentx_raw' --hf-weka-dataset 
+'/home/yangcheng/hf_cache/cc-traces-weka-062126-256K' --unsafe-override --tokenizer 
+'/mnt/weight/Qwen3.8-27B-w8a8' --benchmark-duration 60.0 --num-dataset-entries 1
+Benchmark Duration: 63.00 sec
+CSV Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B14_resources/20261114_16
+0708/performances/agentx_256k_batchsize_8/agentx_raw/profile_export_aiperf.csv
+JSON Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B14_resources/20261114_16
+0708/performances/agentx_256k_batchsize_8/agentx_raw/profile_export_aiperf.json
+Server Metrics CSV Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B14_resources/20261114_16
+0708/performances/agentx_256k_batchsize_8/agentx_raw/server_metrics_export.csv
+Server Metrics JSON Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B14_resources/20261114_16
+0708/performances/agentx_256k_batchsize_8/agentx_raw/server_metrics_export.json
+Timeslice CSV Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B14_resources/20261114_16
+0708/performances/agentx_256k_batchsize_8/agentx_raw/profile_export_aiperf_timeslices.csv
+Timeslice JSON Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B14_resources/20261114_16
+0708/performances/agentx_256k_batchsize_8/agentx_raw/profile_export_aiperf_timeslices.json
+Log File: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261114_104638/B14_resources/20261114_16
+0708/performances/agentx_256k_batchsize_8/agentx_raw/logs/aiperf.log
+

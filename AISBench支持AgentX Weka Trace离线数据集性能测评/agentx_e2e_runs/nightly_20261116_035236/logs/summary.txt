@@ -1,0 +1,62 @@
+2026-11-16 03:52:36 仓库=/home/yangcheng/aisbench/benchmark 运行目录=/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261116_035236
+2026-11-16 03:52:36 模型=qwen3.8 服务=http://127.0.0.1:8000/v1/chat/completions 语料=256k
+2026-11-16 03:52:36 用例模式=smoke 并发=8 重复=3 误差阈值=1.0% bench时长=900s B12时长=3600s 最小样本=30
+2026-11-16 03:52:36 AgentX 入口：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli
+2026-11-16 03:52:36 模型校验通过：qwen3.8（服务端：qwen3.8）
+2026-11-16 03:52:36 SKIP B01 未在本次范围
+2026-11-16 03:52:36 SKIP B02 未在本次范围
+2026-11-16 03:52:36 SKIP B03 未在本次范围
+2026-11-16 03:52:36 SKIP B04 未在本次范围
+2026-11-16 03:52:36 SKIP B05 未在本次范围
+2026-11-16 03:52:36 SKIP B06 未在本次范围
+2026-11-16 03:52:36 SKIP B07 未在本次范围
+2026-11-16 03:52:36 SKIP B08 未在本次范围
+2026-11-16 03:52:36 SKIP B10 未在本次范围
+2026-11-16 03:52:36 SKIP B11 未在本次范围
+2026-11-16 03:52:36 >>> B12 开始（同口径三轮重复验收（benchmark 3600s，每轮 reset_prefix_cache））
+2026-11-16 03:52:36 >>> B12_r1_bs8：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 8 --agentx-dataset-variant 256k --agentx-run-mode benchmark --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261116_035236/B12_repeat_bs8_r1 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 3600
+2026-11-16 05:15:41 完成 B12_r1_bs8，耗时 4984s
+2026-11-16 05:15:41 [WARN] 服务端不支持 reset_prefix_cache（POST http://127.0.0.1:8000/reset_prefix_cache -> 404），继续下一轮
+2026-11-16 05:15:46 >>> B12_r2_bs8：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 8 --agentx-dataset-variant 256k --agentx-run-mode benchmark --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261116_035236/B12_repeat_bs8_r2 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 3600
+2026-11-16 06:36:59 完成 B12_r2_bs8，耗时 4872s
+2026-11-16 06:36:59 [WARN] 服务端不支持 reset_prefix_cache（POST http://127.0.0.1:8000/reset_prefix_cache -> 404），继续下一轮
+2026-11-16 06:37:04 >>> B12_r3_bs8：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 8 --agentx-dataset-variant 256k --agentx-run-mode benchmark --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261116_035236/B12_repeat_bs8_r3 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 3600
+2026-11-16 07:58:16 完成 B12_r3_bs8，耗时 4872s
+2026-11-16 07:58:16 [WARN] 服务端不支持 reset_prefix_cache（POST http://127.0.0.1:8000/reset_prefix_cache -> 404），继续下一轮
+2026-11-16 07:58:21 metric                                 mean    spread% status
+request_throughput                 0.067034    27.1235   FAIL
+output_token_throughput           28.919232    65.5041   FAIL
+time_to_first_token            86341.520727    60.1866   FAIL
+inter_token_latency              490.544561    19.0814   FAIL
+request_latency               267694.895011    18.6701   FAIL
+同口径离散度超出 1.00%：request_throughput.avg=27.1235%, output_token_throughput.avg=65.5041%, time_to_first_token.p90=60.1866%, inter_token_latency.p90=19.0814%, request_latency.p90=18.6701%
+2026-11-16 07:58:21 B12  FAIL 同口径离散度超出 1.00%：request_throughput.avg=27.1235%, output_token_throughput.avg=65.5041%, time_to_first_token.p90=60.1866%, inter_token_latency.p90=19.0814%, request_latency.p90=18.6701%
+2026-11-16 07:58:21 SKIP B13 未在本次范围
+2026-11-16 07:58:21 SKIP B14 未在本次范围
+2026-11-16 07:58:21 SKIP B19 未在本次范围
+2026-11-16 07:58:21 SKIP B20 未在本次范围
+2026-11-16 07:58:21 SKIP B21 未在本次范围
+2026-11-16 07:58:21 SKIP B23 未在本次范围
+2026-11-16 07:58:21 SKIP C01 未在本次范围
+2026-11-16 07:58:21 SKIP C02 未在本次范围
+2026-11-16 07:58:21 SKIP C03 未在本次范围
+B01  SKIP 未在本次范围
+B02  SKIP 未在本次范围
+B03  SKIP 未在本次范围
+B04  SKIP 未在本次范围
+B05  SKIP 未在本次范围
+B06  SKIP 未在本次范围
+B07  SKIP 未在本次范围
+B08  SKIP 未在本次范围
+B10  SKIP 未在本次范围
+B11  SKIP 未在本次范围
+B12  FAIL 同口径离散度超出 1.00%：request_throughput.avg=27.1235%, output_token_throughput.avg=65.5041%, time_to_first_token.p90=60.1866%, inter_token_latency.p90=19.0814%, request_latency.p90=18.6701%
+B13  SKIP 未在本次范围
+B14  SKIP 未在本次范围
+B19  SKIP 未在本次范围
+B20  SKIP 未在本次范围
+B21  SKIP 未在本次范围
+B23  SKIP 未在本次范围
+C01  SKIP 未在本次范围
+C02  SKIP 未在本次范围
+C03  SKIP 未在本次范围

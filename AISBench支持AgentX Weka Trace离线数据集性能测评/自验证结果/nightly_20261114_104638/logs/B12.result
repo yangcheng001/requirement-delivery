@@ -1,0 +1,1 @@
+B12  FAIL 同口径离散度超出 1.00%：request_throughput.avg=23.8809%, output_token_throughput.avg=14.9655%, time_to_first_token.p90=1.3465%, inter_token_latency.p90=17.6537%, request_latency.p90=7.8614%
