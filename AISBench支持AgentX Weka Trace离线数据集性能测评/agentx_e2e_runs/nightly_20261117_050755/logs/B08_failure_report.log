@@ -1,0 +1,45 @@
+[2026-11-17 07:05:40,141] [ais_bench] [[32mINFO[0m] Current exp folder: /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261117_050755/B08_failure_report/20261117_070531
+[2026-11-17 07:05:40,156] [ais_bench] [[32mINFO[0m] Starting AgentX performance task...
+[2026-11-17 07:05:43,036] [ais_bench] [[32mINFO[0m] ╭─ Error ──────────────────────────────────────────────────────────────────────╮
+[2026-11-17 07:05:43,037] [ais_bench] [[32mINFO[0m] │ Unknown option: --definitely-not-a-flag.                                     │
+[2026-11-17 07:05:43,037] [ais_bench] [[32mINFO[0m] ╰──────────────────────────────────────────────────────────────────────────────╯
+[2026-11-17 07:05:43,173] [ais_bench] [[32mINFO[0m] AgentX run_id=agentx_256k_batchsize_8 concurrency=8 status=failed parse=missing valid=False scope=smoke manifest=/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261117_050755/B08_failure_report/20261117_070531/performances/agentx_256k_batchsize_8/manifest.json
+[2026-11-17 07:05:43,177] [ais_bench] [[32mINFO[0m] AgentX summary printed for 1 run(s)
+Summarizing AgentX performance results...
++---------+-----------------------------------------+---------------+----------+-------------------+--------------------+
+| model   | dataset                                 |   concurrency | status   | benchmark_valid   | comparison_scope   |
++=========+=========================================+===============+==========+===================+====================+
+| qwen3.8 | semianalysis_cc_traces_weka_062126_256k |             8 | failed   | False             | smoke              |
++---------+-----------------------------------------+---------------+----------+-------------------+--------------------+
+invalid reasons: ["run_status:failed"]
+
+run_id: agentx_256k_batchsize_8
+manifest_path: performances/agentx_256k_batchsize_8/manifest.json
+Traceback (most recent call last):
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/workers.py", line 1054, in execute
+    worker.do_work(cfg)
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/workers.py", line 1022, in do_work
+    summarizer.summarize(print_table=False)
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/summarizers/agentx.py", line 393, in summarize
+    raise RuntimeError(
+RuntimeError: AGENTX_RESULT_INVALID: 1 manifest/summary file(s) could not be loaded; partial reports were retained.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/yangcheng/miniforge3/envs/aisbench-py311/bin/ais_bench", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/main.py", line 6, in main
+    task_manager.run()
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/task_manager.py", line 45, in run
+    workflow_executor.execute()
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/workers.py", line 1062, in execute
+    raise deferred_agentx_error from exc
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/workers.py", line 1054, in execute
+    worker.do_work(cfg)
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/cli/workers.py", line 989, in do_work
+    task.run()
+  File "/home/yangcheng/aisbench/benchmark/ais_bench/benchmark/tasks/custom_tasks/agentx_task.py", line 423, in run
+    raise RuntimeError(message)
+RuntimeError: AgentX run agentx_256k_batchsize_8 failed: failed/missing; see /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261117_050755/B08_failure_report/20261117_070531/logs/agentx_256k_batchsize_8/agentx_stdout.log

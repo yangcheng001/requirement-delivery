@@ -1,0 +1,3 @@
+C01  FAIL 以下并发档未通过：bs1（检查点 3 10 轮，明细见 /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/results）
+C02  SKIP 未在本次范围
+C03  SKIP 未在本次范围

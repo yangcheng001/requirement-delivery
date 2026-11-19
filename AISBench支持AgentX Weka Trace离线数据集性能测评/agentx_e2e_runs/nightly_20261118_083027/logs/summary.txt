@@ -1,0 +1,151 @@
+2026-11-18 08:30:28 仓库=/home/yangcheng/aisbench/benchmark 运行目录=/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027
+2026-11-18 08:30:28 模型=qwen3.8 服务=http://127.0.0.1:8000/v1/chat/completions 语料=256k
+2026-11-18 08:30:28 用例模式=smoke 并发=1 B12并发=1 C01并发=1 C01轮次=3 10 C02并发=1 4 重复=3 误差阈值=1.0% bench时长=900s C01时长=900s B12时长=900s 最小样本=30
+2026-11-18 08:30:28 AgentX 入口：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli
+2026-11-18 08:30:28 模型校验通过：qwen3.8（服务端：qwen3.8）
+2026-11-18 08:30:28 SKIP B01 未在本次范围
+2026-11-18 08:30:28 SKIP B02 未在本次范围
+2026-11-18 08:30:28 SKIP B03 未在本次范围
+2026-11-18 08:30:28 SKIP B04 未在本次范围
+2026-11-18 08:30:28 SKIP B05 未在本次范围
+2026-11-18 08:30:28 SKIP B06 未在本次范围
+2026-11-18 08:30:28 SKIP B07 未在本次范围
+2026-11-18 08:30:28 SKIP B08 未在本次范围
+2026-11-18 08:30:28 SKIP B10 未在本次范围
+2026-11-18 08:30:28 SKIP B11 未在本次范围
+2026-11-18 08:30:28 SKIP B12 未在本次范围
+2026-11-18 08:30:28 SKIP B13 未在本次范围
+2026-11-18 08:30:28 SKIP B14 未在本次范围
+2026-11-18 08:30:28 SKIP B19 未在本次范围
+2026-11-18 08:30:28 SKIP B20 未在本次范围
+2026-11-18 08:30:28 SKIP B21 未在本次范围
+2026-11-18 08:30:28 SKIP B23 未在本次范围
+2026-11-18 08:30:28 >>> C01 开始（AISBench 与 AgentX 直跑一致性（smoke 900s，并发取 C01_LEVELS，8 档限 8 条 trace））
+2026-11-18 08:30:29 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 08:30:29 >>> C01_ais_bs1_r1：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run1 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 08:47:07 完成 C01_ais_bs1_r1，耗时 998s
+2026-11-18 08:47:12 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 08:47:12 >>> C01_direct_bs1_r1：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run1 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 09:03:38 完成 C01_direct_bs1_r1，耗时 986s
+2026-11-18 09:03:43 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 09:03:43 >>> C01_ais_bs1_r2：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run2 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 09:20:22 完成 C01_ais_bs1_r2，耗时 998s
+2026-11-18 09:20:27 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 09:20:27 >>> C01_direct_bs1_r2：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run2 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 09:36:53 完成 C01_direct_bs1_r2，耗时 986s
+2026-11-18 09:36:58 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 09:36:58 >>> C01_ais_bs1_r3：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run3 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 09:53:37 完成 C01_ais_bs1_r3，耗时 999s
+2026-11-18 09:53:42 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 09:53:42 >>> C01_direct_bs1_r3：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run3 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 10:10:15 完成 C01_direct_bs1_r3，耗时 992s
+2026-11-18 10:10:20 并发 1 对比（共 3 轮，AISBench 样本 3，直跑样本 3）
+metric                             aisbench         agentx       err% status
+request_throughput                 0.065110       0.064928     0.2812   PASS
+output_token_throughput           40.296955      40.077042     0.5487   PASS
+input_token_throughput          4656.984208    4643.648256     0.2872   PASS
+total_token_throughput          4697.281164    4683.725298     0.2894   PASS
+time_to_first_token             2576.294053    2537.404146     1.5327   FAIL
+time_to_first_token             3347.665647    3333.592538     0.4222   PASS
+inter_token_latency               33.690595      34.056763     1.0752   FAIL
+inter_token_latency               41.481443      44.207548     6.1666   FAIL
+request_latency                22627.131307   22595.312472     0.1408   PASS
+request_latency                33690.111401   33950.986321     0.7684   PASS
+input_sequence_length          71524.327684   71520.039548     0.0060   PASS
+input_sequence_length         106476.400000  106476.066667     0.0003   PASS
+output_sequence_length           618.898305     617.254237     0.2664   PASS
+output_sequence_length           926.800000     926.800000     0.0000   PASS
+total_isl                    4219935.333333 4219682.333333     0.0060   INFO
+total_osl                      36515.000000   36418.000000     0.2664   INFO
+request_count                     59.000000      59.000000     0.0000   INFO
+benchmark_duration               906.106245     908.687624     0.2841   INFO
+明细：/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/results/C01_compare_batchsize_1_rounds3.csv
+以下指标超过 1.00%：time_to_first_token.avg=1.5327%, inter_token_latency.avg=1.0752%, inter_token_latency.p90=6.1666%
+2026-11-18 10:10:20 [WARN] C01 bs1 第 3 轮对比未通过（仅记录，最终以第 10 轮为准）
+2026-11-18 10:10:20 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 10:10:20 >>> C01_ais_bs1_r4：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run4 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 10:27:00 完成 C01_ais_bs1_r4，耗时 999s
+2026-11-18 10:27:05 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 10:27:05 >>> C01_direct_bs1_r4：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run4 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 10:43:31 完成 C01_direct_bs1_r4，耗时 986s
+2026-11-18 10:43:36 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 10:43:36 >>> C01_ais_bs1_r5：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run5 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 11:00:16 完成 C01_ais_bs1_r5，耗时 999s
+2026-11-18 11:00:21 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 11:00:21 >>> C01_direct_bs1_r5：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run5 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 11:16:47 完成 C01_direct_bs1_r5，耗时 986s
+2026-11-18 11:16:52 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 11:16:52 >>> C01_ais_bs1_r6：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run6 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 11:33:30 完成 C01_ais_bs1_r6，耗时 997s
+2026-11-18 11:33:35 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 11:33:35 >>> C01_direct_bs1_r6：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run6 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 11:50:00 完成 C01_direct_bs1_r6，耗时 985s
+2026-11-18 11:50:05 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 11:50:05 >>> C01_ais_bs1_r7：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run7 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 12:06:45 完成 C01_ais_bs1_r7，耗时 999s
+2026-11-18 12:06:50 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 12:06:50 >>> C01_direct_bs1_r7：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run7 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 12:23:12 完成 C01_direct_bs1_r7，耗时 982s
+2026-11-18 12:23:18 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 12:23:18 >>> C01_ais_bs1_r8：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 12:40:01 完成 C01_ais_bs1_r8，耗时 1003s
+2026-11-18 12:40:06 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 12:40:06 >>> C01_direct_bs1_r8：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run8 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 12:57:00 完成 C01_direct_bs1_r8，耗时 1013s
+2026-11-18 12:57:05 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 12:57:05 >>> C01_ais_bs1_r9：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run9 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 13:14:10 完成 C01_ais_bs1_r9，耗时 1025s
+2026-11-18 13:14:16 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 13:14:16 >>> C01_direct_bs1_r9：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run9 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 13:31:17 完成 C01_direct_bs1_r9，耗时 1021s
+2026-11-18 13:31:22 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 13:31:22 >>> C01_ais_bs1_r10：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode smoke --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run10 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-dataset-path /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --agentx-duration 900 --agentx-trace-limit 4
+2026-11-18 13:48:14 完成 C01_ais_bs1_r10，耗时 1012s
+2026-11-18 13:48:19 已清理服务端前缀缓存：POST http://127.0.0.1:8000/reset_prefix_cache -> 200
+2026-11-18 13:48:19 >>> C01_direct_bs1_r10：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli profile --scenario agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/direct_run10 --hf-weka-dataset /home/yangcheng/hf_cache/cc-traces-weka-062126-256K --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --benchmark-duration 900 --num-dataset-entries 4
+2026-11-18 14:05:07 完成 C01_direct_bs1_r10，耗时 1008s
+2026-11-18 14:05:12 并发 1 对比（共 10 轮，AISBench 样本 10，直跑样本 10）
+metric                             aisbench         agentx       err% status
+request_throughput                 0.064684       0.064483     0.3128   PASS
+output_token_throughput           39.729999      39.605557     0.3142   PASS
+input_token_throughput          4609.362221    4594.900173     0.3147   PASS
+total_token_throughput          4649.092221    4634.505730     0.3147   PASS
+time_to_first_token             2561.620719    2629.422413     2.5786   FAIL
+time_to_first_token             3336.918578    3446.127205     3.1690   FAIL
+inter_token_latency               34.193957      34.531487     0.9775   PASS
+inter_token_latency               43.232202      44.106694     1.9827   FAIL
+request_latency                22675.692115   22846.920887     0.7495   PASS
+request_latency                32693.187738   33197.391159     1.5188   FAIL
+input_sequence_length          71249.480655   71248.880655     0.0008   PASS
+input_sequence_length         106172.100000  106171.500000     0.0006   PASS
+output_sequence_length           614.077206     614.077206     0.0000   PASS
+output_sequence_length           880.550000     880.550000     0.0000   PASS
+total_isl                    4196839.400000 4196804.200000     0.0008   INFO
+total_osl                      36172.500000   36172.500000     0.0000   INFO
+request_count                     58.900000      58.900000     0.0000   INFO
+benchmark_duration               906.341866     907.242328     0.0993   INFO
+明细：/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/results/C01_compare_batchsize_1_rounds10.csv
+以下指标超过 1.00%：time_to_first_token.avg=2.5786%, time_to_first_token.p90=3.1690%, inter_token_latency.p90=1.9827%, request_latency.p90=1.5188%
+2026-11-18 14:05:12 C01  FAIL 以下并发档未通过：bs1（检查点 3 10 轮，明细见 /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/results）
+2026-11-18 14:05:12 SKIP C02 未在本次范围
+2026-11-18 14:05:12 SKIP C03 未在本次范围
+B01  SKIP 未在本次范围
+B02  SKIP 未在本次范围
+B03  SKIP 未在本次范围
+B04  SKIP 未在本次范围
+B05  SKIP 未在本次范围
+B06  SKIP 未在本次范围
+B07  SKIP 未在本次范围
+B08  SKIP 未在本次范围
+B10  SKIP 未在本次范围
+B11  SKIP 未在本次范围
+B12  SKIP 未在本次范围
+B13  SKIP 未在本次范围
+B14  SKIP 未在本次范围
+B19  SKIP 未在本次范围
+B20  SKIP 未在本次范围
+B21  SKIP 未在本次范围
+B23  SKIP 未在本次范围
+C01  FAIL 以下并发档未通过：bs1（检查点 3 10 轮，明细见 /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/results）
+C02  SKIP 未在本次范围
+C03  SKIP 未在本次范围

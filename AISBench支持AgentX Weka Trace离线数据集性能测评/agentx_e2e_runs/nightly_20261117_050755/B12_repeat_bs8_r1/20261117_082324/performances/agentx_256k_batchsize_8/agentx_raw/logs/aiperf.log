@@ -1,0 +1,78 @@
+2026-11-17 08:23:37.689 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-11-17 08:23:37.691 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': setting profiling-phase timing_mode=agentic_replay.
+2026-11-17 08:23:37.691 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': injecting extra_inputs.ignore_eos=true (was absent).
+2026-11-17 08:23:37.691 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --cache-bust=first_turn_prefix (was at default none).
+2026-11-17 08:23:37.692 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --system-idle-gap-cap-seconds=10.0 (was unset).
+2026-11-17 08:23:37.692 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --hf-weka-dataset: got '/home/yangcheng/hf_cache/cc-traces-weka-062126-256K', required 'semianalysisai/cc-traces-weka-062126' (scenario 'agentx' only allows --public-dataset weka_hf with hf_weka_dataset=semianalysisai/cc-traces-weka-062126)
+2026-11-17 08:23:37.807 - system_controller - INFO - GPU telemetry disabled via --no-gpu-telemetry
+2026-11-17 08:23:37.826 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-11-17 08:23:37.850 - server_metrics_manager - INFO - Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8000/metrics']
+2026-11-17 08:23:37.912 - OTelMetricsResultsProcessor_c042b7f6 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-11-17 08:23:37.914 - RecordExportJSONLWriter_e030703a - INFO - Record metrics export enabled: /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261117_050755/B12_repeat_bs8_r1/20261117_082324/performances/agentx_256k_batchsize_8/agentx_raw/profile_export.jsonl
+2026-11-17 08:23:37.976 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-11-17 08:23:37.992 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-11-17 08:23:38.021 - system_controller - INFO - Registered Record Processor (id: 'record_processor_2239cc0d')
+2026-11-17 08:23:38.057 - server_metrics_manager - INFO - Connection probe for server_metrics_manager succeeded after 3 attempts (0.2s)
+2026-11-17 08:23:38.058 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-11-17 08:23:38.109 - system_controller - INFO - Registered Record Processor (id: 'record_processor_297901a2')
+2026-11-17 08:23:38.163 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-11-17 08:23:38.198 - system_controller - INFO - Registered Worker (id: 'worker_208cee56')
+2026-11-17 08:23:38.232 - system_controller - INFO - Registered Worker (id: 'worker_f3f2dfea')
+2026-11-17 08:23:38.238 - system_controller - INFO - Registered Worker (id: 'worker_f5f8e677')
+2026-11-17 08:23:38.244 - system_controller - INFO - Registered Worker (id: 'worker_b0d998e9')
+2026-11-17 08:23:38.255 - system_controller - INFO - Registered Worker (id: 'worker_03f062e0')
+2026-11-17 08:23:38.255 - system_controller - INFO - Registered Worker (id: 'worker_75fffc19')
+2026-11-17 08:23:38.270 - system_controller - INFO - Registered Worker (id: 'worker_5695771a')
+2026-11-17 08:23:38.314 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-11-17 08:23:38.314 - system_controller - INFO - Configuring all services to start profiling
+2026-11-17 08:23:38.316 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-11-17 08:23:38.316 - InferenceResultParser_3e69f903 - INFO - Tokenization is disabled for this endpoint, skipping tokenizer configuration
+2026-11-17 08:23:38.316 - InferenceResultParser_5daffc11 - INFO - Tokenization is disabled for this endpoint, skipping tokenizer configuration
+2026-11-17 08:23:38.342 - server_metrics_manager - INFO - Server Metrics: Capturing baseline metrics...
+2026-11-17 08:23:38.380 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_request_size_bytes
+2026-11-17 08:23:38.380 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_response_size_bytes
+2026-11-17 08:23:38.382 - system_controller - INFO - Server metrics enabled - 1/1 endpoint(s) reachable.
+2026-11-17 08:23:38.383 - system_controller - INFO - Waiting for result domains: profile, server_metrics
+2026-11-17 08:23:38.384 - system_controller - INFO - Registered Worker (id: 'worker_cce4d7fc')
+2026-11-17 08:23:38.471 - dataset_manager - INFO - Memory-mapped dataset cache HIT (key=d19d66c485640635a84d54e17fafb31b); skipping tokenizer + composer.
+2026-11-17 08:23:38.473 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file dataset.dat via hardlink in 0.000s (2.11 GiB)
+2026-11-17 08:23:38.473 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file index.dat via hardlink in 0.000s (0.00 GiB)
+2026-11-17 08:23:38.473 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache files in 0.001s via dataset=hardlink index=hardlink (dataset=2.11 GiB, index=0.00 GiB)
+2026-11-17 08:23:40.506 - dataset_manager - INFO - sampling strategy: sequential, unique conversations: 9602, unique turn count: 68266
+2026-11-17 08:23:43.136 - dataset_manager - INFO - Dataset client initialized and freed 0 conversations from memory
+2026-11-17 08:23:43.149 - aiperf.timing.trajectory_source - INFO - TrajectorySource: built 8 trajectories from 393 traces
+2026-11-17 08:23:43.150 - aiperf.timing.trajectory_source - INFO -   range cfg=[0.25, 0.75]  observed sample pct: min= 35% median= 51% max= 74%
+2026-11-17 08:23:43.150 - aiperf.timing.trajectory_source - INFO -     lane=00  sample_time= 53%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602
+2026-11-17 08:23:43.150 - aiperf.timing.trajectory_source - INFO -     lane=01  sample_time= 49%  root_next=  5/33  ( 15% turns)  live=1 ready=1  trace_id=006c98de37d819e95b0840e25426bb7ca99d
+2026-11-17 08:23:43.150 - aiperf.timing.trajectory_source - INFO -     lane=02  sample_time= 67%  root_next= 24/29  ( 83% turns)  live=1 ready=1  trace_id=00ca01c4aaeccee751ae6285beb54dea262f
+2026-11-17 08:23:43.150 - aiperf.timing.trajectory_source - INFO -     lane=03  sample_time= 56%  root_next=  0/16  (  0% turns)  live=1 ready=1  trace_id=0196085d85d2075a50b74cd8795ffbdcea9a
+2026-11-17 08:23:43.150 - aiperf.timing.trajectory_source - INFO -     lane=04  sample_time= 47%  root_next=  0/13  (  0% turns)  live=2 ready=2  trace_id=02bc0afb13f7a2d9efa86c28511261d85c0e
+2026-11-17 08:23:43.150 - aiperf.timing.trajectory_source - INFO -     lane=05  sample_time= 47%  root_next= 17/28  ( 61% turns)  live=1 ready=1  trace_id=03e110ac6921c2fe9ac7772a9654314a2beb
+2026-11-17 08:23:43.150 - aiperf.timing.trajectory_source - INFO -     lane=06  sample_time= 74%  root_next=  0/54  (  0% turns)  live=13 ready=13  trace_id=0470d446a4514dfe0c6ad0be92853bd13287
+2026-11-17 08:23:43.150 - aiperf.timing.trajectory_source - INFO -     lane=07  sample_time= 35%  root_next=  3/7   ( 43% turns)  live=1 ready=1  trace_id=04dba6fe621301a1d01fd63b8d02c9645c48
+2026-11-17 08:23:43.152 - PhaseOrchestrator_193409c6 - INFO - Initialized 2 phase(s): ['Warmup', 'Profiling']
+2026-11-17 08:23:43.919 - system_controller - INFO - All services configured in 5.60 seconds
+2026-11-17 08:23:43.919 - system_controller - INFO - AIPerf System is CONFIGURED
+2026-11-17 08:23:43.920 - server_metrics_manager - INFO - Server Metrics: Started 1 collector(s) successfully
+2026-11-17 08:23:44.246 - PhaseRunner - NOTICE - Phase warmup (warmup) started | target: 87 requests
+2026-11-17 08:23:44.248 - AgenticReplayTiming - INFO - WARMUP execute: dispatching 7 trajectory credits
+2026-11-17 08:23:44.249 - AgenticReplayTiming - INFO - WARMUP count budget: 10 additional requests per lane after 7 mandatory snapshot primers
+2026-11-17 08:23:44.249 - AgenticReplayTiming - INFO - WARMUP spread: 0.0s ramp aligning 7 request(s) on t* (earliest fires at 0, last at 0.0s)
+2026-11-17 08:23:44.251 - EventLoopMonitor - WARNING - Event loop for timing_manager is taking too long to run. Overhead: 78.09ms
+2026-11-17 08:23:45.549 - records_manager - INFO - Credit phase start: warmup
+2026-11-17 08:23:45.549 - system_controller - INFO - All services started profiling successfully
+2026-11-17 08:23:45.549 - system_controller - INFO - AIPerf System is PROFILING
+2026-11-17 08:24:14.257 - PhaseRunner - INFO - Phase warmup progress | returned=2/87 | sent=7 | in_flight=5 | errors=0 | elapsed=30.0s
+2026-11-17 08:24:44.269 - PhaseRunner - INFO - Phase warmup progress | returned=4/87 | sent=7 | in_flight=3 | errors=0 | elapsed=60.0s
+2026-11-17 08:25:14.278 - PhaseRunner - INFO - Phase warmup progress | returned=5/87 | sent=7 | in_flight=2 | errors=0 | elapsed=90.0s
+2026-11-17 08:25:44.288 - PhaseRunner - INFO - Phase warmup progress | returned=5/87 | sent=7 | in_flight=2 | errors=0 | elapsed=120.0s
+2026-11-17 08:26:14.297 - PhaseRunner - INFO - Phase warmup progress | returned=6/87 | sent=7 | in_flight=1 | errors=0 | elapsed=150.1s
+2026-11-17 08:26:41.909 - aiperf.timing.replay_dependencies - INFO - Replay interval barriers active: 68266 requests, 34015 gated turns, join-widths={1: 26371, 2: 5215, 3: 1416, 4: 473, 5: 151, 6: 80, 7: 62, 8: 91, 9: 72, 10: 51, 11: 20, 12: 9, 13: 2, 14: 2}
+2026-11-17 08:26:41.909 - AgenticReplayTiming - INFO - WARMUP cache pressure: replaying live trajectories until each lane reaches 10 additional requests with zero idle delay and max_tokens=1
+2026-11-17 08:26:44.305 - PhaseRunner - INFO - Phase warmup progress | returned=7/87 | sent=23 | in_flight=16 | errors=0 | elapsed=180.1s
+2026-11-17 08:27:14.311 - PhaseRunner - INFO - Phase warmup progress | returned=7/87 | sent=23 | in_flight=16 | errors=0 | elapsed=210.1s
+2026-11-17 08:27:44.319 - PhaseRunner - INFO - Phase warmup progress | returned=9/87 | sent=25 | in_flight=16 | errors=0 | elapsed=240.1s
+2026-11-17 08:28:14.327 - PhaseRunner - INFO - Phase warmup progress | returned=12/87 | sent=28 | in_flight=16 | errors=0 | elapsed=270.1s
+2026-11-17 08:28:44.337 - PhaseRunner - INFO - Phase warmup progress | returned=18/87 | sent=30 | in_flight=12 | errors=0 | elapsed=300.1s
+2026-11-17 08:29:14.345 - PhaseRunner - INFO - Phase warmup progress | returned=18/87 | sent=30 | in_flight=12 | errors=0 | elapsed=330.1s
+2026-11-17 08:29:44.354 - PhaseRunner - INFO - Phase warmup progress | returned=20/87 | sent=31 | in_flight=11 | errors=0 | elapsed=360.1s

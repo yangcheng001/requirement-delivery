@@ -1,0 +1,9 @@
++---------+-----------------------------------------+---------------+----------+-------------------+--------------------+
+| model   | dataset                                 |   concurrency | status   | benchmark_valid   | comparison_scope   |
++=========+=========================================+===============+==========+===================+====================+
+| qwen3.8 | semianalysis_cc_traces_weka_062126_256k |             1 | failed   | False             | smoke              |
++---------+-----------------------------------------+---------------+----------+-------------------+--------------------+
+invalid reasons: ["run_status:failed"]
+
+run_id: agentx_256k_batchsize_1
+manifest_path: performances/agentx_256k_batchsize_1/manifest.json

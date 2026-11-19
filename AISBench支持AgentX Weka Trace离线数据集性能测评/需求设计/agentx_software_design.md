@@ -1,4 +1,4 @@
-# AISBench 接入 AgentX 性能测评软件设计
+# AISBench 支持 AgentX Weka Trace 离线数据集性能测评
 
 - 文档版本：V1.0
 - 文档状态：目标设计稿；
@@ -293,7 +293,7 @@ datasets = [
             dataset_path=None,
             agentx_python='~/miniconda3/envs/agentx113/bin/python',
             env={},
-            extra_args=[],
+            extra_args=None,
         ),
     )
 ]
@@ -399,7 +399,7 @@ python3.11 -m venv ~/venvs/agentx113
 
 ### 4.4.2 预集成 AgentX 镜像
 
-`docker/build_image.sh --with-agentx 1` 先构建并验证普通基础镜像，再通过 `docker/agentx/Dockerfile.agentx` 创建独立变体。支持 `ubuntu24.04/py312` 和 `openeuler24.03/py311`，其他组合在构建前报错。
+`docker/agentx/build_agentx.sh` 以已构建的同 TAG/OS/Python 版本普通镜像为 `BASE_IMAGE`，通过 `docker/agentx/Dockerfile.agentx` 创建独立变体，不修改 `docker/build_image.sh`。支持 `ubuntu24.04/py312` 和 `openeuler24.03/py311`，其他组合在构建前报错；基础镜像不存在时直接提示先构建普通镜像。
 
 镜像在 `/opt/venvs/agentx113` 安装 Harness，并设置 `AISBENCH_AGENTX_PYTHON` 指向该解释器；不向 AISBench 主 Python 安装 Harness，也不把 venv 的 `bin` 前置到 PATH。构建时执行 `pip check`、严格版本、上游 `aiperf` 冲突、`agentx --help`、主环境隔离和零环境参数 dry-run 检查。
 
@@ -482,14 +482,14 @@ No benchmark process was started.
 | ---- | ------------------------ | -------------------- | -------------------------------------------- | ---------------------------------------------------------------------- |
 | 新增   | `--agentx-python`        | `args.agentx_python` | 不传递                      | 显式 agentx 解释器，优先级最高                                                   |
 | 新增   | `--agentx-bin`           | `args.agentx_bin`    | 不传递                        | 显式 agentx 入口；未指定时只使用所选 Python 同环境入口                                   |
-| 新增   | `--agentx-env KEY=VALUE` | `args.env`           | 注入子进程环境变量                                    | 网络、HF 缓存等受控环境变量                                                        |
+| 新增   | `--agentx-env KEY=VALUE` | `args.env`           | 注入子进程环境变量                                    | 网络、HF 缓存等受控环境变量；与配置文件 `env` 按键合并：CLI 同名键覆盖，未指定的键保留配置值 |
 | 新增   | `--agentx-duration`      | `args.duration`      | `--benchmark-duration <秒>`                   | profiling 时长（秒）；benchmark 缺省沿用 preset 3600，显式设置须 ≥900；smoke 缺省 60      |
 | 新增   | `--agentx-trace-limit`   | `args.trace_limit`   | `--num-dataset-entries <条数>`                 | trace 条数上限；仅 smoke 可用，缺省 4，benchmark 下禁止传入                             |
-| 新增   | `--agentx-extra-arg`     | `args.extra_args`    | 原样追加到 agentx 命令行                              | 通用上游参数入口 |
+| 新增   | `--agentx-extra-arg ARGS` | `args.extra_args`    | 原样追加到 agentx 命令行末尾；与已有参数重名时覆盖已有值       | 直接写 agentx 原始参数的一段字符串，不做参数解析或白名单校验；shell 侧整段须用单引号包裹 |
 | 新增   | `--cooldown`             | 仅 CLI，不读取配置文件        | 不传递，仅控制并发档位启动间隔                              | 相邻两次测试任务之间的等待秒数，默认 5，0 表示不等待；AgentX 用于并发档位间隔，普通模式注入 `sweep_cooldown_s` |
 
-`--models`、`--datasets`、`--num-prompts`、普通 perf 的 rate/open-loop/warmup 等参数不属于 AgentX CLI 入口。显式传入不适用参数时应报错，不允许“接受但静默忽略”。
-`--agentx-extra-arg` 是通用上游参数入口，参数原样追加到命令行，与上游 `agentx profile` 自身允许的修改能力保持一致。若通过它覆盖上表中的口径参数（duration、seed、warmup、scenario 等），生效值以上游解析结果为准，AISBench 只负责把最终 argv 记录到结果中，用户需自行保证结果可横向对比。
+`--models`、`--datasets`、`--num-prompts`、普通 perf 的 rate/open-loop/warmup 等参数不属于 AgentX CLI 入口。显式传入不适用参数时应报错，不允许“接受但静默忽略”。`--mode agentx_raw` 下命令完全由 `--agentx-extra-arg` 描述，因此只接受 `--agentx-python/--agentx-bin/--agentx-env/--agentx-extra-arg` 以及 AISBench 自身运行控制参数（`--work-dir/--reuse/--dry-run/--debug/--summarizer/--search`）；其余参数（含 `--agentx-run-mode`）在启动阶段直接报错退出，不进入 Harness 调用。
+`--agentx-extra-arg` 是通用上游参数入口：用户直接写成 agentx 原始参数的一段字符串（例如 `--agentx-extra-arg '{ --concurrency 1 --model Qwen }'`），AISBench 只按 shell 规则分词后追加到组合好的命令末尾，不解析参数含义、不做白名单或保留参数校验。shell 侧必须用单引号包住整段，否则空格会把它拆成多个 AISBench 参数并报 `unrecognized arguments`；段内可用双引号，值本身含单引号时用 `'"'"'` 拼接，不支持中文弯引号。extra args 优先级最高：若其中出现与其他来源参数同名的选项，基础命令中的同名选项（及其值）会被移除，最终只保留 extra args 中的值。若通过它覆盖上表中的口径参数（duration、seed、warmup、scenario 等），生效值以上游解析结果为准，AISBench 只负责把最终 argv 记录到结果中，用户需自行保证结果可横向对比。
 
 ### 4.5.3 smoke 参数设计
 
@@ -562,7 +562,7 @@ No benchmark process was started.
 | dataset         | public 与 local 互斥；本地目录及要求文件必须存在                                                       |
 | hash mismatch   | benchmark 不允许；smoke 自动允许但结果无效化                                                        |
 | env             | 合法 key、字符串 value；敏感值不写日志；benchmark 禁止改变 Harness 负载的变量                                 |
-| extra args      | 字符串列表；仅拒绝空 token，其余原样透传                                            |
+| extra args      | 一段原始参数字符串；仅拒绝空字符串，分词后追加，重名参数以 extra args 为准。shell 侧必须用单引号包住整段（`--agentx-extra-arg '{ --concurrency 2 }'`），否则会被 shell 拆分并报 unrecognized arguments；段内可用双引号，值含单引号时用 `'"'"'` 拼接，不支持中文弯引号 |
 | agentx paths    | python/bin/pythonpath 若是本地路径则必须存在且类型正确                                                |
 | output          | 每次运行目录唯一；拒绝意外复用非空 artifact dir                                                        |
 | smoke overrides | trace\_limit 只允许 smoke；duration 两模式均可但 benchmark 须 ≥900 秒；正数、有限值；短跑不得冒充正式结果           |
@@ -730,15 +730,23 @@ RUNNING
 1. `run_mode=benchmark`；
 2. `run_status=completed`；
 3. `parse_status=success`；
-4. `was_cancelled` 不为 true；
-5. Harness 版本和原始 schema 受支持；
-6. `harness_submission_valid=True`；
-7. 原始 invalid reasons 为空；
-8. 数据集政策通过，来源和验证方式已记录；
-9. 正式时长不低于 900 秒（显式覆盖也须满足），seed、warmup 和负载参数未被覆盖；
-10. 结果绑定当前 run ID，无旧产物混入。
+4. `data_status=complete`（指标数据可用；partial/unavailable 一律无效，数据不可用时 `comparison_scope` 不得为 `official_agentx`）；
+5. `was_cancelled` 不为 true；
+6. Harness 版本和原始 schema 受支持；
+7. `harness_submission_valid=True`；
+8. 原始 invalid reasons 为空；
+9. 数据集政策通过，来源和验证方式已记录（`verification` 列表含 `*_verified` 状态标记，`not_verified` 属于显式记录的状态）；
+10. 正式时长不低于 900 秒（显式覆盖也须满足），seed、warmup 和负载参数未被覆盖；
+11. 结果绑定当前 run ID，无旧产物混入。
 
 任一条件不满足，`benchmark_valid=False`，但完整指标仍可按 `data_status` 展示和保存。
+
+无效原因对外只报一条根因，其余根因保存供审计：
+
+- `validity.primary_invalid_reason` 与 manifest 的 `result.invalid_reasons`（单元素列表）只包含一条根因；
+- `validity.all_invalid_reasons` 与 `result.all_invalid_reasons` 保存全部根因（上游 `submission_invalid_reasons` + AISBench 政策原因，去重保序）；
+- 根因优先级：执行失败/取消/解析失败 → Harness 版本与 schema → smoke 口径（`run_mode_not_benchmark`）或上游提交原因 → 数据可用性（`data_status:partial/unavailable`）→ 数据集来源与 hash；
+- `validity.harness_invalid_reasons` 与 `validity.aisbench_invalid_reasons` 分别保留两侧的完整原因列表。
 
 ### 4.11.3 进程退出与结果有效性的关系
 
@@ -795,7 +803,9 @@ RUNNING
   "validity": {
     "harness_submission_valid": true,
     "harness_invalid_reasons": [],
-    "aisbench_invalid_reasons": []
+    "aisbench_invalid_reasons": [],
+    "primary_invalid_reason": null,
+    "all_invalid_reasons": []
   },
   "artifacts": {
     "raw_summary": "...",
@@ -873,23 +883,21 @@ RUNNING
 
 ### 4.14.1 屏幕摘要
 
-屏幕采用 AISBench 表格风格，默认展示核心列：
+屏幕采用 AISBench 表格风格，默认只展示状态列：
 
 ```text
-Model | Dataset | Conc. | Status | Valid | Scope |
-Req/s | Output tok/s | Output tok/s/user |
-TTFT p90 | ITL p90 | E2EL p90 |
-E2E Norm. Interactivity p90 | Effective Conc. |
-Requests | Errors | Harness
+Model | Dataset | Conc. | Scope | Status | Valid
 ```
+
+其中 Model 为模型实际名称（`manifest.model.name`），Dataset 为数据集注册别名
+（`manifest.dataset.registry_alias`，如 `semianalysis_cc_traces_weka_062126_256k`），
+而非配置里的缩写。
 
 另打印：
 
 - run ID；
-- dataset variant/repo/revision/hash 验证方式；
-- Harness 版本；
 - invalid reasons；
-- 原始 summary、CSV、日志和 manifest 路径。
+- 原始 summary、CSV 和 manifest 路径。
 
 规则：
 
@@ -908,54 +916,53 @@ Requests | Errors | Harness
 
 不再在时间戳根目录生成跨档位 `agentx_summary.json`。Viz 重新生成时只读取这些文件并刷新 `logs/<run_id>/agentx_summary.log`，不修改 Harness 原始产物和逐档位 `manifest.json`。
 
-### 4.14.3 跨档位屏幕汇总
+### 4.14.3 屏幕逐档位打印
 
-Viz 扫描 `performances/*/manifest.json`，在控制台打印一行一档的宽表，用于快速横向比较：
+每个并发档位跑完、`manifest.json` 落盘后立即在控制台打印该档位一行宽表（标题 `Summarizing AgentX performance results...`），不等待全部档位结束；表格后紧跟与 `agentx_summary.log` 完全一致的明细：`invalid reasons`、`run_id`、`manifest_path`、`raw_summary_path`、`summary_csv_path`。`agentx_summary.log` 在明细之后追加 `raw_artifact_dir` 下 `profile_export_console.txt`（harness 1.0.13 实际产物）的全文，去掉控制台回显中的 `NVIDIA AIPerf |` 品牌前缀并按 `agentx_stdout.log` 同一脱敏规则处理；原始文件不改。
 
 ```text
-schema_version,run_id,model,model_abbr,dataset,dataset_variant,
-concurrency,run_mode,status,data_status,benchmark_valid,comparison_scope,
-harness_version,harness_submission_valid,invalid_reasons,
-request_count,error_request_count,request_error_rate,
-request_throughput,output_token_throughput,
-output_token_throughput_per_user,
-time_to_first_token_p90,inter_token_latency_p90,request_latency_p90,
-e2e_normalized_interactivity_p75,e2e_normalized_interactivity_p90,
-effective_concurrency,effective_decode_throughput,
-context_overflow_count,metric_coverage_passed,
-raw_summary_path,manifest_path
+model,dataset,concurrency,status,benchmark_valid,comparison_scope
 ```
+
+`--reuse` 在 AgentX 模式下只复用产物目录：沿用 `--work-dir` 下已有（或 `latest`）时间戳目录重新执行 Harness，产物覆盖原结果，不改变工作流，也不放宽 url/model-name/dataset-variant 等启动参数。末尾汇总步骤只做完备性校验并刷新各档位 summary 日志，屏幕表格由各档位跑完时打印。`--reuse` 与 `--dry-run` 互斥，组合会在配置期直接报错（reuse 要写入覆盖，dry-run 要求零写入）。
+
+`model` 取 `manifest.model.name`，`dataset` 取 `manifest.dataset.registry_alias`
+（缺失时回退 `dataset.abbr`）。
 
 要求：
 
 - 列名带单位的，值必须已完成对应转换；
 - 缺统计值显示 `N/A`，不回退 avg；
 - 状态列必须保留，失败 run 也占一行，指标为 `N/A`；
+- 档位 summary 载入失败或未归档时，该行降级为 `data_status=unavailable`、`benchmark_valid=False`，`comparison_scope` 不再为 `official_agentx`，并记录 `summary_load_failed/summary_missing/summary_empty` 根因；原始产物不改动；
+- 档位目录有产物（`agentx_raw/` 非空，或 `execution_plan.redacted.json` 中 `artifact_dir` 指向的覆盖目录非空）但 `manifest.json` 未写成时，汇总生成 `manifest_missing` 降级行并计入错误，档位不会在复用汇总中静默消失；只有计划、没有产物的 dry-run 档位不计入；
 - 路径使用实验目录相对路径，便于迁移；
-- 屏幕表格与各档位 `agentx_summary.log` 出自同一 rows，不分别计算。
+- 屏幕表格与各档位 `agentx_summary.log` 出自同一 rows，不分别计算；汇总重建时若渲染内容与现有日志一致则不重写（避免无意义覆盖）。
 
 ### 4.14.4 逐档位 manifest.json
 
 文件：`performances/<run_id>/manifest.json`（每个并发档位一份，档位结束后立即落盘）
 
-manifest 是本次档位的唯一运行事实记录，取代独立的 run JSON。顶层固定七块：
+manifest 是本次档位的唯一运行事实记录，取代独立的 run JSON。顶层固定字段：
 
 ```text
 schema_version, run_id, created_at,
-upstream, run_params, dataset, model, engine, test_params, result
+upstream, run_params, agentx_command, dataset, model, engine, test_params, result
 ```
 
 - `upstream`：framework、harness 版本、aiperf 版本、Python 版本、platform；
-- `run_params`：run_mode、benchmark_id、脱敏 command、command_note、开始/结束时间；
+- `run_params`：run_mode、benchmark_id、脱敏 command（最终 argv）、command_note、开始/结束时间；
+- `agentx_command`：`parameters`（从最终 argv 还原的选项实际取值）、`extra_args`（用户经 `--agentx-extra-arg` 传入并脱敏后的 token 列表）；参数是否被 extra args 覆盖，以 `parameters` 为准；
 - `dataset`：variant、source、registry_alias、repo、revision、expected/actual sha256、sha256_mismatch、trace_file、file_size、num_dataset_entries；
 - `model`：name、abbr、path；
 - `engine`：type、version、served_model、max_model_len、base_url、endpoint、probe、collected_at；
 - `test_params`：batch_size、benchmark_duration_s、warmup_requests_per_lane、random_seed、scenario、trace_limit；
-- `result`：status、parse_status、data_status、benchmark_valid、comparison_scope、return_code、was_cancelled、harness_submission_valid、invalid_reasons、aisbench_invalid_reasons、errors、summary_json、summary_csv、raw_artifacts。
+- `result`：status、parse_status、data_status、benchmark_valid、comparison_scope、return_code、was_cancelled、harness_submission_valid、invalid_reasons（单条根因）、all_invalid_reasons（全部根因）、aisbench_invalid_reasons、errors、summary_json、summary_csv、raw_artifacts。
 
 规则：
 
 - 不复制指标本体，指标以 `performances/<run_id>/agentx_summary.json` 为准；
+- `test_params` 的 duration/seed/warmup 从 extra args 覆盖后的最终生效 argv 推导，与 `agentx_command.parameters` 口径一致；argv 未显式给出时回退上游 summary 报告的实际值，再回退 preset 默认；`test_params.batch_size` 记录 AISBench 配置的档位值，若 extra args 覆盖了 `--concurrency`，实际执行值以 `agentx_command.parameters["--concurrency"]` 为准；
 - `result.summary_json/summary_csv/raw_artifacts` 使用相对档位目录的路径；
 - engine 探测只读 `GET /version` 与 `GET /v1/models`，失败写 null 并记录 errors，不中断测评；
 - 档位内落盘失败直接抛出，不吞异常。
@@ -1017,7 +1024,7 @@ run ID 固定为 `agentx_<variant>_batchsize_<N>`。要求：
 - 每个档位使用全新目录和全新 artifact dir；
 - 启动前记录预期 summary 绝对路径；
 - 发现预期路径以外多个 summary 时不自动选择“最后一个”；
-- reuse 只读，不创建新的 Harness 运行目录；
+- reuse 沿用已有时间戳目录并覆盖原结果，不另起新目录；
 - 配置、日志和 manifest 均包含 run ID，便于串联。
 
 ## 4.16 模式与生命周期语义
@@ -1025,6 +1032,7 @@ run ID 固定为 `agentx_<variant>_batchsize_<N>`。要求：
 | 操作                                       | 目标行为                            |
 | ---------------------------------------- | ------------------------------- |
 | `--mode agentx`                          | 新运行；校验、启动 Harness、判定落盘、汇总        |
+| `--reuse [latest\|时间戳]`                  | 沿用已有时间戳目录重跑并覆盖原结果；工作流和启动参数校验保持不变 |
 | `--debug`                                | 增强前台日志和异常栈；仍真实执行；不改变负载          |
 | `--dry-run`                              | 完成离线可做的校验，打印脱敏计划；禁止 Popen 和模型请求 |
 | 汇总结果缺失                                 | 明确失败或结构化错误；不生成貌似成功的空表           |
@@ -1036,7 +1044,8 @@ dry-run 的在线服务检查默认不执行；若未来支持在线预检，应
 
 ### 4.17.1 敏感信息
 
-- API key、Authorization、Proxy-Authorization、X-API-Key、X-Auth-Token 等统一脱敏；
+- API key、Authorization、Proxy-Authorization、X-API-Key、X-Auth-Token 等统一脱敏；`--agentx-extra-arg` 传入的敏感选项取值（如 `--api-key`）与 `models[*].api_key` 一样进入脱敏名单，上游按 `api-key=` 等非标准形式回显时也由名单兜底；
+- `agentx_summary.log` 引用的上游控制台内容与 `agentx_stdout.log` 使用同一脱敏函数，上游原始 `profile_export_console.txt` 保持原样不改；
 - 配置快照 `configs/<cfg_time>_<pid>.py` 中的 `cli_args.api_key` 和 `models[*].api_key` 不得明文落盘；
 - 命令计划、manifest/汇总 JSON、CSV、屏幕和 AISBench 日志均使用脱敏值；
 - 支持从受控环境变量读取 AISBench 侧 secret，减少主命令行暴露；
@@ -1047,7 +1056,7 @@ dry-run 的在线服务检查默认不执行；若未来支持在线预检，应
 
 - 使用 argv 数组，不经过 shell；
 - env key 校验，value 仅作为子进程环境，不做 shell 展开；
-- extra args 仅校验非空 token，其余原样透传，与上游 agentx 的修改能力保持一致；
+- extra args 仅校验非空字符串，分词后追加且重名时覆盖基础命令中的同名选项，与上游 agentx 的修改能力保持一致；
 - URL 禁止 userinfo，避免凭据进入日志；
 - model/dataset abbr 和 run ID 安全化，防路径穿越；
 - dataset 和 tokenizer 路径由用户显式提供，结果中使用规范化路径。
@@ -1111,6 +1120,7 @@ AGENTX_DATASET_HASH_MISMATCH
 AGENTX_SERVER_PREFLIGHT_FAILED
 AGENTX_PROCESS_START_FAILED
 AGENTX_PROCESS_FAILED
+AGENTX_PROCESS_TIMEOUT
 AGENTX_CANCELLED
 AGENTX_RESULT_MISSING
 AGENTX_RESULT_INVALID
@@ -1121,14 +1131,16 @@ AGENTX_OUTPUT_WRITE_FAILED
 
 错误信息包含：run ID、失败阶段、关键参数、日志路径、建议处理；不得只打印“No profile results to export”而没有上游日志定位。
 
+`AGENTX_PROCESS_TIMEOUT` 由看门狗触发：设置环境变量 `AGENTX_PROCESS_TIMEOUT=<秒>`（或经 `--agentx-env` 注入）后，单档位 Harness 超时未退出即回收进程组并记为 failed；未设置时不启用。取值非数字、非有限数或小于等于 0 时属于配置错误，在启动 Harness 之前按 `AGENTX_CONFIG_INVALID` 报错，不会记成 `AGENTX_PROCESS_START_FAILED`。取消路径（`AGENTX_CANCELLED`）不重复记 `AGENTX_PROCESS_FAILED`，因为该退出码来自我方 kill。
+
 ### 4.19.3 可恢复性
 
-- `agentx --reuse` 可在 Harness 已成功但汇总失败后重新打印表格并刷新档位 summary 日志；
+- `agentx --reuse` 复用已有时间戳目录重跑，该目录下的旧产物被覆盖；
 - 原子写避免中断留下半个 CSV/JSON；
 - 单 run 损坏不污染其他 run；
 - 已存在旧 artifact 不参与新运行解析；
 - 失败 run 的日志和 partial artifacts 不自动删除；
-- 重跑必须新建 run ID，不覆盖旧证据。
+- 非 reuse 运行必须新建 run ID，不覆盖旧证据；reuse 是唯一复用并覆盖同一时间戳目录的入口。
 
 ### 4.19.4 可维护性
 
@@ -1192,7 +1204,7 @@ AGENTX_OUTPUT_WRITE_FAILED
 | -- | ----------------------------------------- | ------------------------- |
 | P0 | 独立环境、统一配置、并发档位、正式 preset、run ID、进程日志      | 能可靠执行一次公共数据集 benchmark    |
 | P0 | 1.0.13 结果适配、逐档位 manifest、核心屏幕和单 CSV         | 数值、单位、状态和有效性通过 fixture 测试 |
-| P0 | dry-run、agentx\_viz/reuse、失败传播和旧产物隔离      | 生命周期测试通过                  |
+| P0 | dry-run、reuse 目录复用、失败传播和旧产物隔离      | 生命周期测试通过                  |
 | P1 | 本地数据强校验、离线缓存检查、internal\_only 口径          | 本地 smoke/内部回归证据完整         |
 | P1 | AgentX 扩展指标、coverage、branch stats 的 performances 透传 | 屏幕/CSV 与 performances 拷贝一致  |
 | P1 | 进程树回收、DFX 完善                              | 故障注入和取消测试通过               |
@@ -1268,7 +1280,7 @@ AGENTX_OUTPUT_WRITE_FAILED
 - artifact dir 是当前 run 的新目录；
 - benchmark 命令默认不包含 duration 覆盖，显式设置时须 ≥900 秒；warmup/seed 不覆盖；
 - smoke 专用参数只在 smoke 出现；
-- extra args 仅校验非空 token，口径覆盖由上游解析决定并记录在命令 argv 中；
+- extra args 仅校验非空字符串，重名参数以 extra args 为准，最终 argv 中每个选项只保留一份；
 - 展示命令与实际命令来自同一计划；
 - 保存命令已脱敏。
 
@@ -1322,8 +1334,8 @@ AGENTX_OUTPUT_WRITE_FAILED
 
 ### 5.3.7 生命周期与错误测试
 
-- WORK\_FLOW 包含 agentx/agentx\_viz；
-- reuse 只 Viz，不调用 Popen；
+- WORK\_FLOW 包含 agentx（AgentXRun + AgentXViz），不提供独立 agentx\_viz 模式；
+- reuse 不改变工作流，仍调用 Popen 重跑并覆盖同一时间戳目录；
 - dry-run 不调用 Popen、不发模型请求；
 - debug 真实执行且增强日志；
 - Popen 启动失败写结构化错误；
@@ -1511,7 +1523,7 @@ CLI → ConfigManager → AgentXRun → fake harness
 - [ ] `performances/<run_id>/agentx_summary.csv` 可快速比较 run。
 - [ ] AgentX 特有指标未丢失，派生指标有来源和公式。
 - [ ] 缺失值、单位、无效提交和取消状态处理正确。
-- [ ] `agentx --reuse` 可复用已有结果并重建屏幕表格。
+- [ ] `agentx --reuse` 沿用已有时间戳目录重跑并覆盖原结果。
 
 ### 测试与证据
 

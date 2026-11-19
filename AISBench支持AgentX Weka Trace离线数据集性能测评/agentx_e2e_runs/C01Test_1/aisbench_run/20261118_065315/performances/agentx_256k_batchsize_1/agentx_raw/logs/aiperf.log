@@ -1,0 +1,439 @@
+2026-11-18 06:53:31.211 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-11-18 06:53:31.213 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': setting profiling-phase timing_mode=agentic_replay.
+2026-11-18 06:53:31.213 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': injecting extra_inputs.ignore_eos=true (was absent).
+2026-11-18 06:53:31.213 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --cache-bust=first_turn_prefix (was at default none).
+2026-11-18 06:53:31.213 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --system-idle-gap-cap-seconds=10.0 (was unset).
+2026-11-18 06:53:31.213 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --hf-weka-dataset: got '/home/yangcheng/hf_cache/cc-traces-weka-062126-256K', required 'semianalysisai/cc-traces-weka-062126' (scenario 'agentx' only allows --public-dataset weka_hf with hf_weka_dataset=semianalysisai/cc-traces-weka-062126)
+2026-11-18 06:53:31.337 - system_controller - INFO - GPU telemetry disabled via --no-gpu-telemetry
+2026-11-18 06:53:31.355 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-11-18 06:53:31.376 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-11-18 06:53:31.384 - server_metrics_manager - INFO - Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8000/metrics']
+2026-11-18 06:53:31.447 - OTelMetricsResultsProcessor_7ba93465 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-11-18 06:53:31.448 - RecordExportJSONLWriter_d60b09c2 - INFO - Record metrics export enabled: /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/C01Test_1/aisbench_run/20261118_065315/performances/agentx_256k_batchsize_1/agentx_raw/profile_export.jsonl
+2026-11-18 06:53:31.471 - system_controller - INFO - Registered Record Processor (id: 'record_processor_36fe26ec')
+2026-11-18 06:53:31.490 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-11-18 06:53:31.491 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-11-18 06:53:31.786 - system_controller - INFO - Registered Worker (id: 'worker_19864c03')
+2026-11-18 06:53:31.853 - timing_manager - INFO - Connection probe for timing_manager succeeded after 3 attempts (0.2s)
+2026-11-18 06:53:31.855 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-11-18 06:53:32.351 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-11-18 06:53:32.351 - system_controller - INFO - Configuring all services to start profiling
+2026-11-18 06:53:32.353 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-11-18 06:53:32.353 - InferenceResultParser_abd0e1e8 - INFO - Tokenization is disabled for this endpoint, skipping tokenizer configuration
+2026-11-18 06:53:32.363 - dataset_manager - INFO - Memory-mapped dataset cache HIT (key=38645d7234653aaded703b5fa4a1ea7f); skipping tokenizer + composer.
+2026-11-18 06:53:32.364 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file dataset.dat via hardlink in 0.000s (0.01 GiB)
+2026-11-18 06:53:32.365 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file index.dat via hardlink in 0.000s (0.00 GiB)
+2026-11-18 06:53:32.365 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache files in 0.001s via dataset=hardlink index=hardlink (dataset=0.01 GiB, index=0.00 GiB)
+2026-11-18 06:53:32.371 - dataset_manager - INFO - sampling strategy: sequential, unique conversations: 6, unique turn count: 129
+2026-11-18 06:53:32.380 - aiperf.timing.trajectory_source - INFO - TrajectorySource: built 1 trajectories from 1 traces
+2026-11-18 06:53:32.380 - aiperf.timing.trajectory_source - INFO -   range cfg=[0.25, 0.75]  observed sample pct: min= 53% median= 53% max= 53%
+2026-11-18 06:53:32.380 - aiperf.timing.trajectory_source - INFO -     lane=00  sample_time= 53%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602
+2026-11-18 06:53:32.381 - PhaseOrchestrator_b1cfffa3 - INFO - Initialized 2 phase(s): ['Warmup', 'Profiling']
+2026-11-18 06:53:32.422 - server_metrics_manager - INFO - Server Metrics: Capturing baseline metrics...
+2026-11-18 06:53:32.456 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_request_size_bytes
+2026-11-18 06:53:32.456 - http://127.0.0.1:8000/metrics - INFO - Skipping unsupported summary metric: http_response_size_bytes
+2026-11-18 06:53:32.459 - system_controller - INFO - Server metrics enabled - 1/1 endpoint(s) reachable.
+2026-11-18 06:53:32.460 - system_controller - INFO - Waiting for result domains: profile, server_metrics
+2026-11-18 06:53:32.631 - dataset_manager - INFO - Dataset client initialized and freed 0 conversations from memory
+2026-11-18 06:53:32.633 - system_controller - INFO - All services configured in 0.28 seconds
+2026-11-18 06:53:32.633 - system_controller - INFO - AIPerf System is CONFIGURED
+2026-11-18 06:53:32.635 - server_metrics_manager - INFO - Server Metrics: Started 1 collector(s) successfully
+2026-11-18 06:53:32.637 - system_controller - INFO - All services started profiling successfully
+2026-11-18 06:53:32.637 - system_controller - INFO - AIPerf System is PROFILING
+2026-11-18 06:53:32.640 - PhaseRunner - NOTICE - Phase warmup (warmup) started | target: 11 requests
+2026-11-18 06:53:32.641 - AgenticReplayTiming - INFO - WARMUP execute: dispatching 1 trajectory credits
+2026-11-18 06:53:32.642 - AgenticReplayTiming - INFO - WARMUP count budget: 10 additional requests per lane after 1 mandatory snapshot primers
+2026-11-18 06:53:32.642 - AgenticReplayTiming - INFO - WARMUP spread: 0.0s ramp aligning 1 request(s) on t* (earliest fires at 0, last at 0.0s)
+2026-11-18 06:53:32.643 - records_manager - INFO - Credit phase start: warmup
+2026-11-18 06:54:02.655 - PhaseRunner - INFO - Phase warmup progress | returned=0/11 | sent=1 | in_flight=1 | errors=0 | elapsed=30.0s
+2026-11-18 06:54:32.665 - PhaseRunner - INFO - Phase warmup progress | returned=0/11 | sent=1 | in_flight=1 | errors=0 | elapsed=60.0s
+2026-11-18 06:54:41.891 - aiperf.timing.replay_dependencies - INFO - Replay interval barriers active: 129 requests, 1 gated turns, join-widths={1: 1}
+2026-11-18 06:54:41.891 - AgenticReplayTiming - INFO - WARMUP cache pressure: replaying live trajectories until each lane reaches 10 additional requests with zero idle delay and max_tokens=1
+2026-11-18 06:54:58.830 - AgenticReplayTiming - INFO - WARMUP cache pressure request budget reached: 10 additional requests on each of 1 lanes; draining requests
+2026-11-18 06:54:58.830 - PhaseRunner - NOTICE - Phase warmup (warmup) sending complete | sent=11, completed=8, in_flight=3 | sessions: sent=1, completed=0
+2026-11-18 06:55:00.032 - PhaseRunner - INFO - All accelerated-warmup wire requests returned; preserving paused DAG work for profiling handoff.
+2026-11-18 06:55:00.033 - PhaseRunner - NOTICE - Phase warmup (warmup) complete | completed=11, cancelled=0, errors=0 | sessions: completed=0, cancelled=0 | elapsed=87.39s
+2026-11-18 06:55:00.033 - AgenticReplayTiming - INFO - Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s
+2026-11-18 06:55:00.034 - AgenticReplayTiming - INFO - WARMUP cache pressure handoff: persisted 4 live streams
+2026-11-18 06:55:00.034 - aiperf.timing.branch_orchestrator - INFO - BranchOrchestrator stats: spawned=3 completed=0 errored=0 suspended=1 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0
+2026-11-18 06:55:00.034 - PhaseRunner - INFO - Session-tree slots for phase warmup: peak_open=1 (target concurrency 1); released 1 still-open at teardown; late_events=0
+2026-11-18 06:55:00.035 - aiperf.timing.replay_dependencies - INFO - Replay interval barriers active: 129 requests, 1 gated turns, join-widths={1: 1}
+2026-11-18 06:55:00.035 - server_metrics_manager - INFO - Server Metrics: Warmup complete, capturing final warmup metrics...
+2026-11-18 06:55:00.035 - AgenticReplayTiming - INFO - PROFILING setup: 1 trajectory lanes; recycle draws roots from the dataset sampler
+2026-11-18 06:55:00.036 - AgenticReplayTiming - INFO - PROFILING: 0 rootless + 1 gated-parent lanes of 1 dispatch no root credit at start and hold a lane credit instead (so they still count toward concurrency); rootless lanes recycle into a fresh root once their background subagents drain
+2026-11-18 06:55:00.036 - PhaseRunner - NOTICE - Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 900.0s duration
+2026-11-18 06:55:00.036 - PhaseRunner - INFO - Waiting for event 'profiling phase sending' with timeout of 899.99957547s
+2026-11-18 06:55:00.037 - AgenticReplayTiming - INFO - PROFILING execute: resuming 1 trajectory sessions (spread; first-request spread 0.0s)
+2026-11-18 06:55:00.037 - records_manager - INFO - Credit phase start: profiling
+2026-11-18 06:55:31.543 - records_manager - INFO - [realtime 00:31 profiling]
+2026-11-18 06:55:31.544 - records_manager - INFO -   rps=0.2 (avg 0.2)  tput_in=7,787/s  tput_out=29/s  done=6 ok=6 err=0
+2026-11-18 06:55:31.544 - records_manager - INFO -   ttft    p50=  768ms  p75=1,559ms  p95=3,418ms  p99= 3,848ms
+2026-11-18 06:55:31.544 - records_manager - INFO -   itl     p50=   37ms  p75=   51ms  p95=   62ms  p99=    64ms
+2026-11-18 06:55:31.544 - records_manager - INFO -   e2e     p50=6,811ms  p75=8,374ms  p95=9,947ms  p99=10,320ms
+2026-11-18 06:55:31.544 - records_manager - INFO -   intvty  p50=     27  p75=     31  p95=     36  p99=      37  (1/tpot tok/s)
+2026-11-18 06:55:31.544 - records_manager - INFO -   isl     p50= 36,535  p75= 36,674  p90= 36,940  p99=  37,148  (tokens)
+2026-11-18 06:55:31.544 - records_manager - INFO -   osl     p50=    110  p75=    120  p90=    201  p99=     273  (tokens)
+2026-11-18 06:55:31.545 - records_manager - INFO -   tot     in=219,678  out=817
+2026-11-18 06:55:31.545 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=96.3%
+2026-11-18 06:55:31.545 - records_manager - INFO -   srv    prefix_cache_hit=93.7% unique_in_srv=21,525 kv_usage=6.7% queue=3r/0w tput_in_srv=11,005/s tput_out_srv=42/s
+2026-11-18 06:56:01.559 - records_manager - INFO - [realtime 01:01 profiling]
+2026-11-18 06:56:01.559 - records_manager - INFO -   rps=0.3 (avg 0.2)  tput_in=9,468/s  tput_out=39/s  done=14 ok=14 err=0
+2026-11-18 06:56:01.559 - records_manager - INFO -   ttft    p50=  899ms  p75=2,446ms  p95= 3,960ms  p99= 3,968ms
+2026-11-18 06:56:01.560 - records_manager - INFO -   itl     p50=   42ms  p75=   54ms  p95=    65ms  p99=    65ms
+2026-11-18 06:56:01.560 - records_manager - INFO -   e2e     p50=7,706ms  p75=9,341ms  p95=20,455ms  p99=26,125ms
+2026-11-18 06:56:01.560 - records_manager - INFO -   intvty  p50=     24  p75=     30  p95=      34  p99=      36  (1/tpot tok/s)
+2026-11-18 06:56:01.560 - records_manager - INFO -   isl     p50= 37,510  p75= 39,558  p90=  50,056  p99=  57,214  (tokens)
+2026-11-18 06:56:01.560 - records_manager - INFO -   osl     p50=    112  p75=    151  p90=     324  p99=     455  (tokens)
+2026-11-18 06:56:01.560 - records_manager - INFO -   tot     in=568,158  out=2,343
+2026-11-18 06:56:01.560 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=95.0%
+2026-11-18 06:56:01.560 - records_manager - INFO -   srv    prefix_cache_hit=90.9% unique_in_srv=66,094 kv_usage=10.5% queue=3r/0w tput_in_srv=11,265/s tput_out_srv=44/s
+2026-11-18 06:56:31.570 - records_manager - INFO - [realtime 01:31 profiling]
+2026-11-18 06:56:31.570 - records_manager - INFO -   rps=0.2 (avg 0.2)  tput_in=9,658/s  tput_out=41/s  done=20 ok=20 err=0
+2026-11-18 06:56:31.570 - records_manager - INFO -   ttft    p50=  944ms  p75=2,018ms  p95= 3,956ms  p99= 3,967ms
+2026-11-18 06:56:31.570 - records_manager - INFO -   itl     p50=   37ms  p75=   51ms  p95=    64ms  p99=    65ms
+2026-11-18 06:56:31.570 - records_manager - INFO -   e2e     p50=7,706ms  p75=8,814ms  p95=20,467ms  p99=26,127ms
+2026-11-18 06:56:31.570 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      32  p99=      36  (1/tpot tok/s)
+2026-11-18 06:56:31.570 - records_manager - INFO -   isl     p50= 39,266  p75= 42,941  p90=  51,670  p99=  57,040  (tokens)
+2026-11-18 06:56:31.570 - records_manager - INFO -   osl     p50=    118  p75=    181  p90=     354  p99=     470  (tokens)
+2026-11-18 06:56:31.570 - records_manager - INFO -   tot     in=836,718  out=3,557
+2026-11-18 06:56:31.570 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=95.3%
+2026-11-18 06:56:31.570 - records_manager - INFO -   srv    prefix_cache_hit=92.7% unique_in_srv=73,415 kv_usage=10.5% queue=3r/0w tput_in_srv=10,975/s tput_out_srv=54/s
+2026-11-18 06:57:01.590 - records_manager - INFO - [realtime 02:01 profiling]
+2026-11-18 06:57:01.591 - records_manager - INFO -   rps=0.1 (avg 0.2)  tput_in=8,930/s  tput_out=39/s  done=24 ok=24 err=0
+2026-11-18 06:57:01.591 - records_manager - INFO -   ttft    p50=  899ms  p75=2,018ms  p95= 3,921ms  p99= 3,966ms
+2026-11-18 06:57:01.591 - records_manager - INFO -   itl     p50=   36ms  p75=   51ms  p95=    63ms  p99=    65ms
+2026-11-18 06:57:01.591 - records_manager - INFO -   e2e     p50=7,706ms  p75=9,701ms  p95=19,577ms  p99=25,829ms
+2026-11-18 06:57:01.591 - records_manager - INFO -   intvty  p50=     28  p75=     30  p95=      33  p99=      36  (1/tpot tok/s)
+2026-11-18 06:57:01.591 - records_manager - INFO -   isl     p50= 40,830  p75= 48,017  p90=  52,880  p99=  62,057  (tokens)
+2026-11-18 06:57:01.591 - records_manager - INFO -   osl     p50=    125  p75=    227  p90=     346  p99=     469  (tokens)
+2026-11-18 06:57:01.592 - records_manager - INFO -   tot     in=1,037,914  out=4,475
+2026-11-18 06:57:01.592 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=95.2%
+2026-11-18 06:57:01.592 - records_manager - INFO -   srv    prefix_cache_hit=91.9% unique_in_srv=98,652 kv_usage=12.8% queue=3r/0w tput_in_srv=10,099/s tput_out_srv=53/s
+2026-11-18 06:57:29.503 - EventLoopMonitor - WARNING - Event loop for worker_19864c03 is taking too long to run. Overhead: 68.93ms
+2026-11-18 06:57:31.606 - records_manager - INFO - [realtime 02:31 profiling]
+2026-11-18 06:57:31.606 - records_manager - INFO -   rps=0.2 (avg 0.2)  tput_in=9,468/s  tput_out=38/s  done=31 ok=31 err=0
+2026-11-18 06:57:31.606 - records_manager - INFO -   ttft    p50=  987ms  p75=2,232ms  p95= 3,844ms  p99= 3,965ms
+2026-11-18 06:57:31.606 - records_manager - INFO -   itl     p50=   36ms  p75=   48ms  p95=    61ms  p99=    65ms
+2026-11-18 06:57:31.607 - records_manager - INFO -   e2e     p50=7,533ms  p75=9,798ms  p95=18,926ms  p99=25,308ms
+2026-11-18 06:57:31.607 - records_manager - INFO -   intvty  p50=     28  p75=     30  p95=      33  p99=      36  (1/tpot tok/s)
+2026-11-18 06:57:31.607 - records_manager - INFO -   isl     p50= 42,215  p75= 49,413  p90=  58,081  p99=  80,975  (tokens)
+2026-11-18 06:57:31.607 - records_manager - INFO -   osl     p50=    129  p75=    244  p90=     347  p99=     469  (tokens)
+2026-11-18 06:57:31.607 - records_manager - INFO -   tot     in=1,424,210  out=5,748
+2026-11-18 06:57:31.607 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.9%
+2026-11-18 06:57:31.607 - records_manager - INFO -   srv    prefix_cache_hit=92.3% unique_in_srv=121,886 kv_usage=12.7% queue=2r/0w tput_in_srv=10,451/s tput_out_srv=54/s
+2026-11-18 06:58:01.619 - records_manager - INFO - [realtime 03:01 profiling]
+2026-11-18 06:58:01.619 - records_manager - INFO -   rps=0.2 (avg 0.2)  tput_in=10,609/s  tput_out=38/s  done=38 ok=38 err=0
+2026-11-18 06:58:01.619 - records_manager - INFO -   ttft    p50=1,120ms  p75=1,778ms  p95= 3,766ms  p99= 3,964ms
+2026-11-18 06:58:01.619 - records_manager - INFO -   itl     p50=   36ms  p75=   43ms  p95=    58ms  p99=    65ms
+2026-11-18 06:58:01.619 - records_manager - INFO -   e2e     p50=6,994ms  p75=9,341ms  p95=18,107ms  p99=24,787ms
+2026-11-18 06:58:01.619 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      34  p99=      36  (1/tpot tok/s)
+2026-11-18 06:58:01.619 - records_manager - INFO -   isl     p50= 45,140  p75= 51,942  p90=  76,773  p99=  90,534  (tokens)
+2026-11-18 06:58:01.619 - records_manager - INFO -   osl     p50=    134  p75=    200  p90=     344  p99=     468  (tokens)
+2026-11-18 06:58:01.619 - records_manager - INFO -   tot     in=1,890,412  out=6,789
+2026-11-18 06:58:01.619 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=95.3%
+2026-11-18 06:58:01.619 - records_manager - INFO -   srv    prefix_cache_hit=93.4% unique_in_srv=139,093 kv_usage=15.5% queue=3r/0w tput_in_srv=11,610/s tput_out_srv=55/s
+2026-11-18 06:58:31.634 - records_manager - INFO - [realtime 03:31 profiling]
+2026-11-18 06:58:31.635 - records_manager - INFO -   rps=0.2 (avg 0.2)  tput_in=10,864/s  tput_out=37/s  done=44 ok=44 err=0
+2026-11-18 06:58:31.635 - records_manager - INFO -   ttft    p50=1,104ms  p75=1,726ms  p95= 3,731ms  p99= 3,963ms
+2026-11-18 06:58:31.635 - records_manager - INFO -   itl     p50=   37ms  p75=   43ms  p95=    57ms  p99=    65ms
+2026-11-18 06:58:31.635 - records_manager - INFO -   e2e     p50=6,675ms  p75=8,814ms  p95=17,589ms  p99=24,340ms
+2026-11-18 06:58:31.635 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=      36  (1/tpot tok/s)
+2026-11-18 06:58:31.635 - records_manager - INFO -   isl     p50= 47,246  p75= 54,366  p90=  80,975  p99=  91,716  (tokens)
+2026-11-18 06:58:31.635 - records_manager - INFO -   osl     p50=    127  p75=    181  p90=     325  p99=     467  (tokens)
+2026-11-18 06:58:31.635 - records_manager - INFO -   tot     in=2,259,740  out=7,620
+2026-11-18 06:58:31.635 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=95.6%
+2026-11-18 06:58:31.635 - records_manager - INFO -   srv    prefix_cache_hit=93.6% unique_in_srv=158,539 kv_usage=17.0% queue=3r/0w tput_in_srv=11,776/s tput_out_srv=56/s
+2026-11-18 06:59:01.646 - records_manager - INFO - [realtime 04:01 profiling]
+2026-11-18 06:59:01.648 - records_manager - INFO -   rps=0.1 (avg 0.2)  tput_in=10,495/s  tput_out=34/s  done=48 ok=48 err=0
+2026-11-18 06:59:01.648 - records_manager - INFO -   ttft    p50=1,128ms  p75=1,808ms  p95= 3,730ms  p99= 3,963ms
+2026-11-18 06:59:01.649 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=    65ms
+2026-11-18 06:59:01.650 - records_manager - INFO -   e2e     p50=6,610ms  p75=8,381ms  p95=17,365ms  p99=24,042ms
+2026-11-18 06:59:01.650 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=      36  (1/tpot tok/s)
+2026-11-18 06:59:01.651 - records_manager - INFO -   isl     p50= 48,486  p75= 57,791  p90=  76,773  p99=  91,662  (tokens)
+2026-11-18 06:59:01.653 - records_manager - INFO -   osl     p50=    124  p75=    170  p90=     303  p99=     467  (tokens)
+2026-11-18 06:59:01.654 - records_manager - INFO -   tot     in=2,523,897  out=8,091
+2026-11-18 06:59:01.655 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=95.5%
+2026-11-18 06:59:01.655 - records_manager - INFO -   srv    prefix_cache_hit=93.5% unique_in_srv=175,484 kv_usage=14.2% queue=2r/0w tput_in_srv=11,163/s tput_out_srv=57/s
+2026-11-18 06:59:31.783 - records_manager - INFO - [realtime 04:31 profiling]
+2026-11-18 06:59:31.788 - records_manager - INFO -   rps=0.1 (avg 0.2)  tput_in=10,349/s  tput_out=32/s  done=50 ok=50 err=0
+2026-11-18 06:59:31.790 - records_manager - INFO -   ttft    p50=1,151ms  p75=2,027ms  p95= 3,855ms  p99= 4,551ms
+2026-11-18 06:59:31.791 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=    65ms
+2026-11-18 06:59:31.791 - records_manager - INFO -   e2e     p50=6,675ms  p75=8,494ms  p95=17,253ms  p99=23,893ms
+2026-11-18 06:59:31.791 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=      36  (1/tpot tok/s)
+2026-11-18 06:59:31.791 - records_manager - INFO -   isl     p50= 48,660  p75= 58,233  p90=  87,755  p99=  95,201  (tokens)
+2026-11-18 06:59:31.791 - records_manager - INFO -   osl     p50=    126  p75=    169  p90=     292  p99=     467  (tokens)
+2026-11-18 06:59:31.791 - records_manager - INFO -   tot     in=2,710,592  out=8,372
+2026-11-18 06:59:31.791 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=95.1%
+2026-11-18 06:59:31.791 - records_manager - INFO -   srv    prefix_cache_hit=93.0% unique_in_srv=210,261 kv_usage=21.7% queue=3r/0w tput_in_srv=11,015/s tput_out_srv=56/s
+2026-11-18 07:00:01.802 - records_manager - INFO - [realtime 05:01 profiling]
+2026-11-18 07:00:01.803 - records_manager - INFO -   rps=0.1 (avg 0.2)  tput_in=10,058/s  tput_out=49/s  done=52 ok=52 err=0
+2026-11-18 07:00:01.803 - records_manager - INFO -   ttft    p50=1,169ms  p75=2,661ms  p95= 3,833ms  p99=  4,528ms
+2026-11-18 07:00:01.803 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:00:01.803 - records_manager - INFO -   e2e     p50=6,789ms  p75=8,814ms  p95=18,809ms  p99=129,691ms
+2026-11-18 07:00:01.803 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:00:01.803 - records_manager - INFO -   isl     p50= 50,073  p75= 63,446  p90=  88,600  p99=  101,225  (tokens)
+2026-11-18 07:00:01.803 - records_manager - INFO -   osl     p50=    128  p75=    170  p90=     336  p99=    2,898  (tokens)
+2026-11-18 07:00:01.803 - records_manager - INFO -   tot     in=2,884,413  out=13,937
+2026-11-18 07:00:01.803 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.8%
+2026-11-18 07:00:01.803 - records_manager - INFO -   srv    prefix_cache_hit=92.9% unique_in_srv=219,819 kv_usage=18.2% queue=2r/0w tput_in_srv=10,291/s tput_out_srv=56/s
+2026-11-18 07:00:07.663 - EventLoopMonitor - WARNING - Event loop for worker_19864c03 is taking too long to run. Overhead: 29.46ms
+2026-11-18 07:00:31.813 - records_manager - INFO - [realtime 05:31 profiling]
+2026-11-18 07:00:31.814 - records_manager - INFO -   rps=0.0 (avg 0.2)  tput_in=10,058/s  tput_out=49/s  done=52 ok=52 err=0
+2026-11-18 07:00:31.814 - records_manager - INFO -   ttft    p50=1,169ms  p75=2,661ms  p95= 3,833ms  p99=  4,528ms
+2026-11-18 07:00:31.814 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:00:31.814 - records_manager - INFO -   e2e     p50=6,789ms  p75=8,814ms  p95=18,809ms  p99=129,691ms
+2026-11-18 07:00:31.814 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:00:31.814 - records_manager - INFO -   isl     p50= 50,073  p75= 63,446  p90=  88,600  p99=  101,225  (tokens)
+2026-11-18 07:00:31.814 - records_manager - INFO -   osl     p50=    128  p75=    170  p90=     336  p99=    2,898  (tokens)
+2026-11-18 07:00:31.814 - records_manager - INFO -   tot     in=2,884,413  out=13,937
+2026-11-18 07:00:31.814 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.8%
+2026-11-18 07:00:31.814 - records_manager - INFO -   srv    prefix_cache_hit=92.9% unique_in_srv=219,819 kv_usage=18.5% queue=2r/0w tput_in_srv=9,358/s tput_out_srv=57/s
+2026-11-18 07:01:01.826 - records_manager - INFO - [realtime 06:01 profiling]
+2026-11-18 07:01:01.827 - records_manager - INFO -   rps=0.0 (avg 0.2)  tput_in=8,671/s  tput_out=51/s  done=53 ok=53 err=0
+2026-11-18 07:01:01.827 - records_manager - INFO -   ttft    p50=1,182ms  p75=2,664ms  p95= 3,822ms  p99=  4,516ms
+2026-11-18 07:01:01.827 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:01:01.827 - records_manager - INFO -   e2e     p50=6,890ms  p75=9,604ms  p95=23,074ms  p99=191,736ms
+2026-11-18 07:01:01.827 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:01:01.827 - records_manager - INFO -   isl     p50= 51,415  p75= 64,053  p90=  89,613  p99=  103,732  (tokens)
+2026-11-18 07:01:01.827 - records_manager - INFO -   osl     p50=    129  p75=    172  p90=     346  p99=    4,515  (tokens)
+2026-11-18 07:01:01.827 - records_manager - INFO -   tot     in=2,987,349  out=17,615
+2026-11-18 07:01:01.827 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.7%
+2026-11-18 07:01:01.827 - records_manager - INFO -   srv    prefix_cache_hit=92.9% unique_in_srv=219,819 kv_usage=11.3% queue=1r/0w tput_in_srv=8,581/s tput_out_srv=56/s
+2026-11-18 07:01:31.839 - records_manager - INFO - [realtime 06:31 profiling]
+2026-11-18 07:01:31.839 - records_manager - INFO -   rps=0.0 (avg 0.2)  tput_in=8,671/s  tput_out=51/s  done=53 ok=53 err=0
+2026-11-18 07:01:31.839 - records_manager - INFO -   ttft    p50=1,182ms  p75=2,664ms  p95= 3,822ms  p99=  4,516ms
+2026-11-18 07:01:31.839 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:01:31.839 - records_manager - INFO -   e2e     p50=6,890ms  p75=9,604ms  p95=23,074ms  p99=191,736ms
+2026-11-18 07:01:31.839 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:01:31.839 - records_manager - INFO -   isl     p50= 51,415  p75= 64,053  p90=  89,613  p99=  103,732  (tokens)
+2026-11-18 07:01:31.839 - records_manager - INFO -   osl     p50=    129  p75=    172  p90=     346  p99=    4,515  (tokens)
+2026-11-18 07:01:31.839 - records_manager - INFO -   tot     in=2,987,349  out=17,615
+2026-11-18 07:01:31.839 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.7%
+2026-11-18 07:01:31.839 - records_manager - INFO -   srv    prefix_cache_hit=92.9% unique_in_srv=219,819 kv_usage=11.4% queue=1r/0w tput_in_srv=7,921/s tput_out_srv=53/s
+2026-11-18 07:02:01.864 - records_manager - INFO - [realtime 07:01 profiling]
+2026-11-18 07:02:01.865 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=7,716/s  tput_out=53/s  done=54 ok=54 err=0
+2026-11-18 07:02:01.865 - records_manager - INFO -   ttft    p50=1,225ms  p75=2,755ms  p95= 3,918ms  p99=  4,505ms
+2026-11-18 07:02:01.865 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:02:01.865 - records_manager - INFO -   e2e     p50=6,994ms  p75=9,876ms  p95=62,582ms  p99=190,885ms
+2026-11-18 07:02:01.865 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:02:01.865 - records_manager - INFO -   isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens)
+2026-11-18 07:02:01.865 - records_manager - INFO -   osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens)
+2026-11-18 07:02:01.865 - records_manager - INFO -   tot     in=3,101,355  out=21,230
+2026-11-18 07:02:01.865 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:02:01.865 - records_manager - INFO -   srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=8.5% queue=1r/0w tput_in_srv=7,356/s tput_out_srv=50/s
+2026-11-18 07:02:31.875 - records_manager - INFO - [realtime 07:31 profiling]
+2026-11-18 07:02:31.875 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=7,716/s  tput_out=53/s  done=54 ok=54 err=0
+2026-11-18 07:02:31.875 - records_manager - INFO -   ttft    p50=1,225ms  p75=2,755ms  p95= 3,918ms  p99=  4,505ms
+2026-11-18 07:02:31.875 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:02:31.875 - records_manager - INFO -   e2e     p50=6,994ms  p75=9,876ms  p95=62,582ms  p99=190,885ms
+2026-11-18 07:02:31.875 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:02:31.875 - records_manager - INFO -   isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens)
+2026-11-18 07:02:31.875 - records_manager - INFO -   osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens)
+2026-11-18 07:02:31.875 - records_manager - INFO -   tot     in=3,101,355  out=21,230
+2026-11-18 07:02:31.875 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:02:31.875 - records_manager - INFO -   srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=17.9% queue=1r/0w tput_in_srv=6,866/s tput_out_srv=47/s
+2026-11-18 07:03:01.889 - records_manager - INFO - [realtime 08:01 profiling]
+2026-11-18 07:03:01.889 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=7,716/s  tput_out=53/s  done=54 ok=54 err=0
+2026-11-18 07:03:01.889 - records_manager - INFO -   ttft    p50=1,225ms  p75=2,755ms  p95= 3,918ms  p99=  4,505ms
+2026-11-18 07:03:01.890 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:03:01.890 - records_manager - INFO -   e2e     p50=6,994ms  p75=9,876ms  p95=62,582ms  p99=190,885ms
+2026-11-18 07:03:01.890 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:03:01.890 - records_manager - INFO -   isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens)
+2026-11-18 07:03:01.890 - records_manager - INFO -   osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens)
+2026-11-18 07:03:01.890 - records_manager - INFO -   tot     in=3,101,355  out=21,230
+2026-11-18 07:03:01.890 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:03:01.890 - records_manager - INFO -   srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=20.7% queue=1r/0w tput_in_srv=6,889/s tput_out_srv=45/s
+2026-11-18 07:03:31.900 - records_manager - INFO - [realtime 08:31 profiling]
+2026-11-18 07:03:31.900 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=7,716/s  tput_out=53/s  done=54 ok=54 err=0
+2026-11-18 07:03:31.900 - records_manager - INFO -   ttft    p50=1,225ms  p75=2,755ms  p95= 3,918ms  p99=  4,505ms
+2026-11-18 07:03:31.900 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:03:31.900 - records_manager - INFO -   e2e     p50=6,994ms  p75=9,876ms  p95=62,582ms  p99=190,885ms
+2026-11-18 07:03:31.900 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:03:31.900 - records_manager - INFO -   isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens)
+2026-11-18 07:03:31.900 - records_manager - INFO -   osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens)
+2026-11-18 07:03:31.900 - records_manager - INFO -   tot     in=3,101,355  out=21,230
+2026-11-18 07:03:31.900 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:03:31.900 - records_manager - INFO -   srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=20.8% queue=1r/0w tput_in_srv=6,485/s tput_out_srv=44/s
+2026-11-18 07:04:01.911 - records_manager - INFO - [realtime 09:01 profiling]
+2026-11-18 07:04:01.913 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=7,716/s  tput_out=53/s  done=54 ok=54 err=0
+2026-11-18 07:04:01.913 - records_manager - INFO -   ttft    p50=1,225ms  p75=2,755ms  p95= 3,918ms  p99=  4,505ms
+2026-11-18 07:04:01.913 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:04:01.913 - records_manager - INFO -   e2e     p50=6,994ms  p75=9,876ms  p95=62,582ms  p99=190,885ms
+2026-11-18 07:04:01.913 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:04:01.913 - records_manager - INFO -   isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens)
+2026-11-18 07:04:01.913 - records_manager - INFO -   osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens)
+2026-11-18 07:04:01.914 - records_manager - INFO -   tot     in=3,101,355  out=21,230
+2026-11-18 07:04:01.914 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:04:01.914 - records_manager - INFO -   srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=20.9% queue=1r/0w tput_in_srv=6,126/s tput_out_srv=44/s
+2026-11-18 07:04:31.925 - records_manager - INFO - [realtime 09:31 profiling]
+2026-11-18 07:04:31.925 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=7,716/s  tput_out=53/s  done=54 ok=54 err=0
+2026-11-18 07:04:31.925 - records_manager - INFO -   ttft    p50=1,225ms  p75=2,755ms  p95= 3,918ms  p99=  4,505ms
+2026-11-18 07:04:31.925 - records_manager - INFO -   itl     p50=   37ms  p75=   42ms  p95=    57ms  p99=     65ms
+2026-11-18 07:04:31.925 - records_manager - INFO -   e2e     p50=6,994ms  p75=9,876ms  p95=62,582ms  p99=190,885ms
+2026-11-18 07:04:31.925 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=      33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:04:31.925 - records_manager - INFO -   isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens)
+2026-11-18 07:04:31.925 - records_manager - INFO -   osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens)
+2026-11-18 07:04:31.925 - records_manager - INFO -   tot     in=3,101,355  out=21,230
+2026-11-18 07:04:31.925 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:04:31.926 - records_manager - INFO -   srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=20.9% queue=1r/0w tput_in_srv=5,804/s tput_out_srv=43/s
+2026-11-18 07:05:01.939 - records_manager - INFO - [realtime 10:01 profiling]
+2026-11-18 07:05:01.939 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=5,695/s  tput_out=43/s  done=55 ok=55 err=0
+2026-11-18 07:05:01.939 - records_manager - INFO -   ttft    p50=1,268ms  p75=2,884ms  p95=  3,960ms  p99= 32,221ms
+2026-11-18 07:05:01.939 - records_manager - INFO -   itl     p50=   37ms  p75=   41ms  p95=     57ms  p99=     65ms
+2026-11-18 07:05:01.939 - records_manager - INFO -   e2e     p50=7,098ms  p75=9,979ms  p95=134,620ms  p99=206,161ms
+2026-11-18 07:05:01.939 - records_manager - INFO -   intvty  p50=     27  p75=     30  p95=       33  p99=       36  (1/tpot tok/s)
+2026-11-18 07:05:01.939 - records_manager - INFO -   isl     p50= 51,566  p75= 69,362  p90=   91,757  p99=  161,644  (tokens)
+2026-11-18 07:05:01.939 - records_manager - INFO -   osl     p50=    130  p75=    222  p90=      421  p99=    4,566  (tokens)
+2026-11-18 07:05:01.939 - records_manager - INFO -   tot     in=3,318,921  out=25,066
+2026-11-18 07:05:01.939 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.4%
+2026-11-18 07:05:01.939 - records_manager - INFO -   srv    prefix_cache_hit=87.6% unique_in_srv=440,561 kv_usage=20.9% queue=1r/0w tput_in_srv=5,880/s tput_out_srv=42/s
+2026-11-18 07:05:31.949 - records_manager - INFO - [realtime 10:31 profiling]
+2026-11-18 07:05:31.949 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=5,826/s  tput_out=42/s  done=56 ok=56 err=0
+2026-11-18 07:05:31.949 - records_manager - INFO -   ttft    p50=1,283ms  p75= 2,835ms  p95=  3,959ms  p99= 31,631ms
+2026-11-18 07:05:31.949 - records_manager - INFO -   itl     p50=   37ms  p75=    41ms  p95=     57ms  p99=     65ms
+2026-11-18 07:05:31.949 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,097ms  p95=133,460ms  p99=205,608ms
+2026-11-18 07:05:31.949 - records_manager - INFO -   intvty  p50=     27  p75=      30  p95=       34  p99=       36  (1/tpot tok/s)
+2026-11-18 07:05:31.949 - records_manager - INFO -   isl     p50= 51,817  p75=  70,203  p90=   95,144  p99=  218,550  (tokens)
+2026-11-18 07:05:31.949 - records_manager - INFO -   osl     p50=    130  p75=     243  p90=      438  p99=    4,550  (tokens)
+2026-11-18 07:05:31.949 - records_manager - INFO -   tot     in=3,538,673  out=25,481
+2026-11-18 07:05:31.950 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:05:31.950 - records_manager - INFO -   srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.2% queue=1r/0w tput_in_srv=5,953/s tput_out_srv=41/s
+2026-11-18 07:06:01.959 - records_manager - INFO - [realtime 11:01 profiling]
+2026-11-18 07:06:01.960 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=5,826/s  tput_out=42/s  done=56 ok=56 err=0
+2026-11-18 07:06:01.960 - records_manager - INFO -   ttft    p50=1,283ms  p75= 2,835ms  p95=  3,959ms  p99= 31,631ms
+2026-11-18 07:06:01.960 - records_manager - INFO -   itl     p50=   37ms  p75=    41ms  p95=     57ms  p99=     65ms
+2026-11-18 07:06:01.960 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,097ms  p95=133,460ms  p99=205,608ms
+2026-11-18 07:06:01.960 - records_manager - INFO -   intvty  p50=     27  p75=      30  p95=       34  p99=       36  (1/tpot tok/s)
+2026-11-18 07:06:01.960 - records_manager - INFO -   isl     p50= 51,817  p75=  70,203  p90=   95,144  p99=  218,550  (tokens)
+2026-11-18 07:06:01.960 - records_manager - INFO -   osl     p50=    130  p75=     243  p90=      438  p99=    4,550  (tokens)
+2026-11-18 07:06:01.960 - records_manager - INFO -   tot     in=3,538,673  out=25,481
+2026-11-18 07:06:01.960 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:06:01.960 - records_manager - INFO -   srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.4% queue=1r/0w tput_in_srv=5,683/s tput_out_srv=41/s
+2026-11-18 07:06:31.974 - records_manager - INFO - [realtime 11:31 profiling]
+2026-11-18 07:06:31.974 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=5,826/s  tput_out=42/s  done=56 ok=56 err=0
+2026-11-18 07:06:31.974 - records_manager - INFO -   ttft    p50=1,283ms  p75= 2,835ms  p95=  3,959ms  p99= 31,631ms
+2026-11-18 07:06:31.974 - records_manager - INFO -   itl     p50=   37ms  p75=    41ms  p95=     57ms  p99=     65ms
+2026-11-18 07:06:31.974 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,097ms  p95=133,460ms  p99=205,608ms
+2026-11-18 07:06:31.974 - records_manager - INFO -   intvty  p50=     27  p75=      30  p95=       34  p99=       36  (1/tpot tok/s)
+2026-11-18 07:06:31.974 - records_manager - INFO -   isl     p50= 51,817  p75=  70,203  p90=   95,144  p99=  218,550  (tokens)
+2026-11-18 07:06:31.974 - records_manager - INFO -   osl     p50=    130  p75=     243  p90=      438  p99=    4,550  (tokens)
+2026-11-18 07:06:31.974 - records_manager - INFO -   tot     in=3,538,673  out=25,481
+2026-11-18 07:06:31.975 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:06:31.975 - records_manager - INFO -   srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.4% queue=1r/0w tput_in_srv=5,437/s tput_out_srv=41/s
+2026-11-18 07:07:01.988 - records_manager - INFO - [realtime 12:01 profiling]
+2026-11-18 07:07:01.988 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=5,826/s  tput_out=42/s  done=56 ok=56 err=0
+2026-11-18 07:07:01.988 - records_manager - INFO -   ttft    p50=1,283ms  p75= 2,835ms  p95=  3,959ms  p99= 31,631ms
+2026-11-18 07:07:01.988 - records_manager - INFO -   itl     p50=   37ms  p75=    41ms  p95=     57ms  p99=     65ms
+2026-11-18 07:07:01.988 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,097ms  p95=133,460ms  p99=205,608ms
+2026-11-18 07:07:01.988 - records_manager - INFO -   intvty  p50=     27  p75=      30  p95=       34  p99=       36  (1/tpot tok/s)
+2026-11-18 07:07:01.988 - records_manager - INFO -   isl     p50= 51,817  p75=  70,203  p90=   95,144  p99=  218,550  (tokens)
+2026-11-18 07:07:01.988 - records_manager - INFO -   osl     p50=    130  p75=     243  p90=      438  p99=    4,550  (tokens)
+2026-11-18 07:07:01.988 - records_manager - INFO -   tot     in=3,538,673  out=25,481
+2026-11-18 07:07:01.988 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:07:01.988 - records_manager - INFO -   srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.5% queue=1r/0w tput_in_srv=5,211/s tput_out_srv=40/s
+2026-11-18 07:07:32.001 - records_manager - INFO - [realtime 12:31 profiling]
+2026-11-18 07:07:32.001 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=5,826/s  tput_out=42/s  done=56 ok=56 err=0
+2026-11-18 07:07:32.001 - records_manager - INFO -   ttft    p50=1,283ms  p75= 2,835ms  p95=  3,959ms  p99= 31,631ms
+2026-11-18 07:07:32.001 - records_manager - INFO -   itl     p50=   37ms  p75=    41ms  p95=     57ms  p99=     65ms
+2026-11-18 07:07:32.001 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,097ms  p95=133,460ms  p99=205,608ms
+2026-11-18 07:07:32.001 - records_manager - INFO -   intvty  p50=     27  p75=      30  p95=       34  p99=       36  (1/tpot tok/s)
+2026-11-18 07:07:32.001 - records_manager - INFO -   isl     p50= 51,817  p75=  70,203  p90=   95,144  p99=  218,550  (tokens)
+2026-11-18 07:07:32.001 - records_manager - INFO -   osl     p50=    130  p75=     243  p90=      438  p99=    4,550  (tokens)
+2026-11-18 07:07:32.001 - records_manager - INFO -   tot     in=3,538,673  out=25,481
+2026-11-18 07:07:32.007 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:07:32.007 - records_manager - INFO -   srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.5% queue=1r/0w tput_in_srv=5,003/s tput_out_srv=40/s
+2026-11-18 07:08:02.018 - records_manager - INFO - [realtime 13:01 profiling]
+2026-11-18 07:08:02.019 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=5,826/s  tput_out=42/s  done=56 ok=56 err=0
+2026-11-18 07:08:02.019 - records_manager - INFO -   ttft    p50=1,283ms  p75= 2,835ms  p95=  3,959ms  p99= 31,631ms
+2026-11-18 07:08:02.019 - records_manager - INFO -   itl     p50=   37ms  p75=    41ms  p95=     57ms  p99=     65ms
+2026-11-18 07:08:02.019 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,097ms  p95=133,460ms  p99=205,608ms
+2026-11-18 07:08:02.019 - records_manager - INFO -   intvty  p50=     27  p75=      30  p95=       34  p99=       36  (1/tpot tok/s)
+2026-11-18 07:08:02.019 - records_manager - INFO -   isl     p50= 51,817  p75=  70,203  p90=   95,144  p99=  218,550  (tokens)
+2026-11-18 07:08:02.019 - records_manager - INFO -   osl     p50=    130  p75=     243  p90=      438  p99=    4,550  (tokens)
+2026-11-18 07:08:02.019 - records_manager - INFO -   tot     in=3,538,673  out=25,481
+2026-11-18 07:08:02.019 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:08:02.019 - records_manager - INFO -   srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.7% queue=1r/0w tput_in_srv=4,811/s tput_out_srv=40/s
+2026-11-18 07:08:32.033 - records_manager - INFO - [realtime 13:31 profiling]
+2026-11-18 07:08:32.033 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=5,826/s  tput_out=42/s  done=56 ok=56 err=0
+2026-11-18 07:08:32.033 - records_manager - INFO -   ttft    p50=1,283ms  p75= 2,835ms  p95=  3,959ms  p99= 31,631ms
+2026-11-18 07:08:32.033 - records_manager - INFO -   itl     p50=   37ms  p75=    41ms  p95=     57ms  p99=     65ms
+2026-11-18 07:08:32.033 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,097ms  p95=133,460ms  p99=205,608ms
+2026-11-18 07:08:32.033 - records_manager - INFO -   intvty  p50=     27  p75=      30  p95=       34  p99=       36  (1/tpot tok/s)
+2026-11-18 07:08:32.033 - records_manager - INFO -   isl     p50= 51,817  p75=  70,203  p90=   95,144  p99=  218,550  (tokens)
+2026-11-18 07:08:32.033 - records_manager - INFO -   osl     p50=    130  p75=     243  p90=      438  p99=    4,550  (tokens)
+2026-11-18 07:08:32.033 - records_manager - INFO -   tot     in=3,538,673  out=25,481
+2026-11-18 07:08:32.034 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:08:32.034 - records_manager - INFO -   srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.8% queue=1r/0w tput_in_srv=4,633/s tput_out_srv=40/s
+2026-11-18 07:09:02.044 - records_manager - INFO - [realtime 14:02 profiling]
+2026-11-18 07:09:02.044 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=5,826/s  tput_out=42/s  done=56 ok=56 err=0
+2026-11-18 07:09:02.044 - records_manager - INFO -   ttft    p50=1,283ms  p75= 2,835ms  p95=  3,959ms  p99= 31,631ms
+2026-11-18 07:09:02.044 - records_manager - INFO -   itl     p50=   37ms  p75=    41ms  p95=     57ms  p99=     65ms
+2026-11-18 07:09:02.044 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,097ms  p95=133,460ms  p99=205,608ms
+2026-11-18 07:09:02.044 - records_manager - INFO -   intvty  p50=     27  p75=      30  p95=       34  p99=       36  (1/tpot tok/s)
+2026-11-18 07:09:02.044 - records_manager - INFO -   isl     p50= 51,817  p75=  70,203  p90=   95,144  p99=  218,550  (tokens)
+2026-11-18 07:09:02.044 - records_manager - INFO -   osl     p50=    130  p75=     243  p90=      438  p99=    4,550  (tokens)
+2026-11-18 07:09:02.044 - records_manager - INFO -   tot     in=3,538,673  out=25,481
+2026-11-18 07:09:02.044 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.6%
+2026-11-18 07:09:02.044 - records_manager - INFO -   srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.8% queue=1r/0w tput_in_srv=4,468/s tput_out_srv=39/s
+2026-11-18 07:09:32.058 - records_manager - INFO - [realtime 14:32 profiling]
+2026-11-18 07:09:32.058 - records_manager - INFO -   rps=0.1 (avg 0.1)  tput_in=4,609/s  tput_out=39/s  done=58 ok=58 err=0
+2026-11-18 07:09:32.058 - records_manager - INFO -   ttft    p50=1,329ms  p75= 2,933ms  p95=  4,053ms  p99= 30,453ms
+2026-11-18 07:09:32.058 - records_manager - INFO -   itl     p50=   36ms  p75=    40ms  p95=     57ms  p99=     65ms
+2026-11-18 07:09:32.058 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,307ms  p95=155,349ms  p99=240,891ms
+2026-11-18 07:09:32.058 - records_manager - INFO -   intvty  p50=     27  p75=      31  p95=       34  p99=       39  (1/tpot tok/s)
+2026-11-18 07:09:32.058 - records_manager - INFO -   isl     p50= 52,336  p75=  73,298  p90=  103,433  p99=  225,403  (tokens)
+2026-11-18 07:09:32.058 - records_manager - INFO -   osl     p50=    130  p75=     256  p90=      464  p99=    6,599  (tokens)
+2026-11-18 07:09:32.059 - records_manager - INFO -   tot     in=3,990,376  out=33,672
+2026-11-18 07:09:32.059 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.9%
+2026-11-18 07:09:32.059 - records_manager - INFO -   srv    prefix_cache_hit=88.7% unique_in_srv=451,432 kv_usage=0.0% queue=0r/0w tput_in_srv=4,576/s tput_out_srv=39/s
+2026-11-18 07:10:00.037 - PhaseRunner - INFO - Timeout of 899.99957547s elapsed for event 'profiling phase sending'
+2026-11-18 07:10:00.039 - PhaseRunner - NOTICE - Phase profiling (profiling) sending complete | sent=59, completed=58, in_flight=1 | sessions: sent=1, completed=0 | timeout_triggered=True
+2026-11-18 07:10:00.040 - PhaseRunner - INFO - Waiting for event 'profiling phase credits returned' with timeout of 29.99589615000002s
+2026-11-18 07:10:00.041 - records_manager - INFO - Sent 59 requests. Waiting for all to complete...
+2026-11-18 07:10:02.071 - records_manager - INFO - [realtime 15:02 profiling]
+2026-11-18 07:10:02.071 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=4,609/s  tput_out=39/s  done=58 ok=58 err=0
+2026-11-18 07:10:02.071 - records_manager - INFO -   ttft    p50=1,329ms  p75= 2,933ms  p95=  4,053ms  p99= 30,453ms
+2026-11-18 07:10:02.071 - records_manager - INFO -   itl     p50=   36ms  p75=    40ms  p95=     57ms  p99=     65ms
+2026-11-18 07:10:02.071 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,307ms  p95=155,349ms  p99=240,891ms
+2026-11-18 07:10:02.071 - records_manager - INFO -   intvty  p50=     27  p75=      31  p95=       34  p99=       39  (1/tpot tok/s)
+2026-11-18 07:10:02.071 - records_manager - INFO -   isl     p50= 52,336  p75=  73,298  p90=  103,433  p99=  225,403  (tokens)
+2026-11-18 07:10:02.071 - records_manager - INFO -   osl     p50=    130  p75=     256  p90=      464  p99=    6,599  (tokens)
+2026-11-18 07:10:02.071 - records_manager - INFO -   tot     in=3,990,376  out=33,672
+2026-11-18 07:10:02.072 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.9%
+2026-11-18 07:10:02.072 - records_manager - INFO -   srv    prefix_cache_hit=89.3% unique_in_srv=451,894 kv_usage=21.8% queue=1r/0w tput_in_srv=4,680/s tput_out_srv=38/s
+2026-11-18 07:10:30.036 - PhaseRunner - INFO - Timeout of 29.99589615000002s elapsed for event 'profiling phase credits returned'
+2026-11-18 07:10:30.036 - PhaseRunner - WARNING - Phase profiling timed out, cancelling all credits. Stats: sent=59, completed=58, cancelled=0, in_flight=1
+2026-11-18 07:10:30.037 - StickyCreditRouter_5a21dcbd - INFO - Sent cancellation requests for 1 in-flight credits across 1 workers
+2026-11-18 07:10:30.037 - PhaseRunner - INFO - Waiting for all cancelled credits to be returned for phase profiling. Need 1 more credits.
+2026-11-18 07:10:30.040 - PhaseRunner - INFO - All cancelled credits returned for phase profiling
+2026-11-18 07:10:30.041 - PhaseRunner - NOTICE - Phase profiling (profiling) complete | completed=58, cancelled=1, errors=0 | sessions: completed=0, cancelled=0 | elapsed=930.00s | grace_period_timeout=True
+2026-11-18 07:10:30.041 - AgenticReplayTiming - INFO - Global system-idle cap summary: limit=10s, jumps=3, skipped=1231.429s
+2026-11-18 07:10:30.041 - aiperf.timing.branch_orchestrator - INFO - BranchOrchestrator stats: spawned=3 completed=3 errored=0 suspended=1 resumed=1 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0
+2026-11-18 07:10:30.042 - PhaseRunner - INFO - Session-tree slots for phase profiling: peak_open=1 (target concurrency 1); released 1 still-open at teardown; late_events=0
+2026-11-18 07:10:30.042 - PhaseOrchestrator_b1cfffa3 - NOTICE - All credits completed
+2026-11-18 07:10:30.042 - records_manager - INFO - Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1794984900036154660, sent_end_ns=1794985800039319120, requests_end_ns=1794985830040618670, baseline_start_ns=1794984900036128890, baseline_end_ns=1794985830040636110, total_expected_requests=None, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=58, final_requests_cancelled=1, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=True, grace_period_timeout_triggered=True, was_cancelled=False, records_end_ns=None, success_records=58, error_records=0)
+2026-11-18 07:10:30.043 - records_manager - NOTICE - All requests have completed, please wait for the results to be processed (currently 58 of 58 records processed)...
+2026-11-18 07:10:30.043 - records_manager - INFO - Processed 58 valid requests and 0 errors (58 total).
+2026-11-18 07:10:30.043 - records_manager - INFO - Received all records, processing now...
+2026-11-18 07:10:30.045 - records_manager - INFO - All credits complete, please wait for the results to be processed...
+2026-11-18 07:10:30.044 - system_controller - INFO - Received credits complete from 'timing_manager'
+2026-11-18 07:10:30.046 - records_manager - INFO - Waiting 2.0s for server metrics flush period...
+2026-11-18 07:10:30.046 - server_metrics_manager - INFO - Server Metrics: Profiling complete, capturing final metrics...
+2026-11-18 07:10:32.040 - records_manager - INFO - Processing records results...
+2026-11-18 07:10:32.583 - records_manager - INFO - [realtime 15:30 profiling]
+2026-11-18 07:10:32.583 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=4,609/s  tput_out=39/s  done=58 ok=58 err=0
+2026-11-18 07:10:32.583 - records_manager - INFO -   ttft    p50=1,329ms  p75= 2,933ms  p95=  4,053ms  p99= 30,453ms
+2026-11-18 07:10:32.583 - records_manager - INFO -   itl     p50=   36ms  p75=    40ms  p95=     57ms  p99=     65ms
+2026-11-18 07:10:32.583 - records_manager - INFO -   e2e     p50=7,142ms  p75=10,307ms  p95=155,349ms  p99=240,891ms
+2026-11-18 07:10:32.583 - records_manager - INFO -   intvty  p50=     27  p75=      31  p95=       34  p99=       39  (1/tpot tok/s)
+2026-11-18 07:10:32.583 - records_manager - INFO -   isl     p50= 52,336  p75=  73,298  p90=  103,433  p99=  225,403  (tokens)
+2026-11-18 07:10:32.583 - records_manager - INFO -   osl     p50=    130  p75=     256  p90=      464  p99=    6,599  (tokens)
+2026-11-18 07:10:32.583 - records_manager - INFO -   tot     in=3,990,376  out=33,672
+2026-11-18 07:10:32.583 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=94.9%
+2026-11-18 07:10:32.583 - records_manager - INFO -   srv    prefix_cache_hit=89.3% unique_in_srv=451,894 kv_usage=0.0% queue=0r/0w tput_in_srv=4,537/s tput_out_srv=38/s
+2026-11-18 07:10:32.586 - records_manager - INFO - Profiling metric coverage passed for 'profiling': TTFT=96.1%, inter-token latency=96.2% (required=95.0%).
+2026-11-18 07:10:32.846 - system_controller - INFO - Waiting for result domains: server_metrics
+2026-11-18 07:10:38.050 - records_manager - INFO - _finalize_and_process_results completed
+2026-11-18 07:10:39.343 - system_controller - INFO - All results received, initiating shutdown
+2026-11-18 07:10:39.955 - ExporterManager - INFO - Exporting all records
+2026-11-18 07:10:41.399 - ExporterManager - INFO - Exporting console data

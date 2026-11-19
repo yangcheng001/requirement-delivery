@@ -1,0 +1,526 @@
+AISBench AgentX run_id=agentx_256k_batchsize_1
+12:23:31.436 INFO     Starting AIPerf System (_single_run.py:64)
+12:23:31.437 INFO     Scenario 'agentx': setting profiling-phase timing_mode=agentic_replay. (validator.py:226)
+12:23:31.437 INFO     Scenario 'agentx': injecting extra_inputs.ignore_eos=true (was absent). (validator.py:285)
+12:23:31.438 INFO     Scenario 'agentx': auto-set --cache-bust=first_turn_prefix (was at default none). (validator.py:538)
+12:23:31.438 INFO     Scenario 'agentx': auto-set --system-idle-gap-cap-seconds=10.0 (was unset). (validator.py:779)
+12:23:31.438 WARNING  Scenario violation (override active): --hf-weka-dataset: got '/home/yangcheng/hf_cache/cc-traces-weka-062126-256K', required 'semianalysisai/cc-traces-weka-062126' (scenario 'agentx' only allows --public-dataset weka_hf with hf_weka_dataset=semianalysisai/cc-traces-weka-062126) (validator.py:113)
+12:23:31.562 INFO     GPU telemetry disabled via --no-gpu-telemetry (system_controller.py:269)
+12:23:31.585 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller.py:413)
+12:23:31.609 INFO     Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8000/metrics'] (manager.py:97)
+12:23:31.682 INFO     Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable) (otel_metrics_results_processor.py:127)
+12:23:31.684 INFO     Record metrics export enabled: /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8/20261118_122318/performances/agentx_256k_batchsize_1/agentx_raw/profile_export.jsonl (record_export_jsonl_writer.py:62)
+12:23:31.701 INFO     Registered Record Processor (id: 'record_processor_adcea223') (system_controller.py:413)
+12:23:31.702 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller.py:413)
+12:23:31.716 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller.py:413)
+12:23:31.726 INFO     Registered Records Manager (id: 'records_manager') (system_controller.py:413)
+12:23:31.846 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller.py:413)
+12:23:31.902 INFO     Registered Worker (id: 'worker_dbc9668e') (system_controller.py:413)
+12:23:32.072 INFO     AIPerf System is CONFIGURING (system_controller.py:294)
+12:23:32.073 INFO     Configuring all services to start profiling (system_controller.py:307)
+12:23:32.075 INFO     Tokenization is disabled for this endpoint, skipping tokenizer configuration (inference_result_parser.py:110)
+12:23:32.075 INFO     Waiting for dataset to be configured before configuring timing (manager.py:124)
+12:23:32.081 INFO     Memory-mapped dataset cache HIT (key=781474b8ec1d3b6c39f9ce38807d9526); skipping tokenizer + composer. (dataset_manager.py:206)
+12:23:32.082 INFO     Restored mmap cache file dataset.dat via hardlink in 0.000s (0.02 GiB) (mmap_cache.py:514)
+12:23:32.082 INFO     Restored mmap cache file index.dat via hardlink in 0.000s (0.00 GiB) (mmap_cache.py:514)
+12:23:32.083 INFO     Restored mmap cache files in 0.001s via dataset=hardlink index=hardlink (dataset=0.02 GiB, index=0.00 GiB) (mmap_cache.py:558)
+12:23:32.088 INFO     sampling strategy: sequential, unique conversations: 19, unique turn count: 255 (dataset_manager.py:920)
+12:23:32.101 INFO     TrajectorySource: built 1 trajectories from 4 traces (trajectory_source.py:413)
+12:23:32.101 INFO       range cfg=[0.25, 0.75]  observed sample pct: min= 53% median= 53% max= 53% (trajectory_source.py:418)
+12:23:32.101 INFO         lane=00  sample_time= 53%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+12:23:32.102 INFO     Initialized 2 phase(s): ['Warmup', 'Profiling'] (phase_orchestrator.py:235)
+12:23:32.103 INFO     Server Metrics: Capturing baseline metrics... (manager.py:191)
+12:23:32.149 INFO     Skipping unsupported summary metric: http_request_size_bytes (data_collector.py:308)
+12:23:32.149 INFO     Skipping unsupported summary metric: http_response_size_bytes (data_collector.py:308)
+12:23:32.151 INFO     Server metrics enabled - 1/1 endpoint(s) reachable. (system_controller.py:592)
+12:23:32.151 INFO     Waiting for result domains: profile, server_metrics (system_controller.py:869)
+12:23:32.313 INFO     Dataset client initialized and freed 0 conversations from memory (dataset_manager.py:345)
+12:23:32.314 INFO     All services configured in 0.24 seconds (system_controller.py:318)
+12:23:32.314 INFO     AIPerf System is CONFIGURED (system_controller.py:296)
+12:23:32.315 INFO     Server Metrics: Started 1 collector(s) successfully (manager.py:281)
+12:23:32.316 INFO     All services started profiling successfully (system_controller.py:340)
+12:23:32.316 INFO     AIPerf System is PROFILING (system_controller.py:298)
+12:23:32.319 NOTICE   Phase warmup (warmup) started | target: 11 requests (runner.py:600)
+12:23:32.319 INFO     WARMUP execute: dispatching 1 trajectory credits (agentic_replay.py:655)
+12:23:32.320 INFO     WARMUP count budget: 10 additional requests per lane after 1 mandatory snapshot primers (agentic_replay.py:714)
+12:23:32.320 INFO     WARMUP spread: 0.0s ramp aligning 1 request(s) on t* (earliest fires at 0, last at 0.0s) (agentic_replay.py:753)
+12:23:32.320 INFO     Credit phase start: warmup (records_manager.py:1171)
+12:24:02.331 INFO     Phase warmup progress | returned=0/11 | sent=1 | in_flight=1 | errors=0 | elapsed=30.0s (runner.py:1300)
+12:24:22.474 INFO     Replay interval barriers active: 255 requests, 20 gated turns, join-widths={1: 19, 2: 1} (replay_dependencies.py:231)
+12:24:22.475 INFO     WARMUP cache pressure: replaying live trajectories until each lane reaches 10 additional requests with zero idle delay and max_tokens=1 (agentic_replay.py:804)
+12:24:32.338 INFO     Phase warmup progress | returned=4/11 | sent=7 | in_flight=3 | errors=0 | elapsed=60.0s (runner.py:1300)
+12:24:36.235 INFO     WARMUP cache pressure request budget reached: 10 additional requests on each of 1 lanes; draining requests (agentic_replay.py:495)
+12:24:36.235 NOTICE   Phase warmup (warmup) sending complete | sent=11, completed=8, in_flight=3 | sessions: sent=1, completed=0 (runner.py:1047)
+12:24:37.337 INFO     All accelerated-warmup wire requests returned; preserving paused DAG work for profiling handoff. (runner.py:996)
+12:24:37.338 NOTICE   Phase warmup (warmup) complete | completed=11, cancelled=0, errors=0 | sessions: completed=0, cancelled=0 | elapsed=65.02s (runner.py:1170)
+12:24:37.338 INFO     Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s (agentic_replay.py:957)
+12:24:37.338 INFO     WARMUP cache pressure handoff: persisted 4 live streams (agentic_replay.py:973)
+12:24:37.339 INFO     BranchOrchestrator stats: spawned=3 completed=0 errored=0 suspended=1 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0 (branch_orchestrator.py:1876)
+12:24:37.339 INFO     Session-tree slots for phase warmup: peak_open=1 (target concurrency 1); released 1 still-open at teardown; late_events=0 (runner.py:556)
+12:24:37.339 INFO     Server Metrics: Warmup complete, capturing final warmup metrics... (manager.py:304)
+12:24:37.340 INFO     Replay interval barriers active: 255 requests, 20 gated turns, join-widths={1: 19, 2: 1} (replay_dependencies.py:231)
+12:24:37.340 INFO     PROFILING setup: 1 trajectory lanes; recycle draws roots from the dataset sampler (agentic_replay.py:430)
+12:24:37.340 INFO     PROFILING: 0 rootless + 1 gated-parent lanes of 1 dispatch no root credit at start and hold a lane credit instead (so they still count toward concurrency); rootless lanes recycle into a fresh root once their background subagents drain (agentic_replay.py:436)
+12:24:37.341 NOTICE   Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 900.0s duration (runner.py:600)
+12:24:37.341 INFO     Waiting for event 'profiling phase sending' with timeout of 899.99955966s (runner.py:1236)
+12:24:37.341 INFO     PROFILING execute: resuming 1 trajectory sessions (spread; first-request spread 0.0s) (agentic_replay.py:1329)
+12:24:37.341 INFO     Credit phase start: profiling (records_manager.py:1171)
+12:25:01.748 INFO     [realtime 00:24 profiling] (records_manager.py:1521)
+12:25:01.748 INFO       rps=0.3 (avg 0.3)  tput_in=9,428/s  tput_out=35/s  done=6 ok=6 err=0 (records_manager.py:1521)
+12:25:01.749 INFO       ttft    p50=  554ms  p75=  568ms  p95=  829ms  p99=  898ms (records_manager.py:1521)
+12:25:01.749 INFO       itl     p50=   29ms  p75=   30ms  p95=   54ms  p99=   61ms (records_manager.py:1521)
+12:25:01.749 INFO       e2e     p50=3,755ms  p75=5,778ms  p95=8,148ms  p99=8,609ms (records_manager.py:1521)
+12:25:01.749 INFO       intvty  p50=     35  p75=     36  p95=     39  p99=     39  (1/tpot tok/s) (records_manager.py:1521)
+12:25:01.749 INFO       isl     p50= 36,535  p75= 36,674  p90= 36,940  p99= 37,148  (tokens) (records_manager.py:1521)
+12:25:01.749 INFO       osl     p50=    110  p75=    120  p90=    201  p99=    273  (tokens) (records_manager.py:1521)
+12:25:01.749 INFO       tot     in=219,678  out=817 (records_manager.py:1521)
+12:25:01.749 INFO       trace  theoretical_prefix_cache_hit=96.3% (records_manager.py:1521)
+12:25:01.749 INFO       srv    prefix_cache_hit=93.7% unique_in_srv=21,525 kv_usage=7.1% queue=3r/0w tput_in_srv=12,544/s tput_out_srv=51/s (records_manager.py:1521)
+12:25:31.764 INFO     [realtime 00:54 profiling] (records_manager.py:1521)
+12:25:31.765 INFO       rps=0.3 (avg 0.3)  tput_in=10,843/s  tput_out=45/s  done=14 ok=14 err=0 (records_manager.py:1521)
+12:25:31.765 INFO       ttft    p50=  573ms  p75=  925ms  p95= 3,242ms  p99= 3,449ms (records_manager.py:1521)
+12:25:31.765 INFO       itl     p50=   31ms  p75=   46ms  p95=    58ms  p99=    61ms (records_manager.py:1521)
+12:25:31.765 INFO       e2e     p50=6,594ms  p75=7,836ms  p95=15,098ms  p99=20,221ms (records_manager.py:1521)
+12:25:31.765 INFO       intvty  p50=     32  p75=     35  p95=      38  p99=      39  (1/tpot tok/s) (records_manager.py:1521)
+12:25:31.765 INFO       isl     p50= 37,510  p75= 39,558  p90=  50,056  p99=  57,214  (tokens) (records_manager.py:1521)
+12:25:31.765 INFO       osl     p50=    112  p75=    151  p90=     324  p99=     455  (tokens) (records_manager.py:1521)
+12:25:31.765 INFO       tot     in=568,158  out=2,343 (records_manager.py:1521)
+12:25:31.765 INFO       trace  theoretical_prefix_cache_hit=95.0% (records_manager.py:1521)
+12:25:31.765 INFO       srv    prefix_cache_hit=90.9% unique_in_srv=66,094 kv_usage=10.3% queue=3r/0w tput_in_srv=13,429/s tput_out_srv=53/s (records_manager.py:1521)
+12:26:01.775 INFO     [realtime 01:24 profiling] (records_manager.py:1521)
+12:26:01.775 INFO       rps=0.2 (avg 0.3)  tput_in=11,465/s  tput_out=50/s  done=21 ok=21 err=0 (records_manager.py:1521)
+12:26:01.775 INFO       ttft    p50=  619ms  p75=  963ms  p95= 3,103ms  p99= 3,421ms (records_manager.py:1521)
+12:26:01.776 INFO       itl     p50=   31ms  p75=   39ms  p95=    56ms  p99=    61ms (records_manager.py:1521)
+12:26:01.776 INFO       e2e     p50=6,603ms  p75=8,109ms  p95=19,102ms  p99=21,022ms (records_manager.py:1521)
+12:26:01.776 INFO       intvty  p50=     32  p75=     34  p95=      37  p99=      39  (1/tpot tok/s) (records_manager.py:1521)
+12:26:01.776 INFO       isl     p50= 39,849  p75= 46,884  p90=  52,604  p99=  57,065  (tokens) (records_manager.py:1521)
+12:26:01.776 INFO       osl     p50=    121  p75=    209  p90=     342  p99=     470  (tokens) (records_manager.py:1521)
+12:26:01.776 INFO       tot     in=889,717  out=3,843 (records_manager.py:1521)
+12:26:01.776 INFO       trace  theoretical_prefix_cache_hit=95.4% (records_manager.py:1521)
+12:26:01.776 INFO       srv    prefix_cache_hit=92.1% unique_in_srv=84,435 kv_usage=11.5% queue=3r/0w tput_in_srv=12,620/s tput_out_srv=61/s (records_manager.py:1521)
+12:26:31.786 INFO     [realtime 01:54 profiling] (records_manager.py:1521)
+12:26:31.787 INFO       rps=0.2 (avg 0.2)  tput_in=10,271/s  tput_out=44/s  done=26 ok=26 err=0 (records_manager.py:1521)
+12:26:31.787 INFO       ttft    p50=  712ms  p75=  973ms  p95= 3,142ms  p99= 3,414ms (records_manager.py:1521)
+12:26:31.787 INFO       itl     p50=   32ms  p75=   41ms  p95=    56ms  p99=    61ms (records_manager.py:1521)
+12:26:31.787 INFO       e2e     p50=6,628ms  p75=8,587ms  p95=17,932ms  p99=20,902ms (records_manager.py:1521)
+12:26:31.787 INFO       intvty  p50=     31  p75=     34  p95=      37  p99=      39  (1/tpot tok/s) (records_manager.py:1521)
+12:26:31.787 INFO       isl     p50= 41,034  p75= 50,282  p90=  55,540  p99=  71,028  (tokens) (records_manager.py:1521)
+12:26:31.787 INFO       osl     p50=    125  p75=    263  p90=     354  p99=     469  (tokens) (records_manager.py:1521)
+12:26:31.787 INFO       tot     in=1,155,313  out=4,938 (records_manager.py:1521)
+12:26:31.787 INFO       trace  theoretical_prefix_cache_hit=94.9% (records_manager.py:1521)
+12:26:31.787 INFO       srv    prefix_cache_hit=91.7% unique_in_srv=112,521 kv_usage=13.8% queue=3r/0w tput_in_srv=11,838/s tput_out_srv=60/s (records_manager.py:1521)
+12:27:01.796 INFO     [realtime 02:24 profiling] (records_manager.py:1521)
+12:27:01.796 INFO       rps=0.3 (avg 0.2)  tput_in=11,640/s  tput_out=44/s  done=34 ok=34 err=0 (records_manager.py:1521)
+12:27:01.796 INFO       ttft    p50=  922ms  p75=1,276ms  p95= 3,209ms  p99= 3,438ms (records_manager.py:1521)
+12:27:01.796 INFO       itl     p50=   31ms  p75=   37ms  p95=    56ms  p99=    60ms (records_manager.py:1521)
+12:27:01.796 INFO       e2e     p50=6,557ms  p75=8,587ms  p95=16,060ms  p99=20,710ms (records_manager.py:1521)
+12:27:01.796 INFO       intvty  p50=     32  p75=     34  p95=      36  p99=      38  (1/tpot tok/s) (records_manager.py:1521)
+12:27:01.796 INFO       isl     p50= 43,258  p75= 51,528  p90=  70,509  p99=  89,117  (tokens) (records_manager.py:1521)
+12:27:01.796 INFO       osl     p50=    138  p75=    229  p90=     346  p99=     468  (tokens) (records_manager.py:1521)
+12:27:01.796 INFO       tot     in=1,650,082  out=6,276 (records_manager.py:1521)
+12:27:01.796 INFO       trace  theoretical_prefix_cache_hit=95.1% (records_manager.py:1521)
+12:27:01.797 INFO       srv    prefix_cache_hit=92.8% unique_in_srv=127,450 kv_usage=9.0% queue=2r/0w tput_in_srv=12,247/s tput_out_srv=63/s (records_manager.py:1521)
+12:27:31.814 INFO     [realtime 02:54 profiling] (records_manager.py:1521)
+12:27:31.815 INFO       rps=0.2 (avg 0.2)  tput_in=12,114/s  tput_out=42/s  done=41 ok=41 err=0 (records_manager.py:1521)
+12:27:31.815 INFO       ttft    p50=  934ms  p75=1,301ms  p95= 3,154ms  p99= 3,425ms (records_manager.py:1521)
+12:27:31.815 INFO       itl     p50=   32ms  p75=   37ms  p95=    56ms  p99=    60ms (records_manager.py:1521)
+12:27:31.815 INFO       e2e     p50=6,488ms  p75=8,176ms  p95=14,422ms  p99=20,542ms (records_manager.py:1521)
+12:27:31.815 INFO       intvty  p50=     31  p75=     34  p95=      36  p99=      38  (1/tpot tok/s) (records_manager.py:1521)
+12:27:31.815 INFO       isl     p50= 46,884  p75= 52,999  p90=  84,126  p99=  91,757  (tokens) (records_manager.py:1521)
+12:27:31.816 INFO       osl     p50=    131  p75=    209  p90=     342  p99=     468  (tokens) (records_manager.py:1521)
+12:27:31.816 INFO       tot     in=2,090,277  out=7,292 (records_manager.py:1521)
+12:27:31.816 INFO       trace  theoretical_prefix_cache_hit=95.5% (records_manager.py:1521)
+12:27:31.816 INFO       srv    prefix_cache_hit=93.4% unique_in_srv=152,686 kv_usage=16.7% queue=3r/0w tput_in_srv=13,288/s tput_out_srv=63/s (records_manager.py:1521)
+12:28:01.827 INFO     [realtime 03:24 profiling] (records_manager.py:1521)
+12:28:01.827 INFO       rps=0.2 (avg 0.2)  tput_in=11,662/s  tput_out=39/s  done=46 ok=46 err=0 (records_manager.py:1521)
+12:28:01.827 INFO       ttft    p50=  931ms  p75=1,319ms  p95= 3,142ms  p99= 3,415ms (records_manager.py:1521)
+12:28:01.827 INFO       itl     p50=   31ms  p75=   35ms  p95=    56ms  p99=    60ms (records_manager.py:1521)
+12:28:01.827 INFO       e2e     p50=5,971ms  p75=8,000ms  p95=14,109ms  p99=20,422ms (records_manager.py:1521)
+12:28:01.827 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=      38  (1/tpot tok/s) (records_manager.py:1521)
+12:28:01.827 INFO       isl     p50= 47,897  p75= 56,592  p90=  78,874  p99=  91,689  (tokens) (records_manager.py:1521)
+12:28:01.827 INFO       osl     p50=    127  p75=    172  p90=     314  p99=     467  (tokens) (records_manager.py:1521)
+12:28:01.827 INFO       tot     in=2,382,077  out=7,871 (records_manager.py:1521)
+12:28:01.827 INFO       trace  theoretical_prefix_cache_hit=95.6% (records_manager.py:1521)
+12:28:01.827 INFO       srv    prefix_cache_hit=93.5% unique_in_srv=165,760 kv_usage=14.2% queue=2r/0w tput_in_srv=12,499/s tput_out_srv=65/s (records_manager.py:1521)
+12:28:31.839 INFO     [realtime 03:54 profiling] (records_manager.py:1521)
+12:28:31.840 INFO       rps=0.1 (avg 0.2)  tput_in=11,446/s  tput_out=36/s  done=49 ok=49 err=0 (records_manager.py:1521)
+12:28:31.840 INFO       ttft    p50=  963ms  p75=1,420ms  p95= 3,248ms  p99= 3,965ms (records_manager.py:1521)
+12:28:31.840 INFO       itl     p50=   31ms  p75=   35ms  p95=    56ms  p99=    59ms (records_manager.py:1521)
+12:28:31.840 INFO       e2e     p50=5,936ms  p75=8,109ms  p95=13,921ms  p99=20,350ms (records_manager.py:1521)
+12:28:31.840 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=      38  (1/tpot tok/s) (records_manager.py:1521)
+12:28:31.840 INFO       isl     p50= 48,589  p75= 58,081  p90=  84,831  p99=  91,648  (tokens) (records_manager.py:1521)
+12:28:31.840 INFO       osl     p50=    125  p75=    170  p90=     297  p99=     467  (tokens) (records_manager.py:1521)
+12:28:31.840 INFO       tot     in=2,612,603  out=8,244 (records_manager.py:1521)
+12:28:31.840 INFO       trace  theoretical_prefix_cache_hit=95.2% (records_manager.py:1521)
+12:28:31.840 INFO       srv    prefix_cache_hit=93.0% unique_in_srv=202,435 kv_usage=20.9% queue=3r/0w tput_in_srv=12,301/s tput_out_srv=64/s (records_manager.py:1521)
+12:28:45.973 WARNING  Event loop for worker_dbc9668e is taking too long to run. Overhead: 48.88ms (event_loop_monitor.py:89)
+12:29:01.853 INFO     [realtime 04:24 profiling] (records_manager.py:1521)
+12:29:01.853 INFO       rps=0.1 (avg 0.2)  tput_in=11,604/s  tput_out=56/s  done=52 ok=52 err=0 (records_manager.py:1521)
+12:29:01.853 INFO       ttft    p50=  971ms  p75=1,695ms  p95= 3,352ms  p99=  3,938ms (records_manager.py:1521)
+12:29:01.853 INFO       itl     p50=   32ms  p75=   35ms  p95=    56ms  p99=     59ms (records_manager.py:1521)
+12:29:01.853 INFO       e2e     p50=6,212ms  p75=8,126ms  p95=16,528ms  p99=110,845ms (records_manager.py:1521)
+12:29:01.854 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:29:01.854 INFO       isl     p50= 50,073  p75= 63,446  p90=  88,600  p99=  101,225  (tokens) (records_manager.py:1521)
+12:29:01.854 INFO       osl     p50=    128  p75=    170  p90=     336  p99=    2,898  (tokens) (records_manager.py:1521)
+12:29:01.854 INFO       tot     in=2,884,413  out=13,937 (records_manager.py:1521)
+12:29:01.854 INFO       trace  theoretical_prefix_cache_hit=94.8% (records_manager.py:1521)
+12:29:01.854 INFO       srv    prefix_cache_hit=92.9% unique_in_srv=219,819 kv_usage=18.2% queue=2r/0w tput_in_srv=11,731/s tput_out_srv=64/s (records_manager.py:1521)
+12:29:31.865 INFO     [realtime 04:54 profiling] (records_manager.py:1521)
+12:29:31.865 INFO       rps=0.0 (avg 0.2)  tput_in=11,604/s  tput_out=56/s  done=52 ok=52 err=0 (records_manager.py:1521)
+12:29:31.865 INFO       ttft    p50=  971ms  p75=1,695ms  p95= 3,352ms  p99=  3,938ms (records_manager.py:1521)
+12:29:31.865 INFO       itl     p50=   32ms  p75=   35ms  p95=    56ms  p99=     59ms (records_manager.py:1521)
+12:29:31.866 INFO       e2e     p50=6,212ms  p75=8,126ms  p95=16,528ms  p99=110,845ms (records_manager.py:1521)
+12:29:31.866 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:29:31.866 INFO       isl     p50= 50,073  p75= 63,446  p90=  88,600  p99=  101,225  (tokens) (records_manager.py:1521)
+12:29:31.866 INFO       osl     p50=    128  p75=    170  p90=     336  p99=    2,898  (tokens) (records_manager.py:1521)
+12:29:31.866 INFO       tot     in=2,884,413  out=13,937 (records_manager.py:1521)
+12:29:31.866 INFO       trace  theoretical_prefix_cache_hit=94.8% (records_manager.py:1521)
+12:29:31.866 INFO       srv    prefix_cache_hit=92.9% unique_in_srv=219,819 kv_usage=18.5% queue=2r/0w tput_in_srv=10,535/s tput_out_srv=64/s (records_manager.py:1521)
+12:30:01.876 INFO     [realtime 05:24 profiling] (records_manager.py:1521)
+12:30:01.876 INFO       rps=0.0 (avg 0.2)  tput_in=9,955/s  tput_out=59/s  done=53 ok=53 err=0 (records_manager.py:1521)
+12:30:01.877 INFO       ttft    p50=  975ms  p75=1,779ms  p95= 3,348ms  p99=  3,929ms (records_manager.py:1521)
+12:30:01.877 INFO       itl     p50=   32ms  p75=   35ms  p95=    56ms  p99=     59ms (records_manager.py:1521)
+12:30:01.877 INFO       e2e     p50=6,419ms  p75=8,176ms  p95=20,062ms  p99=167,277ms (records_manager.py:1521)
+12:30:01.877 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:30:01.877 INFO       isl     p50= 51,415  p75= 64,053  p90=  89,613  p99=  103,732  (tokens) (records_manager.py:1521)
+12:30:01.877 INFO       osl     p50=    129  p75=    172  p90=     346  p99=    4,515  (tokens) (records_manager.py:1521)
+12:30:01.877 INFO       tot     in=2,987,349  out=17,615 (records_manager.py:1521)
+12:30:01.877 INFO       trace  theoretical_prefix_cache_hit=94.7% (records_manager.py:1521)
+12:30:01.877 INFO       srv    prefix_cache_hit=92.9% unique_in_srv=219,819 kv_usage=11.3% queue=1r/0w tput_in_srv=9,560/s tput_out_srv=62/s (records_manager.py:1521)
+12:30:31.892 INFO     [realtime 05:54 profiling] (records_manager.py:1521)
+12:30:31.892 INFO       rps=0.0 (avg 0.2)  tput_in=9,955/s  tput_out=59/s  done=53 ok=53 err=0 (records_manager.py:1521)
+12:30:31.892 INFO       ttft    p50=  975ms  p75=1,779ms  p95= 3,348ms  p99=  3,929ms (records_manager.py:1521)
+12:30:31.892 INFO       itl     p50=   32ms  p75=   35ms  p95=    56ms  p99=     59ms (records_manager.py:1521)
+12:30:31.892 INFO       e2e     p50=6,419ms  p75=8,176ms  p95=20,062ms  p99=167,277ms (records_manager.py:1521)
+12:30:31.892 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:30:31.892 INFO       isl     p50= 51,415  p75= 64,053  p90=  89,613  p99=  103,732  (tokens) (records_manager.py:1521)
+12:30:31.892 INFO       osl     p50=    129  p75=    172  p90=     346  p99=    4,515  (tokens) (records_manager.py:1521)
+12:30:31.892 INFO       tot     in=2,987,349  out=17,615 (records_manager.py:1521)
+12:30:31.892 INFO       trace  theoretical_prefix_cache_hit=94.7% (records_manager.py:1521)
+12:30:31.893 INFO       srv    prefix_cache_hit=92.9% unique_in_srv=219,819 kv_usage=11.4% queue=1r/0w tput_in_srv=8,751/s tput_out_srv=60/s (records_manager.py:1521)
+12:31:01.924 INFO     [realtime 06:24 profiling] (records_manager.py:1521)
+12:31:01.925 INFO       rps=0.0 (avg 0.2)  tput_in=8,706/s  tput_out=60/s  done=54 ok=54 err=0 (records_manager.py:1521)
+12:31:01.925 INFO       ttft    p50=  983ms  p75=1,998ms  p95= 3,343ms  p99=  3,920ms (records_manager.py:1521)
+12:31:01.925 INFO       itl     p50=   32ms  p75=   35ms  p95=    56ms  p99=     59ms (records_manager.py:1521)
+12:31:01.925 INFO       e2e     p50=6,453ms  p75=8,587ms  p95=51,717ms  p99=166,573ms (records_manager.py:1521)
+12:31:01.925 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:31:01.926 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+12:31:01.926 INFO       osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens) (records_manager.py:1521)
+12:31:01.926 INFO       tot     in=3,101,355  out=21,230 (records_manager.py:1521)
+12:31:01.926 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:31:01.926 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=12.8% queue=1r/0w tput_in_srv=8,068/s tput_out_srv=55/s (records_manager.py:1521)
+12:31:31.942 INFO     [realtime 06:54 profiling] (records_manager.py:1521)
+12:31:31.942 INFO       rps=0.0 (avg 0.2)  tput_in=8,706/s  tput_out=60/s  done=54 ok=54 err=0 (records_manager.py:1521)
+12:31:31.942 INFO       ttft    p50=  983ms  p75=1,998ms  p95= 3,343ms  p99=  3,920ms (records_manager.py:1521)
+12:31:31.942 INFO       itl     p50=   32ms  p75=   35ms  p95=    56ms  p99=     59ms (records_manager.py:1521)
+12:31:31.942 INFO       e2e     p50=6,453ms  p75=8,587ms  p95=51,717ms  p99=166,573ms (records_manager.py:1521)
+12:31:31.943 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:31:31.943 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+12:31:31.943 INFO       osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens) (records_manager.py:1521)
+12:31:31.943 INFO       tot     in=3,101,355  out=21,230 (records_manager.py:1521)
+12:31:31.943 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:31:31.943 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=21.2% queue=1r/0w tput_in_srv=7,484/s tput_out_srv=51/s (records_manager.py:1521)
+12:32:01.956 INFO     [realtime 07:24 profiling] (records_manager.py:1521)
+12:32:01.956 INFO       rps=0.0 (avg 0.2)  tput_in=8,706/s  tput_out=60/s  done=54 ok=54 err=0 (records_manager.py:1521)
+12:32:01.956 INFO       ttft    p50=  983ms  p75=1,998ms  p95= 3,343ms  p99=  3,920ms (records_manager.py:1521)
+12:32:01.956 INFO       itl     p50=   32ms  p75=   35ms  p95=    56ms  p99=     59ms (records_manager.py:1521)
+12:32:01.957 INFO       e2e     p50=6,453ms  p75=8,587ms  p95=51,717ms  p99=166,573ms (records_manager.py:1521)
+12:32:01.957 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:32:01.957 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+12:32:01.957 INFO       osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens) (records_manager.py:1521)
+12:32:01.957 INFO       tot     in=3,101,355  out=21,230 (records_manager.py:1521)
+12:32:01.957 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:32:01.957 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=20.8% queue=1r/0w tput_in_srv=7,468/s tput_out_srv=50/s (records_manager.py:1521)
+12:32:31.969 INFO     [realtime 07:54 profiling] (records_manager.py:1521)
+12:32:31.970 INFO       rps=0.0 (avg 0.2)  tput_in=8,706/s  tput_out=60/s  done=54 ok=54 err=0 (records_manager.py:1521)
+12:32:31.970 INFO       ttft    p50=  983ms  p75=1,998ms  p95= 3,343ms  p99=  3,920ms (records_manager.py:1521)
+12:32:31.970 INFO       itl     p50=   32ms  p75=   35ms  p95=    56ms  p99=     59ms (records_manager.py:1521)
+12:32:31.970 INFO       e2e     p50=6,453ms  p75=8,587ms  p95=51,717ms  p99=166,573ms (records_manager.py:1521)
+12:32:31.970 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:32:31.970 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+12:32:31.970 INFO       osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens) (records_manager.py:1521)
+12:32:31.970 INFO       tot     in=3,101,355  out=21,230 (records_manager.py:1521)
+12:32:31.970 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:32:31.970 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=20.8% queue=1r/0w tput_in_srv=6,995/s tput_out_srv=49/s (records_manager.py:1521)
+12:33:01.987 INFO     [realtime 08:24 profiling] (records_manager.py:1521)
+12:33:01.987 INFO       rps=0.0 (avg 0.2)  tput_in=8,706/s  tput_out=60/s  done=54 ok=54 err=0 (records_manager.py:1521)
+12:33:01.988 INFO       ttft    p50=  983ms  p75=1,998ms  p95= 3,343ms  p99=  3,920ms (records_manager.py:1521)
+12:33:01.988 INFO       itl     p50=   32ms  p75=   35ms  p95=    56ms  p99=     59ms (records_manager.py:1521)
+12:33:01.988 INFO       e2e     p50=6,453ms  p75=8,587ms  p95=51,717ms  p99=166,573ms (records_manager.py:1521)
+12:33:01.988 INFO       intvty  p50=     32  p75=     33  p95=      35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:33:01.988 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+12:33:01.988 INFO       osl     p50=    130  p75=    200  p90=     358  p99=    4,498  (tokens) (records_manager.py:1521)
+12:33:01.988 INFO       tot     in=3,101,355  out=21,230 (records_manager.py:1521)
+12:33:01.988 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:33:01.988 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=20.9% queue=1r/0w tput_in_srv=6,579/s tput_out_srv=48/s (records_manager.py:1521)
+12:33:31.998 INFO     [realtime 08:54 profiling] (records_manager.py:1521)
+12:33:31.998 INFO       rps=0.0 (avg 0.1)  tput_in=6,260/s  tput_out=47/s  done=55 ok=55 err=0 (records_manager.py:1521)
+12:33:31.998 INFO       ttft    p50=  991ms  p75=2,105ms  p95=  3,433ms  p99= 29,790ms (records_manager.py:1521)
+12:33:31.998 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:33:31.998 INFO       e2e     p50=6,488ms  p75=8,989ms  p95=115,539ms  p99=187,647ms (records_manager.py:1521)
+12:33:31.998 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:33:31.998 INFO       isl     p50= 51,566  p75= 69,362  p90=   91,757  p99=  161,644  (tokens) (records_manager.py:1521)
+12:33:31.998 INFO       osl     p50=    130  p75=    222  p90=      421  p99=    4,566  (tokens) (records_manager.py:1521)
+12:33:31.998 INFO       tot     in=3,318,921  out=25,066 (records_manager.py:1521)
+12:33:31.998 INFO       trace  theoretical_prefix_cache_hit=94.4% (records_manager.py:1521)
+12:33:31.998 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=437,385 kv_usage=0.0% queue=0r/0w tput_in_srv=6,210/s tput_out_srv=47/s (records_manager.py:1521)
+12:34:02.014 INFO     [realtime 09:24 profiling] (records_manager.py:1521)
+12:34:02.014 INFO       rps=0.0 (avg 0.1)  tput_in=6,379/s  tput_out=46/s  done=56 ok=56 err=0 (records_manager.py:1521)
+12:34:02.014 INFO       ttft    p50=  995ms  p75=2,143ms  p95=  3,428ms  p99= 29,238ms (records_manager.py:1521)
+12:34:02.015 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:34:02.015 INFO       e2e     p50=6,509ms  p75=9,396ms  p95=114,254ms  p99=187,347ms (records_manager.py:1521)
+12:34:02.015 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:34:02.015 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+12:34:02.015 INFO       osl     p50=    130  p75=    243  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+12:34:02.015 INFO       tot     in=3,538,673  out=25,481 (records_manager.py:1521)
+12:34:02.015 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:34:02.015 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.2% queue=1r/0w tput_in_srv=6,664/s tput_out_srv=45/s (records_manager.py:1521)
+12:34:32.031 INFO     [realtime 09:54 profiling] (records_manager.py:1521)
+12:34:32.031 INFO       rps=0.0 (avg 0.1)  tput_in=6,379/s  tput_out=46/s  done=56 ok=56 err=0 (records_manager.py:1521)
+12:34:32.031 INFO       ttft    p50=  995ms  p75=2,143ms  p95=  3,428ms  p99= 29,238ms (records_manager.py:1521)
+12:34:32.031 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:34:32.031 INFO       e2e     p50=6,509ms  p75=9,396ms  p95=114,254ms  p99=187,347ms (records_manager.py:1521)
+12:34:32.031 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:34:32.032 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+12:34:32.032 INFO       osl     p50=    130  p75=    243  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+12:34:32.032 INFO       tot     in=3,538,673  out=25,481 (records_manager.py:1521)
+12:34:32.032 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:34:32.032 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.2% queue=1r/0w tput_in_srv=6,327/s tput_out_srv=45/s (records_manager.py:1521)
+12:35:02.046 INFO     [realtime 10:24 profiling] (records_manager.py:1521)
+12:35:02.046 INFO       rps=0.0 (avg 0.1)  tput_in=6,379/s  tput_out=46/s  done=56 ok=56 err=0 (records_manager.py:1521)
+12:35:02.046 INFO       ttft    p50=  995ms  p75=2,143ms  p95=  3,428ms  p99= 29,238ms (records_manager.py:1521)
+12:35:02.046 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:35:02.046 INFO       e2e     p50=6,509ms  p75=9,396ms  p95=114,254ms  p99=187,347ms (records_manager.py:1521)
+12:35:02.046 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:35:02.047 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+12:35:02.047 INFO       osl     p50=    130  p75=    243  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+12:35:02.047 INFO       tot     in=3,538,673  out=25,481 (records_manager.py:1521)
+12:35:02.047 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:35:02.047 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.4% queue=1r/0w tput_in_srv=6,023/s tput_out_srv=44/s (records_manager.py:1521)
+12:35:32.057 INFO     [realtime 10:54 profiling] (records_manager.py:1521)
+12:35:32.057 INFO       rps=0.0 (avg 0.1)  tput_in=6,379/s  tput_out=46/s  done=56 ok=56 err=0 (records_manager.py:1521)
+12:35:32.057 INFO       ttft    p50=  995ms  p75=2,143ms  p95=  3,428ms  p99= 29,238ms (records_manager.py:1521)
+12:35:32.057 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:35:32.057 INFO       e2e     p50=6,509ms  p75=9,396ms  p95=114,254ms  p99=187,347ms (records_manager.py:1521)
+12:35:32.057 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:35:32.057 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+12:35:32.058 INFO       osl     p50=    130  p75=    243  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+12:35:32.058 INFO       tot     in=3,538,673  out=25,481 (records_manager.py:1521)
+12:35:32.058 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:35:32.058 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.5% queue=1r/0w tput_in_srv=5,747/s tput_out_srv=44/s (records_manager.py:1521)
+12:36:02.068 INFO     [realtime 11:24 profiling] (records_manager.py:1521)
+12:36:02.068 INFO       rps=0.0 (avg 0.1)  tput_in=6,379/s  tput_out=46/s  done=56 ok=56 err=0 (records_manager.py:1521)
+12:36:02.068 INFO       ttft    p50=  995ms  p75=2,143ms  p95=  3,428ms  p99= 29,238ms (records_manager.py:1521)
+12:36:02.068 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:36:02.068 INFO       e2e     p50=6,509ms  p75=9,396ms  p95=114,254ms  p99=187,347ms (records_manager.py:1521)
+12:36:02.068 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:36:02.068 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+12:36:02.068 INFO       osl     p50=    130  p75=    243  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+12:36:02.069 INFO       tot     in=3,538,673  out=25,481 (records_manager.py:1521)
+12:36:02.069 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:36:02.069 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.5% queue=1r/0w tput_in_srv=5,495/s tput_out_srv=43/s (records_manager.py:1521)
+12:36:32.079 INFO     [realtime 11:54 profiling] (records_manager.py:1521)
+12:36:32.079 INFO       rps=0.0 (avg 0.1)  tput_in=6,379/s  tput_out=46/s  done=56 ok=56 err=0 (records_manager.py:1521)
+12:36:32.079 INFO       ttft    p50=  995ms  p75=2,143ms  p95=  3,428ms  p99= 29,238ms (records_manager.py:1521)
+12:36:32.079 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:36:32.079 INFO       e2e     p50=6,509ms  p75=9,396ms  p95=114,254ms  p99=187,347ms (records_manager.py:1521)
+12:36:32.079 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:36:32.079 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+12:36:32.079 INFO       osl     p50=    130  p75=    243  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+12:36:32.080 INFO       tot     in=3,538,673  out=25,481 (records_manager.py:1521)
+12:36:32.080 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:36:32.080 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.7% queue=1r/0w tput_in_srv=5,264/s tput_out_srv=43/s (records_manager.py:1521)
+12:37:02.090 INFO     [realtime 12:24 profiling] (records_manager.py:1521)
+12:37:02.095 INFO       rps=0.0 (avg 0.1)  tput_in=6,379/s  tput_out=46/s  done=56 ok=56 err=0 (records_manager.py:1521)
+12:37:02.096 INFO       ttft    p50=  995ms  p75=2,143ms  p95=  3,428ms  p99= 29,238ms (records_manager.py:1521)
+12:37:02.096 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:37:02.096 INFO       e2e     p50=6,509ms  p75=9,396ms  p95=114,254ms  p99=187,347ms (records_manager.py:1521)
+12:37:02.096 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:37:02.096 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+12:37:02.096 INFO       osl     p50=    130  p75=    243  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+12:37:02.096 INFO       tot     in=3,538,673  out=25,481 (records_manager.py:1521)
+12:37:02.096 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:37:02.096 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.7% queue=1r/0w tput_in_srv=5,052/s tput_out_srv=43/s (records_manager.py:1521)
+12:37:32.106 INFO     [realtime 12:54 profiling] (records_manager.py:1521)
+12:37:32.107 INFO       rps=0.0 (avg 0.1)  tput_in=6,379/s  tput_out=46/s  done=56 ok=56 err=0 (records_manager.py:1521)
+12:37:32.107 INFO       ttft    p50=  995ms  p75=2,143ms  p95=  3,428ms  p99= 29,238ms (records_manager.py:1521)
+12:37:32.107 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:37:32.107 INFO       e2e     p50=6,509ms  p75=9,396ms  p95=114,254ms  p99=187,347ms (records_manager.py:1521)
+12:37:32.107 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:37:32.107 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+12:37:32.107 INFO       osl     p50=    130  p75=    243  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+12:37:32.107 INFO       tot     in=3,538,673  out=25,481 (records_manager.py:1521)
+12:37:32.107 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:37:32.107 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.8% queue=1r/0w tput_in_srv=4,856/s tput_out_srv=42/s (records_manager.py:1521)
+12:38:02.116 INFO     [realtime 13:24 profiling] (records_manager.py:1521)
+12:38:02.116 INFO       rps=0.0 (avg 0.1)  tput_in=6,379/s  tput_out=46/s  done=56 ok=56 err=0 (records_manager.py:1521)
+12:38:02.116 INFO       ttft    p50=  995ms  p75=2,143ms  p95=  3,428ms  p99= 29,238ms (records_manager.py:1521)
+12:38:02.116 INFO       itl     p50=   32ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:38:02.116 INFO       e2e     p50=6,509ms  p75=9,396ms  p95=114,254ms  p99=187,347ms (records_manager.py:1521)
+12:38:02.116 INFO       intvty  p50=     32  p75=     33  p95=       35  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:38:02.116 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+12:38:02.116 INFO       osl     p50=    130  p75=    243  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+12:38:02.117 INFO       tot     in=3,538,673  out=25,481 (records_manager.py:1521)
+12:38:02.117 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+12:38:02.117 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=443,560 kv_usage=21.9% queue=1r/0w tput_in_srv=4,675/s tput_out_srv=42/s (records_manager.py:1521)
+12:38:32.129 INFO     [realtime 13:54 profiling] (records_manager.py:1521)
+12:38:32.129 INFO       rps=0.1 (avg 0.1)  tput_in=4,910/s  tput_out=41/s  done=58 ok=58 err=0 (records_manager.py:1521)
+12:38:32.129 INFO       ttft    p50=1,000ms  p75=2,201ms  p95=  3,635ms  p99= 28,189ms (records_manager.py:1521)
+12:38:32.129 INFO       itl     p50=   31ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:38:32.129 INFO       e2e     p50=6,509ms  p75=9,681ms  p95=139,579ms  p99=222,404ms (records_manager.py:1521)
+12:38:32.129 INFO       intvty  p50=     32  p75=     34  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:38:32.129 INFO       isl     p50= 52,336  p75= 73,298  p90=  103,433  p99=  225,403  (tokens) (records_manager.py:1521)
+12:38:32.129 INFO       osl     p50=    130  p75=    256  p90=      464  p99=    6,599  (tokens) (records_manager.py:1521)
+12:38:32.129 INFO       tot     in=3,990,376  out=33,672 (records_manager.py:1521)
+12:38:32.129 INFO       trace  theoretical_prefix_cache_hit=94.9% (records_manager.py:1521)
+12:38:32.129 INFO       srv    prefix_cache_hit=89.3% unique_in_srv=451,894 kv_usage=21.8% queue=1r/0w tput_in_srv=5,056/s tput_out_srv=41/s (records_manager.py:1521)
+12:39:02.140 INFO     [realtime 14:24 profiling] (records_manager.py:1521)
+12:39:02.140 INFO       rps=0.0 (avg 0.1)  tput_in=4,910/s  tput_out=41/s  done=58 ok=58 err=0 (records_manager.py:1521)
+12:39:02.140 INFO       ttft    p50=1,000ms  p75=2,201ms  p95=  3,635ms  p99= 28,189ms (records_manager.py:1521)
+12:39:02.140 INFO       itl     p50=   31ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:39:02.140 INFO       e2e     p50=6,509ms  p75=9,681ms  p95=139,579ms  p99=222,404ms (records_manager.py:1521)
+12:39:02.140 INFO       intvty  p50=     32  p75=     34  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:39:02.140 INFO       isl     p50= 52,336  p75= 73,298  p90=  103,433  p99=  225,403  (tokens) (records_manager.py:1521)
+12:39:02.140 INFO       osl     p50=    130  p75=    256  p90=      464  p99=    6,599  (tokens) (records_manager.py:1521)
+12:39:02.140 INFO       tot     in=3,990,376  out=33,672 (records_manager.py:1521)
+12:39:02.140 INFO       trace  theoretical_prefix_cache_hit=94.9% (records_manager.py:1521)
+12:39:02.140 INFO       srv    prefix_cache_hit=89.3% unique_in_srv=451,894 kv_usage=21.9% queue=1r/0w tput_in_srv=4,881/s tput_out_srv=40/s (records_manager.py:1521)
+12:39:32.150 INFO     [realtime 14:54 profiling] (records_manager.py:1521)
+12:39:32.151 INFO       rps=0.0 (avg 0.1)  tput_in=4,910/s  tput_out=41/s  done=58 ok=58 err=0 (records_manager.py:1521)
+12:39:32.151 INFO       ttft    p50=1,000ms  p75=2,201ms  p95=  3,635ms  p99= 28,189ms (records_manager.py:1521)
+12:39:32.151 INFO       itl     p50=   31ms  p75=   35ms  p95=     56ms  p99=     59ms (records_manager.py:1521)
+12:39:32.151 INFO       e2e     p50=6,509ms  p75=9,681ms  p95=139,579ms  p99=222,404ms (records_manager.py:1521)
+12:39:32.151 INFO       intvty  p50=     32  p75=     34  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+12:39:32.151 INFO       isl     p50= 52,336  p75= 73,298  p90=  103,433  p99=  225,403  (tokens) (records_manager.py:1521)
+12:39:32.151 INFO       osl     p50=    130  p75=    256  p90=      464  p99=    6,599  (tokens) (records_manager.py:1521)
+12:39:32.151 INFO       tot     in=3,990,376  out=33,672 (records_manager.py:1521)
+12:39:32.151 INFO       trace  theoretical_prefix_cache_hit=94.9% (records_manager.py:1521)
+12:39:32.151 INFO       srv    prefix_cache_hit=89.3% unique_in_srv=451,894 kv_usage=21.9% queue=1r/0w tput_in_srv=4,717/s tput_out_srv=40/s (records_manager.py:1521)
+12:39:37.341 INFO     Timeout of 899.99955966s elapsed for event 'profiling phase sending' (runner.py:1224)
+12:39:37.343 NOTICE   Phase profiling (profiling) sending complete | sent=59, completed=58, in_flight=1 | sessions: sent=1, completed=0 | timeout_triggered=True (runner.py:1047)
+12:39:37.344 INFO     Waiting for event 'profiling phase credits returned' with timeout of 29.996843499999954s (runner.py:1236)
+12:39:37.344 INFO     Sent 59 requests. Waiting for all to complete... (records_manager.py:1188)
+12:39:48.077 NOTICE   Phase profiling (profiling) complete | completed=59, cancelled=0, errors=0 | sessions: completed=0, cancelled=0 | elapsed=910.74s (runner.py:1170)
+12:39:48.078 INFO     Global system-idle cap summary: limit=10s, jumps=2, skipped=1231.429s (agentic_replay.py:957)
+12:39:48.079 INFO     BranchOrchestrator stats: spawned=3 completed=3 errored=0 suspended=1 resumed=1 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0 (branch_orchestrator.py:1876)
+12:39:48.079 INFO     Session-tree slots for phase profiling: peak_open=1 (target concurrency 1); released 1 still-open at teardown; late_events=0 (runner.py:556)
+12:39:48.079 INFO     Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1795004677340979020, sent_end_ns=1795005577343243510, requests_end_ns=1795005588077275410, baseline_start_ns=1795004677340953180, baseline_end_ns=1795005588077329490, total_expected_requests=None, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=59, final_requests_cancelled=0, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=True, grace_period_timeout_triggered=False, was_cancelled=False, records_end_ns=None, success_records=58, error_records=0) (records_manager.py:1216)
+12:39:48.079 NOTICE   All credits completed (phase_orchestrator.py:252)
+12:39:48.079 NOTICE   All requests have completed, please wait for the results to be processed (currently 58 of 59 records processed)... (records_manager.py:1227)
+12:39:48.080 INFO     All credits complete, please wait for the results to be processed... (records_manager.py:1253)
+12:39:48.080 INFO     Received credits complete from 'timing_manager' (system_controller.py:448)
+12:39:48.128 INFO     Processed 59 valid requests and 0 errors (59 total). (records_manager.py:1084)
+12:39:48.128 INFO     Received all records, processing now... (records_manager.py:1090)
+12:39:48.129 INFO     Server Metrics: Profiling complete, capturing final metrics... (manager.py:355)
+12:39:48.130 INFO     Waiting 1.9s for server metrics flush period... (records_manager.py:1144)
+12:39:50.077 INFO     Processing records results... (records_manager.py:2259)
+12:39:50.629 INFO     Profiling metric coverage passed for 'profiling': TTFT=91.6%, inter-token latency=100.0% (required=95.0%). (records_manager.py:1990)
+12:39:50.898 INFO     Waiting for result domains: server_metrics (system_controller.py:869)
+12:39:55.803 INFO     _finalize_and_process_results completed (records_manager.py:1151)
+12:39:57.439 INFO     All results received, initiating shutdown (system_controller.py:864)
+12:39:58.048 INFO     Exporting all records (exporter_manager.py:69)
+12:39:59.444 INFO     Exporting console data (exporter_manager.py:326)
+
+
+                                               LLM Metrics: Effective                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                    Metric ┃        avg ┃      min ┃        max ┃        p99 ┃        p90 ┃        p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│          Effective Concurrency (requests) │       1.46 │     0.00 │       3.00 │       3.00 │       3.00 │       1.00 │      0.81 │
+│  Effective Decode Throughput (tokens/sec) │      39.92 │     0.00 │   7,585.68 │     102.89 │      96.34 │      38.85 │     35.85 │
+│ Effective Prefill Throughput (tokens/sec) │   4,633.29 │     0.00 │ 168,349.78 │  88,023.74 │   3,650.23 │       0.00 │ 16,256.10 │
+│   Effective Decode Concurrency (requests) │       1.30 │     0.00 │       3.00 │       3.00 │       3.00 │       1.00 │      0.81 │
+│  Effective Prefill Concurrency (requests) │       0.16 │     0.00 │       2.00 │       1.00 │       1.00 │       0.00 │      0.38 │
+│   Effective Total Throughput (tokens/sec) │   4,673.21 │     0.00 │ 168,349.78 │  88,079.00 │   3,650.23 │      33.57 │ 16,253.98 │
+│      Effective Decode Throughput Per User │      27.76 │     0.00 │   7,494.72 │      45.07 │      42.02 │      33.59 │     17.25 │
+│                         (tokens/sec/user) │            │          │            │            │            │            │           │
+│     Effective Prefill Throughput Per User │   4,504.22 │     0.00 │ 168,349.78 │  81,277.70 │   3,650.23 │       0.00 │ 15,702.48 │
+│                         (tokens/sec/user) │            │          │            │            │            │            │           │
+│                 Tokens In Flight (tokens) │ 198,360.01 │     0.00 │ 293,968.11 │ 277,258.06 │ 231,105.97 │ 220,725.97 │ 55,899.64 │
+│         Effective Latency (CO-aware) (ms) │  22,588.09 │ 3,521.97 │ 247,023.03 │ 221,975.26 │  34,800.65 │   6,531.42 │ 49,297.70 │
+└───────────────────────────────────────────┴────────────┴──────────┴────────────┴────────────┴────────────┴────────────┴───────────┘
+                                              LLM Metrics: Active                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                 Metric ┃       avg ┃      min ┃        max ┃        p99 ┃       p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│  Active Decode Throughput (tokens/sec) │     44.76 │     0.00 │   7,585.68 │     103.12 │     97.25 │     41.41 │     34.99 │
+│ Active Prefill Throughput (tokens/sec) │ 29,155.05 │ 3,650.23 │ 168,349.78 │ 118,739.14 │ 74,118.33 │ 20,191.44 │ 30,788.54 │
+│      Active Decode Throughput Per User │     31.12 │     0.00 │   7,494.72 │      45.90 │     42.05 │     34.72 │     15.13 │
+│                      (tokens/sec/user) │           │          │            │            │           │           │           │
+│     Active Prefill Throughput Per User │ 28,342.87 │ 3,650.23 │ 168,349.78 │ 100,490.10 │ 72,564.84 │ 20,191.44 │ 29,595.21 │
+│                      (tokens/sec/user) │           │          │            │            │           │           │           │
+│   Active Total Throughput (tokens/sec) │  4,812.91 │    16.06 │ 168,349.78 │  88,079.00 │  3,650.23 │     33.57 │ 16,474.76 │
+└────────────────────────────────────────┴───────────┴──────────┴────────────┴────────────┴───────────┴───────────┴───────────┘
+                                                 LLM Metrics: Usage                                                  
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                  Metric ┃          avg ┃       min ┃        max ┃        p99 ┃        p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│            Usage Prompt Tokens (tokens) │    71,520.37 │ 36,364.00 │ 229,326.00 │ 229,169.40 │ 106,476.40 │ 52,604.00 │ 50,372.85 │
+│ Usage Prompt Cache Read Tokens (tokens) │    63,861.15 │      0.00 │ 228,864.00 │ 224,409.60 │  93,081.60 │ 47,616.00 │ 46,616.82 │
+│        Usage Completion Tokens (tokens) │       617.25 │     31.00 │   8,160.00 │   6,571.96 │     926.80 │    131.00 │  1,451.92 │
+│             Usage Total Tokens (tokens) │    72,137.63 │ 36,465.00 │ 232,072.00 │ 231,338.30 │ 108,815.40 │ 52,776.00 │ 51,202.11 │
+│      Total Usage Prompt Tokens (tokens) │ 4,219,702.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│    Total Usage Prompt Cache Read Tokens │ 3,767,808.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│                                (tokens) │              │           │            │            │            │           │           │
+│       Overall Usage Prompt Cache Read % │        89.29 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│                                     (%) │              │           │            │            │            │           │           │
+│  Total Usage Completion Tokens (tokens) │    36,418.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│       Total Usage Total Tokens (tokens) │ 4,256,120.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+└─────────────────────────────────────────┴──────────────┴───────────┴────────────┴────────────┴────────────┴───────────┴───────────┘
+                                                       LLM Metrics                                                       
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                         Metric ┃       avg ┃       min ┃        max ┃        p99 ┃        p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│                       Time to First Token (ms) │  2,495.64 │    494.68 │  59,603.30 │  27,638.32 │   3,243.86 │  1,000.17 │  7,574.69 │
+│                      Time to Second Token (ms) │     12.68 │      0.00 │     338.17 │     314.15 │       5.18 │      0.87 │     57.27 │
+│                Time to First Output Token (ms) │  2,495.64 │    494.68 │  59,603.30 │  27,638.32 │   3,243.86 │  1,000.17 │  7,574.69 │
+│                           Request Latency (ms) │ 22,583.88 │  3,519.34 │ 247,019.85 │ 221,972.60 │  34,791.19 │  6,529.94 │ 49,294.15 │
+│                           Decode Duration (ms) │ 20,088.24 │    792.70 │ 244,804.24 │ 219,067.72 │  32,036.09 │  4,670.21 │ 46,421.73 │
+│                      Full Decode Duration (ms) │ 20,090.27 │    792.79 │ 244,804.34 │ 219,067.80 │  32,043.69 │  4,670.28 │ 46,424.27 │
+│                       Inter Token Latency (ms) │     34.25 │     25.47 │      62.25 │      58.81 │      45.42 │     31.49 │      7.86 │
+│              Full-Response Inter Token Latency │     34.25 │     25.48 │      62.25 │      58.81 │      45.43 │     31.49 │      7.86 │
+│                                           (ms) │           │           │            │            │            │           │           │
+│               Output Token Throughput Per User │     30.33 │     16.06 │      39.25 │      38.44 │      34.58 │     31.76 │      5.05 │
+│                              (tokens/sec/user) │           │           │            │            │            │           │           │
+│  E2E Output Token Throughput (tokens/sec/user) │     24.48 │      5.87 │      33.88 │      33.67 │      29.98 │     25.91 │      5.49 │
+│ Full-Response Output Token Throughput Per User │     30.33 │     16.06 │      39.25 │      38.43 │      34.58 │     31.76 │      5.05 │
+│                              (tokens/sec/user) │           │           │            │            │            │           │           │
+│                Output Sequence Length (tokens) │    617.25 │     31.00 │   8,160.00 │   6,571.96 │     926.80 │    131.00 │  1,451.92 │
+│                 Input Sequence Length (tokens) │ 71,520.37 │ 36,364.00 │ 229,326.00 │ 229,169.40 │ 106,476.40 │ 52,604.00 │ 50,372.85 │
+│           Output Token Throughput (tokens/sec) │     39.99 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│            Input Token Throughput (tokens/sec) │  4,633.29 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│              Request Throughput (requests/sec) │      0.06 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│                         Request Error Rate (%) │      0.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│                       Request Count (requests) │     59.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│               Theoretical Prefix Cache Hit (%) │     94.98 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+└────────────────────────────────────────────────┴───────────┴───────────┴────────────┴────────────┴────────────┴───────────┴───────────┘
+
+CLI Command: aiperf profile --url 'http://127.0.0.1:8000' --endpoint '/v1/chat/completions' --model 
+'qwen3.8' --concurrency 1 --output-artifact-dir 
+'/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8/20
+261118_122318/performances/agentx_256k_batchsize_1/agentx_raw' --hf-weka-dataset 
+'/home/yangcheng/hf_cache/cc-traces-weka-062126-256K' --unsafe-override --tokenizer 
+'/mnt/weight/Qwen3.8-27B-w8a8' --benchmark-duration 900.0 --num-dataset-entries 4
+Benchmark Duration: 910.68 sec
+CSV Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8/202
+61118_122318/performances/agentx_256k_batchsize_1/agentx_raw/profile_export_aiperf.csv
+JSON Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8/202
+61118_122318/performances/agentx_256k_batchsize_1/agentx_raw/profile_export_aiperf.json
+Server Metrics CSV Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8/202
+61118_122318/performances/agentx_256k_batchsize_1/agentx_raw/server_metrics_export.csv
+Server Metrics JSON Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8/202
+61118_122318/performances/agentx_256k_batchsize_1/agentx_raw/server_metrics_export.json
+Timeslice CSV Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8/202
+61118_122318/performances/agentx_256k_batchsize_1/agentx_raw/profile_export_aiperf_timeslices.csv
+Timeslice JSON Export: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8/202
+61118_122318/performances/agentx_256k_batchsize_1/agentx_raw/profile_export_aiperf_timeslices.json
+Log File: 
+/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261118_083027/C01/bs1/aisbench_run8/202
+61118_122318/performances/agentx_256k_batchsize_1/agentx_raw/logs/aiperf.log
+
