@@ -1,0 +1,14 @@
+metric,field,aisbench_mean,agentx_mean,rel_error_pct,status
+request_throughput,avg,0.06511,0.064928,0.2812,PASS
+output_token_throughput,avg,40.296955,40.077042,0.5487,PASS
+input_token_throughput,avg,4656.984208,4643.648256,0.2872,PASS
+total_token_throughput,avg,4697.281164,4683.725298,0.2894,PASS
+time_to_first_token,avg,2576.294053,2537.404146,1.5327,FAIL
+inter_token_latency,avg,33.690595,34.056763,1.0752,FAIL
+request_latency,avg,22627.13131,22595.31247,0.1408,PASS
+input_sequence_length,avg,71524.32768,71520.03955,0.006,PASS
+output_sequence_length,avg,618.898305,617.254237,0.2664,PASS
+total_isl,avg,4219935.333,4219682.333,0.006,INFO
+total_osl,avg,36515,36418,0.2664,INFO
+request_count,avg,59,59,0,INFO
+benchmark_duration,avg,906.106245,908.687624,0.2841,INFO

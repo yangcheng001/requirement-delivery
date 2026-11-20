@@ -1,0 +1,78 @@
+{
+  "run_id": "agentx_raw_batchsize_1",
+  "run_mode": "benchmark",
+  "concurrency": 1,
+  "cooldown": 5.0,
+  "duration": null,
+  "trace_limit": null,
+  "argv": [
+    "/home/yangcheng/miniforge3/envs/agentx/bin/agentx",
+    "profile",
+    "--concurrency",
+    "1",
+    "--output-artifact-dir",
+    "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041/performances/agentx_raw_batchsize_1/agentx_raw",
+    "--public-dataset",
+    "semianalysis_cc_traces_weka_062126_256k",
+    "--url",
+    "http://127.0.0.1:8000",
+    "--endpoint",
+    "/v1/chat/completions",
+    "--model",
+    "qwen3.8",
+    "--unsafe-override",
+    "--tokenizer",
+    "/mnt/weight/Qwen3.8-27B-w8a8",
+    "--benchmark-duration",
+    "60",
+    "--num-dataset-entries",
+    "4"
+  ],
+  "ignored_extra_args": [
+    "--concurrency",
+    "1",
+    "--public-dataset",
+    "semianalysis_cc_traces_weka_062126_256k",
+    "--output-artifact-dir",
+    "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/custom_artifacts"
+  ],
+  "env": {},
+  "cwd": "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041",
+  "run_dir": "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041/performances/agentx_raw_batchsize_1",
+  "artifact_dir": "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041/performances/agentx_raw_batchsize_1/agentx_raw",
+  "summary_path": "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041/performances/agentx_raw_batchsize_1/agentx_raw/profile_export_aiperf.json",
+  "summary_csv_path": "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041/performances/agentx_raw_batchsize_1/agentx_raw/profile_export_aiperf.csv",
+  "log_path": "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041/logs/agentx_raw_batchsize_1/agentx_stdout.log",
+  "adapter_log": "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041/logs/agentx_raw_batchsize_1/agentx_adapter.log",
+  "plan_path": "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041/performances/agentx_raw_batchsize_1/execution_plan.redacted.json",
+  "manifest_path": "/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/20261120_074041/performances/agentx_raw_batchsize_1/manifest.json",
+  "harness": {
+    "python_version": "3.11.18",
+    "agentx_version": "1.0.13",
+    "upstream_aiperf": false,
+    "distribution": "agentx-harness",
+    "version": "1.0.13",
+    "python": "/home/yangcheng/miniforge3/envs/agentx/bin/python",
+    "platform": "Linux-5.15.0-94-generic-aarch64-with-glibc2.35",
+    "entry": [
+      "/home/yangcheng/miniforge3/envs/agentx/bin/agentx"
+    ]
+  },
+  "dataset": {
+    "variant": "256k",
+    "registry_alias": "semianalysis_cc_traces_weka_062126_256k",
+    "repo": "semianalysisai/cc-traces-weka-062126-256k",
+    "revision": "8fecd2fc56694469f758f0afbbb6335ad3043740",
+    "expected_sha256": "e39cd2ff3eba21d4a3664be51da743ac3d2149a1933898cafc7bfeac8147eeef",
+    "actual_sha256": null,
+    "source": "public",
+    "alias": "semianalysis_cc_traces_weka_062126_256k",
+    "verification": [
+      "not_verified"
+    ],
+    "sha256_mismatch": false,
+    "num_dataset_entries": 4,
+    "provenance_origin": "--public-dataset",
+    "registered": true
+  }
+}

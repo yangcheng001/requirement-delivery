@@ -1,5 +1,0 @@
-mode,duration_s,concurrency,aisbench_ms,agentx_ms,delta_ms,overhead_pct
-smoke,60,1,180097,166386,13711,8.24
-smoke,60,8,1805843,1869078,-63235,-3.38
-benchmark,900,1,1014429,1026274,-11845,-1.15
-benchmark,900,8,2518069,2384118,133951,5.62

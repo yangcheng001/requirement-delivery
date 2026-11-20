@@ -1,1 +1,0 @@
-B23  PASS raw 直通生效：命令仅由 extra args 描述，--url 1 次，variant/source 来自命令，产物目录跟随覆盖后的 --output-artifact-dir，scope=smoke，1857s

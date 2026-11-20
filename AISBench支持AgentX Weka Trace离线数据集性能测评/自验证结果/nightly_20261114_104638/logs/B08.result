@@ -1,1 +1,0 @@
-B08  PASS 退出码非 0；manifest status=failed 且含 AGENTX_* 错误码；Viz 生成失败报告；错误未被日志异常掩盖

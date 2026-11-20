@@ -1,0 +1,49 @@
+2026-11-20 07:24:01 仓库=/home/yangcheng/aisbench/benchmark 运行目录=/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401
+2026-11-20 07:24:01 模型=qwen3.8 服务=http://127.0.0.1:8000/v1/chat/completions 语料=256k
+2026-11-20 07:24:01 用例模式=smoke 并发=1 C01并发=1 C01轮次=3 10 C02并发=1 4 重复=3 误差阈值=1.0% bench时长=900s C01时长=900s 最小样本=30
+2026-11-20 07:24:01 AgentX 入口：/home/yangcheng/miniforge3/envs/agentx/bin/python -m agentx_cli
+2026-11-20 07:24:02 模型校验通过：qwen3.8（服务端：qwen3.8）
+2026-11-20 07:24:02 SKIP B01 未在本次范围
+2026-11-20 07:24:02 SKIP B02 未在本次范围
+2026-11-20 07:24:02 SKIP B03 未在本次范围
+2026-11-20 07:24:02 SKIP B04 未在本次范围
+2026-11-20 07:24:02 SKIP B05 未在本次范围
+2026-11-20 07:24:02 SKIP B06 未在本次范围
+2026-11-20 07:24:02 SKIP B07 未在本次范围
+2026-11-20 07:24:02 SKIP B08 未在本次范围
+2026-11-20 07:24:02 SKIP B10 未在本次范围
+2026-11-20 07:24:02 >>> B11 开始（正式 benchmark 单并发（benchmark 900s））
+2026-11-20 07:24:02 >>> B11_benchmark_bs1：ais_bench --mode agentx --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model-name qwen3.8 --path /mnt/weight/Qwen3.8-27B-w8a8 --model-abbr qwen3.8 --dataset-abbr weka_trace --batch-size 1 --agentx-dataset-variant 256k --agentx-run-mode benchmark --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1 --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python --agentx-duration 900
+2026-11-20 07:40:41 完成 B11_benchmark_bs1，耗时 998s
+2026-11-20 07:40:41 B11  PASS exit=0，998s，scope=official_agentx，request_count=59.0，status=completed data_status=complete benchmark_valid=True
+2026-11-20 07:40:41 SKIP B13 未在本次范围
+2026-11-20 07:40:41 SKIP B14 未在本次范围
+2026-11-20 07:40:41 SKIP B19 未在本次范围
+2026-11-20 07:40:41 SKIP B20 未在本次范围
+2026-11-20 07:40:41 SKIP B21 未在本次范围
+2026-11-20 07:40:41 >>> B23 开始（agentx_raw 直通（完整 agentx 命令写在 --agentx-extra-arg，同名 --output-artifact-dir 覆盖被忽略并记录））
+2026-11-20 07:40:41 >>> B23_raw_extra_arg：ais_bench --mode agentx_raw --work-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg --agentx-extra-arg { --url http://127.0.0.1:8000 --endpoint /v1/chat/completions --model qwen3.8 --concurrency 1 --public-dataset semianalysis_cc_traces_weka_062126_256k --unsafe-override --tokenizer /mnt/weight/Qwen3.8-27B-w8a8 --output-artifact-dir /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B23_raw_extra_arg/custom_artifacts --benchmark-duration 60 --num-dataset-entries 4 } --agentx-python /home/yangcheng/miniforge3/envs/agentx/bin/python
+2026-11-20 07:43:34 完成 B23_raw_extra_arg，耗时 173s
+2026-11-20 07:43:35 B23  PASS raw 直通生效：命令主体由 extra args 描述，--url 1 次，variant/source 来自命令，同名产物目录覆盖按 AISBench 优先被忽略并记录，summary 日志含 console 指标，scope=invalid（benchmark 口径），173s
+2026-11-20 07:43:35 SKIP C01 未在本次范围
+2026-11-20 07:43:35 SKIP C02 未在本次范围
+2026-11-20 07:43:35 SKIP C03 未在本次范围
+B01  SKIP 未在本次范围
+B02  SKIP 未在本次范围
+B03  SKIP 未在本次范围
+B04  SKIP 未在本次范围
+B05  SKIP 未在本次范围
+B06  SKIP 未在本次范围
+B07  SKIP 未在本次范围
+B08  SKIP 未在本次范围
+B10  SKIP 未在本次范围
+B11  PASS exit=0，998s，scope=official_agentx，request_count=59.0，status=completed data_status=complete benchmark_valid=True
+B13  SKIP 未在本次范围
+B14  SKIP 未在本次范围
+B19  SKIP 未在本次范围
+B20  SKIP 未在本次范围
+B21  SKIP 未在本次范围
+B23  PASS raw 直通生效：命令主体由 extra args 描述，--url 1 次，variant/source 来自命令，同名产物目录覆盖按 AISBench 优先被忽略并记录，summary 日志含 console 指标，scope=invalid（benchmark 口径），173s
+C01  SKIP 未在本次范围
+C02  SKIP 未在本次范围
+C03  SKIP 未在本次范围

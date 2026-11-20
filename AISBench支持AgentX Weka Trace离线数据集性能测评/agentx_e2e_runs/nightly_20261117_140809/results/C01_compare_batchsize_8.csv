@@ -1,6 +1,0 @@
-metric,field,aisbench_mean,agentx_mean,rel_error_pct,status
-request_throughput,avg,0.046236,0.046595,0.7691,PASS
-output_token_throughput,avg,27.356447,27.530248,0.6313,PASS
-time_to_first_token,p90,100735.404701,118929.358194,15.2981,FAIL
-inter_token_latency,p90,517.157756,525.049532,1.5031,FAIL
-request_latency,p90,205333.059664,240709.355828,14.6967,FAIL

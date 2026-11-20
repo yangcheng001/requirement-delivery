@@ -1,0 +1,4 @@
+B23  PASS raw 直通生效：命令主体由 extra args 描述，--url 1 次，variant/source 来自命令，同名产物目录覆盖按 AISBench 优先被忽略并记录，summary 日志含 console 指标，scope=invalid（benchmark 口径），173s
+C01  SKIP 未在本次范围
+C02  SKIP 未在本次范围
+C03  SKIP 未在本次范围

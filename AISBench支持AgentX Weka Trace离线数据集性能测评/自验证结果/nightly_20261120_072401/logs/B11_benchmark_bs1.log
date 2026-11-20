@@ -1,0 +1,543 @@
+[2026-11-20 07:24:12,332] [ais_bench] [[32mINFO[0m] Current exp folder: /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/20261120_072402
+[2026-11-20 07:24:12,347] [ais_bench] [[32mINFO[0m] Starting AgentX performance task...
+[2026-11-20 07:24:15,056] [ais_bench] [[32mINFO[0m] 07:24:15.056 INFO     Starting AIPerf System (_single_run.py:64)
+[2026-11-20 07:24:15,058] [ais_bench] [[32mINFO[0m] 07:24:15.057 INFO     Scenario 'agentx': setting profiling-phase timing_mode=agentic_replay. (validator.py:226)
+[2026-11-20 07:24:15,058] [ais_bench] [[32mINFO[0m] 07:24:15.058 INFO     Scenario 'agentx': injecting extra_inputs.ignore_eos=true (was absent). (validator.py:285)
+[2026-11-20 07:24:15,058] [ais_bench] [[32mINFO[0m] 07:24:15.058 INFO     Scenario 'agentx': auto-set --cache-bust=first_turn_prefix (was at default none). (validator.py:538)
+[2026-11-20 07:24:15,058] [ais_bench] [[32mINFO[0m] 07:24:15.058 INFO     Scenario 'agentx': auto-set --system-idle-gap-cap-seconds=10.0 (was unset). (validator.py:779)
+[2026-11-20 07:24:15,181] [ais_bench] [[32mINFO[0m] 07:24:15.180 INFO     GPU telemetry disabled via --no-gpu-telemetry (system_controller.py:269)
+[2026-11-20 07:24:15,218] [ais_bench] [[32mINFO[0m] 07:24:15.217 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller.py:413)
+[2026-11-20 07:24:15,243] [ais_bench] [[32mINFO[0m] 07:24:15.238 INFO     Server Metrics: Discovered 1 endpoints: ['http://127.0.0.1:8000/metrics'] (manager.py:97)
+[2026-11-20 07:24:15,297] [ais_bench] [[32mINFO[0m] 07:24:15.296 INFO     Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable) (otel_metrics_results_processor.py:127)
+[2026-11-20 07:24:15,298] [ais_bench] [[32mINFO[0m] 07:24:15.298 INFO     Record metrics export enabled: /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/20261120_072402/performances/agentx_256k_batchsize_1/agentx_raw/profile_export.jsonl (record_export_jsonl_writer.py:62)
+[2026-11-20 07:24:15,298] [ais_bench] [[32mINFO[0m] 07:24:15.298 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller.py:413)
+[2026-11-20 07:24:15,344] [ais_bench] [[32mINFO[0m] 07:24:15.344 INFO     Registered Records Manager (id: 'records_manager') (system_controller.py:413)
+[2026-11-20 07:24:15,347] [ais_bench] [[32mINFO[0m] 07:24:15.347 INFO     Registered Server Metrics Manager (id: 'server_metrics_manager') (system_controller.py:413)
+[2026-11-20 07:24:15,356] [ais_bench] [[32mINFO[0m] 07:24:15.355 INFO     Registered Record Processor (id: 'record_processor_62336730') (system_controller.py:413)
+[2026-11-20 07:24:15,496] [ais_bench] [[32mINFO[0m] 07:24:15.496 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller.py:413)
+[2026-11-20 07:24:15,592] [ais_bench] [[32mINFO[0m] 07:24:15.592 INFO     Registered Worker (id: 'worker_09529cec') (system_controller.py:413)
+[2026-11-20 07:24:15,690] [ais_bench] [[32mINFO[0m] 07:24:15.690 INFO     AIPerf System is CONFIGURING (system_controller.py:294)
+[2026-11-20 07:24:15,691] [ais_bench] [[32mINFO[0m] 07:24:15.690 INFO     Configuring all services to start profiling (system_controller.py:307)
+[2026-11-20 07:24:15,693] [ais_bench] [[32mINFO[0m] 07:24:15.692 INFO     Waiting for dataset to be configured before configuring timing (manager.py:124)
+[2026-11-20 07:24:15,693] [ais_bench] [[32mINFO[0m] 07:24:15.692 INFO     Tokenization is disabled for this endpoint, skipping tokenizer configuration (inference_result_parser.py:110)
+[2026-11-20 07:24:15,725] [ais_bench] [[32mINFO[0m] 07:24:15.725 INFO     Server Metrics: Capturing baseline metrics... (manager.py:191)
+[2026-11-20 07:24:15,770] [ais_bench] [[32mINFO[0m] 07:24:15.770 INFO     Skipping unsupported summary metric: http_request_size_bytes (data_collector.py:308)
+[2026-11-20 07:24:15,770] [ais_bench] [[32mINFO[0m] 07:24:15.770 INFO     Skipping unsupported summary metric: http_response_size_bytes (data_collector.py:308)
+[2026-11-20 07:24:15,772] [ais_bench] [[32mINFO[0m] 07:24:15.772 INFO     Server metrics enabled - 1/1 endpoint(s) reachable. (system_controller.py:592)
+[2026-11-20 07:24:15,772] [ais_bench] [[32mINFO[0m] 07:24:15.772 INFO     Waiting for result domains: profile, server_metrics (system_controller.py:869)
+[2026-11-20 07:24:15,875] [ais_bench] [[32mINFO[0m] 07:24:15.874 INFO     Memory-mapped dataset cache HIT (key=9f564bdd3b131c6e1224ca44e8588f6e); skipping tokenizer + composer. (dataset_manager.py:206)
+[2026-11-20 07:24:15,875] [ais_bench] [[32mINFO[0m] 07:24:15.875 INFO     Restored mmap cache file dataset.dat via hardlink in 0.000s (2.11 GiB) (mmap_cache.py:514)
+[2026-11-20 07:24:15,876] [ais_bench] [[32mINFO[0m] 07:24:15.875 INFO     Restored mmap cache file index.dat via hardlink in 0.000s (0.00 GiB) (mmap_cache.py:514)
+[2026-11-20 07:24:15,876] [ais_bench] [[32mINFO[0m] 07:24:15.875 INFO     Restored mmap cache files in 0.001s via dataset=hardlink index=hardlink (dataset=2.11 GiB, index=0.00 GiB) (mmap_cache.py:558)
+[2026-11-20 07:24:17,744] [ais_bench] [[32mINFO[0m] 07:24:17.744 INFO     sampling strategy: sequential, unique conversations: 9602, unique turn count: 68266 (dataset_manager.py:920)
+[2026-11-20 07:24:20,244] [ais_bench] [[32mINFO[0m] 07:24:20.244 INFO     TrajectorySource: built 1 trajectories from 393 traces (trajectory_source.py:413)
+[2026-11-20 07:24:20,245] [ais_bench] [[32mINFO[0m] 07:24:20.244 INFO       range cfg=[0.25, 0.75]  observed sample pct: min= 53% median= 53% max= 53% (trajectory_source.py:418)
+[2026-11-20 07:24:20,245] [ais_bench] [[32mINFO[0m] 07:24:20.244 INFO         lane=00  sample_time= 53%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602 (trajectory_source.py:420)
+[2026-11-20 07:24:20,245] [ais_bench] [[32mINFO[0m] 07:24:20.245 INFO     Initialized 2 phase(s): ['Warmup', 'Profiling'] (phase_orchestrator.py:235)
+[2026-11-20 07:24:23,507] [ais_bench] [[32mINFO[0m] 07:24:23.506 INFO     Dataset client initialized and freed 0 conversations from memory (dataset_manager.py:345)
+[2026-11-20 07:24:23,513] [ais_bench] [[32mINFO[0m] 07:24:23.513 INFO     All services configured in 7.82 seconds (system_controller.py:318)
+[2026-11-20 07:24:23,513] [ais_bench] [[32mINFO[0m] 07:24:23.513 INFO     AIPerf System is CONFIGURED (system_controller.py:296)
+[2026-11-20 07:24:23,515] [ais_bench] [[32mINFO[0m] 07:24:23.514 INFO     Server Metrics: Started 1 collector(s) successfully (manager.py:281)
+[2026-11-20 07:24:23,516] [ais_bench] [[32mINFO[0m] 07:24:23.515 INFO     All services started profiling successfully (system_controller.py:340)
+[2026-11-20 07:24:23,516] [ais_bench] [[32mINFO[0m] 07:24:23.515 INFO     AIPerf System is PROFILING (system_controller.py:298)
+[2026-11-20 07:24:23,767] [ais_bench] [[32mINFO[0m] 07:24:23.767 NOTICE   Phase warmup (warmup) started | target: 11 requests (runner.py:600)
+[2026-11-20 07:24:23,767] [ais_bench] [[32mINFO[0m] 07:24:23.767 INFO     WARMUP execute: dispatching 1 trajectory credits (agentic_replay.py:655)
+[2026-11-20 07:24:23,768] [ais_bench] [[32mINFO[0m] 07:24:23.768 INFO     WARMUP count budget: 10 additional requests per lane after 1 mandatory snapshot primers (agentic_replay.py:714)
+[2026-11-20 07:24:23,768] [ais_bench] [[32mINFO[0m] 07:24:23.768 INFO     WARMUP spread: 0.0s ramp aligning 1 request(s) on t* (earliest fires at 0, last at 0.0s) (agentic_replay.py:753)
+[2026-11-20 07:24:23,768] [ais_bench] [[32mINFO[0m] 07:24:23.768 INFO     Credit phase start: warmup (records_manager.py:1171)
+[2026-11-20 07:24:53,779] [ais_bench] [[32mINFO[0m] 07:24:53.779 INFO     Phase warmup progress | returned=0/11 | sent=1 | in_flight=1 | errors=0 | elapsed=30.0s (runner.py:1300)
+[2026-11-20 07:25:13,324] [ais_bench] [[32mINFO[0m] 07:25:13.323 INFO     Replay interval barriers active: 68266 requests, 34015 gated turns, join-widths={1: 26371, 2: 5215, 3: 1416, 4: 473, 5: 151, 6: 80, 7: 62, 8: 91, 9: 72, 10: 51, 11: 20, 12: 9, 13: 2, 14: 2} (replay_dependencies.py:231)
+[2026-11-20 07:25:13,324] [ais_bench] [[32mINFO[0m] 07:25:13.323 INFO     WARMUP cache pressure: replaying live trajectories until each lane reaches 10 additional requests with zero idle delay and max_tokens=1 (agentic_replay.py:804)
+[2026-11-20 07:25:23,781] [ais_bench] [[32mINFO[0m] 07:25:23.781 INFO     Phase warmup progress | returned=4/11 | sent=7 | in_flight=3 | errors=0 | elapsed=60.0s (runner.py:1300)
+[2026-11-20 07:25:26,806] [ais_bench] [[32mINFO[0m] 07:25:26.806 INFO     WARMUP cache pressure request budget reached: 10 additional requests on each of 1 lanes; draining requests (agentic_replay.py:495)
+[2026-11-20 07:25:26,806] [ais_bench] [[32mINFO[0m] 07:25:26.806 NOTICE   Phase warmup (warmup) sending complete | sent=11, completed=8, in_flight=3 | sessions: sent=1, completed=0 (runner.py:1047)
+[2026-11-20 07:25:27,607] [ais_bench] [[32mINFO[0m] 07:25:27.606 INFO     All accelerated-warmup wire requests returned; preserving paused DAG work for profiling handoff. (runner.py:996)
+[2026-11-20 07:25:27,607] [ais_bench] [[32mINFO[0m] 07:25:27.607 NOTICE   Phase warmup (warmup) complete | completed=11, cancelled=0, errors=0 | sessions: completed=0, cancelled=0 | elapsed=63.84s (runner.py:1170)
+[2026-11-20 07:25:27,607] [ais_bench] [[32mINFO[0m] 07:25:27.607 INFO     Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s (agentic_replay.py:957)
+[2026-11-20 07:25:27,608] [ais_bench] [[32mINFO[0m] 07:25:27.607 INFO     WARMUP cache pressure handoff: persisted 4 live streams (agentic_replay.py:973)
+[2026-11-20 07:25:27,608] [ais_bench] [[32mINFO[0m] 07:25:27.608 INFO     BranchOrchestrator stats: spawned=3 completed=0 errored=0 suspended=1 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0 (branch_orchestrator.py:1876)
+[2026-11-20 07:25:27,608] [ais_bench] [[32mINFO[0m] 07:25:27.608 INFO     Session-tree slots for phase warmup: peak_open=1 (target concurrency 1); released 1 still-open at teardown; late_events=0 (runner.py:556)
+[2026-11-20 07:25:27,609] [ais_bench] [[32mINFO[0m] 07:25:27.608 INFO     Server Metrics: Warmup complete, capturing final warmup metrics... (manager.py:304)
+[2026-11-20 07:25:27,898] [ais_bench] [[32mINFO[0m] 07:25:27.898 INFO     Replay interval barriers active: 68266 requests, 34015 gated turns, join-widths={1: 26371, 2: 5215, 3: 1416, 4: 473, 5: 151, 6: 80, 7: 62, 8: 91, 9: 72, 10: 51, 11: 20, 12: 9, 13: 2, 14: 2} (replay_dependencies.py:231)
+[2026-11-20 07:25:27,899] [ais_bench] [[32mINFO[0m] 07:25:27.898 INFO     PROFILING setup: 1 trajectory lanes; recycle draws roots from the dataset sampler (agentic_replay.py:430)
+[2026-11-20 07:25:27,899] [ais_bench] [[32mINFO[0m] 07:25:27.898 INFO     PROFILING: 0 rootless + 1 gated-parent lanes of 1 dispatch no root credit at start and hold a lane credit instead (so they still count toward concurrency); rootless lanes recycle into a fresh root once their background subagents drain (agentic_replay.py:436)
+[2026-11-20 07:25:27,899] [ais_bench] [[32mINFO[0m] 07:25:27.899 NOTICE   Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 900.0s duration (runner.py:600)
+[2026-11-20 07:25:27,900] [ais_bench] [[32mINFO[0m] 07:25:27.900 INFO     Credit phase start: profiling (records_manager.py:1171)
+[2026-11-20 07:25:27,904] [ais_bench] [[32mINFO[0m] 07:25:27.904 INFO     Waiting for event 'profiling phase sending' with timeout of 899.99450967s (runner.py:1236)
+[2026-11-20 07:25:27,905] [ais_bench] [[32mINFO[0m] 07:25:27.905 INFO     PROFILING execute: resuming 1 trajectory sessions (spread; first-request spread 0.0s) (agentic_replay.py:1329)
+[2026-11-20 07:25:27,905] [ais_bench] [[32mINFO[0m] 07:25:27.905 WARNING  Event loop for timing_manager is taking too long to run. Overhead: 65.72ms (event_loop_monitor.py:89)
+[2026-11-20 07:25:45,369] [ais_bench] [[32mINFO[0m] 07:25:45.368 INFO     [realtime 00:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:25:45,369] [ais_bench] [[32mINFO[0m] 07:25:45.368 INFO       rps=0.3 (avg 0.3)  tput_in=10,710/s  tput_out=45/s  done=4 ok=4 err=0 (records_manager.py:1521)
+[2026-11-20 07:25:45,369] [ais_bench] [[32mINFO[0m] 07:25:45.369 INFO       ttft    p50=  543ms  p75=  550ms  p95=  559ms  p99=  561ms (records_manager.py:1521)
+[2026-11-20 07:25:45,369] [ais_bench] [[32mINFO[0m] 07:25:45.369 INFO       itl     p50=   29ms  p75=   29ms  p95=   30ms  p99=   31ms (records_manager.py:1521)
+[2026-11-20 07:25:45,369] [ais_bench] [[32mINFO[0m] 07:25:45.369 INFO       e2e     p50=3,702ms  p75=5,191ms  p95=8,339ms  p99=8,969ms (records_manager.py:1521)
+[2026-11-20 07:25:45,369] [ais_bench] [[32mINFO[0m] 07:25:45.369 INFO       intvty  p50=     35  p75=     36  p95=     39  p99=     39  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:25:45,369] [ais_bench] [[32mINFO[0m] 07:25:45.369 INFO       isl     p50= 36,535  p75= 36,602  p90= 36,666  p99= 36,705  (tokens) (records_manager.py:1521)
+[2026-11-20 07:25:45,369] [ais_bench] [[32mINFO[0m] 07:25:45.369 INFO       osl     p50=    118  p75=    161  p90=    233  p99=    276  (tokens) (records_manager.py:1521)
+[2026-11-20 07:25:45,370] [ais_bench] [[32mINFO[0m] 07:25:45.369 INFO       tot     in=146,143  out=613 (records_manager.py:1521)
+[2026-11-20 07:25:45,370] [ais_bench] [[32mINFO[0m] 07:25:45.369 INFO       trace  theoretical_prefix_cache_hit=96.2% (records_manager.py:1521)
+[2026-11-20 07:25:45,370] [ais_bench] [[32mINFO[0m] 07:25:45.369 INFO       srv    prefix_cache_hit=92.5% unique_in_srv=19,966 kv_usage=7.3% queue=3r/0w tput_in_srv=13,302/s tput_out_srv=55/s (records_manager.py:1521)
+[2026-11-20 07:26:15,377] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO     [realtime 00:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:26:15,377] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       rps=0.3 (avg 0.3)  tput_in=11,005/s  tput_out=58/s  done=12 ok=12 err=0 (records_manager.py:1521)
+[2026-11-20 07:26:15,377] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       ttft    p50=  588ms  p75=   931ms  p95= 3,168ms  p99= 3,330ms (records_manager.py:1521)
+[2026-11-20 07:26:15,377] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       itl     p50=   29ms  p75=    33ms  p95=    38ms  p99=    38ms (records_manager.py:1521)
+[2026-11-20 07:26:15,378] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       e2e     p50=5,120ms  p75=10,037ms  p95=17,050ms  p99=18,187ms (records_manager.py:1521)
+[2026-11-20 07:26:15,378] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       intvty  p50=     35  p75=      36  p95=      38  p99=      39  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:26:15,378] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       isl     p50= 37,306  p75=  38,581  p90=  39,732  p99=  46,110  (tokens) (records_manager.py:1521)
+[2026-11-20 07:26:15,378] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       osl     p50=    118  p75=     296  p90=     387  p99=     463  (tokens) (records_manager.py:1521)
+[2026-11-20 07:26:15,378] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       tot     in=459,362  out=2,412 (records_manager.py:1521)
+[2026-11-20 07:26:15,378] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       trace  theoretical_prefix_cache_hit=95.9% (records_manager.py:1521)
+[2026-11-20 07:26:15,378] [ais_bench] [[32mINFO[0m] 07:26:15.377 INFO       srv    prefix_cache_hit=92.2% unique_in_srv=47,006 kv_usage=8.5% queue=3r/0w tput_in_srv=12,747/s tput_out_srv=57/s (records_manager.py:1521)
+[2026-11-20 07:26:45,389] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO     [realtime 01:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:26:45,389] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       rps=0.3 (avg 0.3)  tput_in=11,525/s  tput_out=54/s  done=21 ok=21 err=0 (records_manager.py:1521)
+[2026-11-20 07:26:45,389] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       ttft    p50=  776ms  p75=1,670ms  p95= 3,371ms  p99= 3,787ms (records_manager.py:1521)
+[2026-11-20 07:26:45,389] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       itl     p50=   31ms  p75=   35ms  p95=    51ms  p99=    56ms (records_manager.py:1521)
+[2026-11-20 07:26:45,390] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       e2e     p50=6,498ms  p75=9,465ms  p95=18,471ms  p99=20,064ms (records_manager.py:1521)
+[2026-11-20 07:26:45,390] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       intvty  p50=     32  p75=     35  p95=      37  p99=      39  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:26:45,390] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       isl     p50= 39,849  p75= 46,884  p90=  52,604  p99=  57,065  (tokens) (records_manager.py:1521)
+[2026-11-20 07:26:45,390] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       osl     p50=    129  p75=    281  p90=     392  p99=     470  (tokens) (records_manager.py:1521)
+[2026-11-20 07:26:45,390] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       tot     in=890,417  out=4,134 (records_manager.py:1521)
+[2026-11-20 07:26:45,390] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       trace  theoretical_prefix_cache_hit=95.4% (records_manager.py:1521)
+[2026-11-20 07:26:45,390] [ais_bench] [[32mINFO[0m] 07:26:45.389 INFO       srv    prefix_cache_hit=92.6% unique_in_srv=74,115 kv_usage=8.3% queue=2r/0w tput_in_srv=12,958/s tput_out_srv=61/s (records_manager.py:1521)
+[2026-11-20 07:27:15,399] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO     [realtime 01:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:27:15,399] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       rps=0.1 (avg 0.2)  tput_in=10,405/s  tput_out=47/s  done=25 ok=25 err=0 (records_manager.py:1521)
+[2026-11-20 07:27:15,399] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       ttft    p50=  929ms  p75=1,670ms  p95= 3,325ms  p99= 3,766ms (records_manager.py:1521)
+[2026-11-20 07:27:15,400] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       itl     p50=   30ms  p75=   33ms  p95=    49ms  p99=    56ms (records_manager.py:1521)
+[2026-11-20 07:27:15,400] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       e2e     p50=6,225ms  p75=9,465ms  p95=17,954ms  p99=19,984ms (records_manager.py:1521)
+[2026-11-20 07:27:15,400] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       intvty  p50=     33  p75=     35  p95=      37  p99=      39  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:27:15,400] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       isl     p50= 40,964  p75= 46,884  p90=  52,841  p99=  62,005  (tokens) (records_manager.py:1521)
+[2026-11-20 07:27:15,400] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       osl     p50=    129  p75=    281  p90=     374  p99=     469  (tokens) (records_manager.py:1521)
+[2026-11-20 07:27:15,400] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       tot     in=1,082,391  out=4,867 (records_manager.py:1521)
+[2026-11-20 07:27:15,400] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       trace  theoretical_prefix_cache_hit=95.2% (records_manager.py:1521)
+[2026-11-20 07:27:15,400] [ais_bench] [[32mINFO[0m] 07:27:15.399 INFO       srv    prefix_cache_hit=92.0% unique_in_srv=101,287 kv_usage=12.8% queue=3r/0w tput_in_srv=11,835/s tput_out_srv=61/s (records_manager.py:1521)
+[2026-11-20 07:27:45,408] [ais_bench] [[32mINFO[0m] 07:27:45.408 INFO     [realtime 02:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:27:45,409] [ais_bench] [[32mINFO[0m] 07:27:45.408 INFO       rps=0.3 (avg 0.2)  tput_in=11,418/s  tput_out=47/s  done=33 ok=33 err=0 (records_manager.py:1521)
+[2026-11-20 07:27:45,409] [ais_bench] [[32mINFO[0m] 07:27:45.408 INFO       ttft    p50=  940ms  p75=1,814ms  p95= 3,288ms  p99= 3,724ms (records_manager.py:1521)
+[2026-11-20 07:27:45,409] [ais_bench] [[32mINFO[0m] 07:27:45.408 INFO       itl     p50=   31ms  p75=   35ms  p95=    47ms  p99=    56ms (records_manager.py:1521)
+[2026-11-20 07:27:45,409] [ais_bench] [[32mINFO[0m] 07:27:45.409 INFO       e2e     p50=6,225ms  p75=9,611ms  p95=16,921ms  p99=19,825ms (records_manager.py:1521)
+[2026-11-20 07:27:45,409] [ais_bench] [[32mINFO[0m] 07:27:45.409 INFO       intvty  p50=     32  p75=     34  p95=      37  p99=      38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:27:45,409] [ais_bench] [[32mINFO[0m] 07:27:45.409 INFO       isl     p50= 42,738  p75= 51,415  p90=  62,211  p99=  86,522  (tokens) (records_manager.py:1521)
+[2026-11-20 07:27:45,409] [ais_bench] [[32mINFO[0m] 07:27:45.409 INFO       osl     p50=    138  p75=    279  p90=     359  p99=     468  (tokens) (records_manager.py:1521)
+[2026-11-20 07:27:45,409] [ais_bench] [[32mINFO[0m] 07:27:45.409 INFO       tot     in=1,560,942  out=6,429 (records_manager.py:1521)
+[2026-11-20 07:27:45,410] [ais_bench] [[32mINFO[0m] 07:27:45.409 INFO       trace  theoretical_prefix_cache_hit=95.0% (records_manager.py:1521)
+[2026-11-20 07:27:45,410] [ais_bench] [[32mINFO[0m] 07:27:45.409 INFO       srv    prefix_cache_hit=92.6% unique_in_srv=127,177 kv_usage=12.8% queue=2r/0w tput_in_srv=12,524/s tput_out_srv=62/s (records_manager.py:1521)
+[2026-11-20 07:28:15,417] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO     [realtime 02:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:28:15,417] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       rps=0.3 (avg 0.2)  tput_in=12,683/s  tput_out=46/s  done=41 ok=41 err=0 (records_manager.py:1521)
+[2026-11-20 07:28:15,417] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       ttft    p50=  969ms  p75=1,321ms  p95= 3,232ms  p99= 3,683ms (records_manager.py:1521)
+[2026-11-20 07:28:15,417] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       itl     p50=   31ms  p75=   35ms  p95=    44ms  p99=    55ms (records_manager.py:1521)
+[2026-11-20 07:28:15,418] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       e2e     p50=6,000ms  p75=9,465ms  p95=15,887ms  p99=19,666ms (records_manager.py:1521)
+[2026-11-20 07:28:15,418] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       intvty  p50=     32  p75=     34  p95=      37  p99=      38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:28:15,418] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       isl     p50= 46,884  p75= 52,999  p90=  84,126  p99=  91,757  (tokens) (records_manager.py:1521)
+[2026-11-20 07:28:15,418] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       osl     p50=    137  p75=    236  p90=     347  p99=     468  (tokens) (records_manager.py:1521)
+[2026-11-20 07:28:15,418] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       tot     in=2,090,977  out=7,583 (records_manager.py:1521)
+[2026-11-20 07:28:15,418] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       trace  theoretical_prefix_cache_hit=95.5% (records_manager.py:1521)
+[2026-11-20 07:28:15,418] [ais_bench] [[32mINFO[0m] 07:28:15.417 INFO       srv    prefix_cache_hit=93.4% unique_in_srv=153,386 kv_usage=16.0% queue=3r/0w tput_in_srv=13,234/s tput_out_srv=63/s (records_manager.py:1521)
+[2026-11-20 07:28:45,427] [ais_bench] [[32mINFO[0m] 07:28:45.426 INFO     [realtime 03:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:28:45,427] [ais_bench] [[32mINFO[0m] 07:28:45.426 INFO       rps=0.1 (avg 0.2)  tput_in=12,283/s  tput_out=43/s  done=45 ok=45 err=0 (records_manager.py:1521)
+[2026-11-20 07:28:45,427] [ais_bench] [[32mINFO[0m] 07:28:45.427 INFO       ttft    p50=  947ms  p75=1,321ms  p95= 3,214ms  p99= 3,662ms (records_manager.py:1521)
+[2026-11-20 07:28:45,427] [ais_bench] [[32mINFO[0m] 07:28:45.427 INFO       itl     p50=   31ms  p75=   35ms  p95=    49ms  p99=    58ms (records_manager.py:1521)
+[2026-11-20 07:28:45,427] [ais_bench] [[32mINFO[0m] 07:28:45.427 INFO       e2e     p50=5,622ms  p75=9,126ms  p95=15,766ms  p99=19,586ms (records_manager.py:1521)
+[2026-11-20 07:28:45,427] [ais_bench] [[32mINFO[0m] 07:28:45.427 INFO       intvty  p50=     32  p75=     33  p95=      37  p99=      38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:28:45,427] [ais_bench] [[32mINFO[0m] 07:28:45.427 INFO       isl     p50= 47,411  p75= 54,470  p90=  79,924  p99=  91,702  (tokens) (records_manager.py:1521)
+[2026-11-20 07:28:45,428] [ais_bench] [[32mINFO[0m] 07:28:45.427 INFO       osl     p50=    130  p75=    209  p90=     345  p99=     467  (tokens) (records_manager.py:1521)
+[2026-11-20 07:28:45,428] [ais_bench] [[32mINFO[0m] 07:28:45.427 INFO       tot     in=2,318,724  out=8,041 (records_manager.py:1521)
+[2026-11-20 07:28:45,428] [ais_bench] [[32mINFO[0m] 07:28:45.427 INFO       trace  theoretical_prefix_cache_hit=95.7% (records_manager.py:1521)
+[2026-11-20 07:28:45,428] [ais_bench] [[32mINFO[0m] 07:28:45.427 INFO       srv    prefix_cache_hit=93.5% unique_in_srv=166,460 kv_usage=17.5% queue=3r/0w tput_in_srv=12,946/s tput_out_srv=64/s (records_manager.py:1521)
+[2026-11-20 07:29:15,438] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO     [realtime 03:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:29:15,438] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       rps=0.1 (avg 0.2)  tput_in=11,726/s  tput_out=38/s  done=49 ok=49 err=0 (records_manager.py:1521)
+[2026-11-20 07:29:15,438] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       ttft    p50=  977ms  p75=1,670ms  p95= 3,315ms  p99= 4,104ms (records_manager.py:1521)
+[2026-11-20 07:29:15,438] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       itl     p50=   31ms  p75=   34ms  p95=    48ms  p99=    58ms (records_manager.py:1521)
+[2026-11-20 07:29:15,438] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       e2e     p50=5,622ms  p75=9,126ms  p95=15,645ms  p99=19,506ms (records_manager.py:1521)
+[2026-11-20 07:29:15,439] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=      38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:29:15,439] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       isl     p50= 48,589  p75= 58,081  p90=  84,831  p99=  91,648  (tokens) (records_manager.py:1521)
+[2026-11-20 07:29:15,439] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       osl     p50=    129  p75=    172  p90=     343  p99=     467  (tokens) (records_manager.py:1521)
+[2026-11-20 07:29:15,439] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       tot     in=2,613,303  out=8,535 (records_manager.py:1521)
+[2026-11-20 07:29:15,439] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       trace  theoretical_prefix_cache_hit=95.2% (records_manager.py:1521)
+[2026-11-20 07:29:15,439] [ais_bench] [[32mINFO[0m] 07:29:15.435 INFO       srv    prefix_cache_hit=93.0% unique_in_srv=203,135 kv_usage=21.5% queue=3r/0w tput_in_srv=12,252/s tput_out_srv=64/s (records_manager.py:1521)
+[2026-11-20 07:29:45,446] [ais_bench] [[32mINFO[0m] 07:29:45.446 INFO     [realtime 04:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:29:45,447] [ais_bench] [[32mINFO[0m] 07:29:45.446 INFO       rps=0.1 (avg 0.2)  tput_in=11,689/s  tput_out=37/s  done=51 ok=51 err=0 (records_manager.py:1521)
+[2026-11-20 07:29:45,447] [ais_bench] [[32mINFO[0m] 07:29:45.446 INFO       ttft    p50=  991ms  p75=1,959ms  p95= 3,302ms  p99= 4,096ms (records_manager.py:1521)
+[2026-11-20 07:29:45,447] [ais_bench] [[32mINFO[0m] 07:29:45.446 INFO       itl     p50=   31ms  p75=   34ms  p95=    47ms  p99=    57ms (records_manager.py:1521)
+[2026-11-20 07:29:45,447] [ais_bench] [[32mINFO[0m] 07:29:45.446 INFO       e2e     p50=5,882ms  p75=8,650ms  p95=15,584ms  p99=19,466ms (records_manager.py:1521)
+[2026-11-20 07:29:45,447] [ais_bench] [[32mINFO[0m] 07:29:45.446 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=      38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:29:45,447] [ais_bench] [[32mINFO[0m] 07:29:45.447 INFO       isl     p50= 48,731  p75= 60,764  p90=  88,706  p99= 101,292  (tokens) (records_manager.py:1521)
+[2026-11-20 07:29:45,447] [ais_bench] [[32mINFO[0m] 07:29:45.447 INFO       osl     p50=    129  p75=    171  p90=     342  p99=     466  (tokens) (records_manager.py:1521)
+[2026-11-20 07:29:45,447] [ais_bench] [[32mINFO[0m] 07:29:45.447 INFO       tot     in=2,815,886  out=8,806 (records_manager.py:1521)
+[2026-11-20 07:29:45,448] [ais_bench] [[32mINFO[0m] 07:29:45.447 INFO       trace  theoretical_prefix_cache_hit=95.0% (records_manager.py:1521)
+[2026-11-20 07:29:45,448] [ais_bench] [[32mINFO[0m] 07:29:45.447 INFO       srv    prefix_cache_hit=92.9% unique_in_srv=220,519 kv_usage=22.5% queue=3r/0w tput_in_srv=12,053/s tput_out_srv=65/s (records_manager.py:1521)
+[2026-11-20 07:30:15,456] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO     [realtime 04:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:30:15,456] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       rps=0.0 (avg 0.2)  tput_in=10,957/s  tput_out=54/s  done=52 ok=52 err=0 (records_manager.py:1521)
+[2026-11-20 07:30:15,456] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       ttft    p50=  992ms  p75=2,104ms  p95= 3,410ms  p99=  4,092ms (records_manager.py:1521)
+[2026-11-20 07:30:15,457] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       itl     p50=   32ms  p75=   34ms  p95=    47ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:30:15,457] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       e2e     p50=5,914ms  p75=9,137ms  p95=17,050ms  p99=111,312ms (records_manager.py:1521)
+[2026-11-20 07:30:15,457] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:30:15,457] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       isl     p50= 50,073  p75= 63,446  p90=  88,600  p99=  101,225  (tokens) (records_manager.py:1521)
+[2026-11-20 07:30:15,457] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       osl     p50=    130  p75=    181  p90=     346  p99=    2,898  (tokens) (records_manager.py:1521)
+[2026-11-20 07:30:15,457] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       tot     in=2,885,113  out=14,228 (records_manager.py:1521)
+[2026-11-20 07:30:15,457] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       trace  theoretical_prefix_cache_hit=94.8% (records_manager.py:1521)
+[2026-11-20 07:30:15,457] [ais_bench] [[32mINFO[0m] 07:30:15.456 INFO       srv    prefix_cache_hit=92.9% unique_in_srv=220,519 kv_usage=18.5% queue=2r/0w tput_in_srv=10,795/s tput_out_srv=65/s (records_manager.py:1521)
+[2026-11-20 07:30:45,468] [ais_bench] [[32mINFO[0m] 07:30:45.467 INFO     [realtime 05:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:30:45,468] [ais_bench] [[32mINFO[0m] 07:30:45.467 INFO       rps=0.0 (avg 0.2)  tput_in=9,944/s  tput_out=60/s  done=53 ok=53 err=0 (records_manager.py:1521)
+[2026-11-20 07:30:45,468] [ais_bench] [[32mINFO[0m] 07:30:45.467 INFO       ttft    p50=  994ms  p75=2,105ms  p95= 3,406ms  p99=  4,088ms (records_manager.py:1521)
+[2026-11-20 07:30:45,468] [ais_bench] [[32mINFO[0m] 07:30:45.468 INFO       itl     p50=   32ms  p75=   35ms  p95=    47ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:30:45,468] [ais_bench] [[32mINFO[0m] 07:30:45.468 INFO       e2e     p50=5,945ms  p75=9,169ms  p95=19,267ms  p99=168,455ms (records_manager.py:1521)
+[2026-11-20 07:30:45,468] [ais_bench] [[32mINFO[0m] 07:30:45.468 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:30:45,468] [ais_bench] [[32mINFO[0m] 07:30:45.468 INFO       isl     p50= 51,415  p75= 64,053  p90=  89,613  p99=  103,732  (tokens) (records_manager.py:1521)
+[2026-11-20 07:30:45,468] [ais_bench] [[32mINFO[0m] 07:30:45.468 INFO       osl     p50=    130  p75=    209  p90=     359  p99=    4,515  (tokens) (records_manager.py:1521)
+[2026-11-20 07:30:45,468] [ais_bench] [[32mINFO[0m] 07:30:45.468 INFO       tot     in=2,988,049  out=17,906 (records_manager.py:1521)
+[2026-11-20 07:30:45,469] [ais_bench] [[32mINFO[0m] 07:30:45.468 INFO       trace  theoretical_prefix_cache_hit=94.7% (records_manager.py:1521)
+[2026-11-20 07:30:45,469] [ais_bench] [[32mINFO[0m] 07:30:45.468 INFO       srv    prefix_cache_hit=92.9% unique_in_srv=220,519 kv_usage=11.3% queue=1r/0w tput_in_srv=9,774/s tput_out_srv=64/s (records_manager.py:1521)
+[2026-11-20 07:31:15,479] [ais_bench] [[32mINFO[0m] 07:31:15.478 INFO     [realtime 05:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:31:15,479] [ais_bench] [[32mINFO[0m] 07:31:15.478 INFO       rps=0.0 (avg 0.2)  tput_in=9,944/s  tput_out=60/s  done=53 ok=53 err=0 (records_manager.py:1521)
+[2026-11-20 07:31:15,479] [ais_bench] [[32mINFO[0m] 07:31:15.478 INFO       ttft    p50=  994ms  p75=2,105ms  p95= 3,406ms  p99=  4,088ms (records_manager.py:1521)
+[2026-11-20 07:31:15,479] [ais_bench] [[32mINFO[0m] 07:31:15.479 INFO       itl     p50=   32ms  p75=   35ms  p95=    47ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:31:15,479] [ais_bench] [[32mINFO[0m] 07:31:15.479 INFO       e2e     p50=5,945ms  p75=9,169ms  p95=19,267ms  p99=168,455ms (records_manager.py:1521)
+[2026-11-20 07:31:15,479] [ais_bench] [[32mINFO[0m] 07:31:15.479 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:31:15,480] [ais_bench] [[32mINFO[0m] 07:31:15.479 INFO       isl     p50= 51,415  p75= 64,053  p90=  89,613  p99=  103,732  (tokens) (records_manager.py:1521)
+[2026-11-20 07:31:15,480] [ais_bench] [[32mINFO[0m] 07:31:15.479 INFO       osl     p50=    130  p75=    209  p90=     359  p99=    4,515  (tokens) (records_manager.py:1521)
+[2026-11-20 07:31:15,480] [ais_bench] [[32mINFO[0m] 07:31:15.479 INFO       tot     in=2,988,049  out=17,906 (records_manager.py:1521)
+[2026-11-20 07:31:15,480] [ais_bench] [[32mINFO[0m] 07:31:15.479 INFO       trace  theoretical_prefix_cache_hit=94.7% (records_manager.py:1521)
+[2026-11-20 07:31:15,480] [ais_bench] [[32mINFO[0m] 07:31:15.479 INFO       srv    prefix_cache_hit=92.9% unique_in_srv=220,519 kv_usage=11.4% queue=1r/0w tput_in_srv=8,930/s tput_out_srv=61/s (records_manager.py:1521)
+[2026-11-20 07:31:45,490] [ais_bench] [[32mINFO[0m] 07:31:45.489 INFO     [realtime 06:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:31:45,490] [ais_bench] [[32mINFO[0m] 07:31:45.489 INFO       rps=0.0 (avg 0.2)  tput_in=8,807/s  tput_out=61/s  done=54 ok=54 err=0 (records_manager.py:1521)
+[2026-11-20 07:31:45,490] [ais_bench] [[32mINFO[0m] 07:31:45.489 INFO       ttft    p50=  995ms  p75=2,111ms  p95= 3,401ms  p99=  4,084ms (records_manager.py:1521)
+[2026-11-20 07:31:45,490] [ais_bench] [[32mINFO[0m] 07:31:45.490 INFO       itl     p50=   32ms  p75=   35ms  p95=    46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:31:45,490] [ais_bench] [[32mINFO[0m] 07:31:45.490 INFO       e2e     p50=5,973ms  p75=9,391ms  p95=51,498ms  p99=167,736ms (records_manager.py:1521)
+[2026-11-20 07:31:45,490] [ais_bench] [[32mINFO[0m] 07:31:45.490 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:31:45,490] [ais_bench] [[32mINFO[0m] 07:31:45.490 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+[2026-11-20 07:31:45,490] [ais_bench] [[32mINFO[0m] 07:31:45.490 INFO       osl     p50=    130  p75=    229  p90=     383  p99=    4,498  (tokens) (records_manager.py:1521)
+[2026-11-20 07:31:45,490] [ais_bench] [[32mINFO[0m] 07:31:45.490 INFO       tot     in=3,102,055  out=21,521 (records_manager.py:1521)
+[2026-11-20 07:31:45,491] [ais_bench] [[32mINFO[0m] 07:31:45.490 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:31:45,491] [ais_bench] [[32mINFO[0m] 07:31:45.490 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=438,085 kv_usage=12.0% queue=1r/0w tput_in_srv=8,219/s tput_out_srv=57/s (records_manager.py:1521)
+[2026-11-20 07:32:15,499] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO     [realtime 06:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:32:15,499] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       rps=0.0 (avg 0.2)  tput_in=8,807/s  tput_out=61/s  done=54 ok=54 err=0 (records_manager.py:1521)
+[2026-11-20 07:32:15,499] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       ttft    p50=  995ms  p75=2,111ms  p95= 3,401ms  p99=  4,084ms (records_manager.py:1521)
+[2026-11-20 07:32:15,499] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       itl     p50=   32ms  p75=   35ms  p95=    46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:32:15,500] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       e2e     p50=5,973ms  p75=9,391ms  p95=51,498ms  p99=167,736ms (records_manager.py:1521)
+[2026-11-20 07:32:15,500] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:32:15,500] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+[2026-11-20 07:32:15,500] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       osl     p50=    130  p75=    229  p90=     383  p99=    4,498  (tokens) (records_manager.py:1521)
+[2026-11-20 07:32:15,500] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       tot     in=3,102,055  out=21,521 (records_manager.py:1521)
+[2026-11-20 07:32:15,500] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:32:15,500] [ais_bench] [[32mINFO[0m] 07:32:15.499 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=438,085 kv_usage=20.7% queue=1r/0w tput_in_srv=7,614/s tput_out_srv=53/s (records_manager.py:1521)
+[2026-11-20 07:32:45,509] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO     [realtime 07:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:32:45,509] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       rps=0.0 (avg 0.2)  tput_in=8,807/s  tput_out=61/s  done=54 ok=54 err=0 (records_manager.py:1521)
+[2026-11-20 07:32:45,509] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       ttft    p50=  995ms  p75=2,111ms  p95= 3,401ms  p99=  4,084ms (records_manager.py:1521)
+[2026-11-20 07:32:45,509] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       itl     p50=   32ms  p75=   35ms  p95=    46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:32:45,510] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       e2e     p50=5,973ms  p75=9,391ms  p95=51,498ms  p99=167,736ms (records_manager.py:1521)
+[2026-11-20 07:32:45,510] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:32:45,510] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+[2026-11-20 07:32:45,510] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       osl     p50=    130  p75=    229  p90=     383  p99=    4,498  (tokens) (records_manager.py:1521)
+[2026-11-20 07:32:45,510] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       tot     in=3,102,055  out=21,521 (records_manager.py:1521)
+[2026-11-20 07:32:45,510] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:32:45,510] [ais_bench] [[32mINFO[0m] 07:32:45.509 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=438,085 kv_usage=20.8% queue=1r/0w tput_in_srv=7,589/s tput_out_srv=51/s (records_manager.py:1521)
+[2026-11-20 07:33:15,522] [ais_bench] [[32mINFO[0m] 07:33:15.522 INFO     [realtime 07:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.522 INFO       rps=0.0 (avg 0.2)  tput_in=8,807/s  tput_out=61/s  done=54 ok=54 err=0 (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.522 INFO       ttft    p50=  995ms  p75=2,111ms  p95= 3,401ms  p99=  4,084ms (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.522 INFO       itl     p50=   32ms  p75=   35ms  p95=    46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.522 INFO       e2e     p50=5,973ms  p75=9,391ms  p95=51,498ms  p99=167,736ms (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.522 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.522 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.523 INFO       osl     p50=    130  p75=    229  p90=     383  p99=    4,498  (tokens) (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.523 INFO       tot     in=3,102,055  out=21,521 (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.523 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:33:15,523] [ais_bench] [[32mINFO[0m] 07:33:15.523 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=438,085 kv_usage=20.8% queue=1r/0w tput_in_srv=7,102/s tput_out_srv=50/s (records_manager.py:1521)
+[2026-11-20 07:33:45,532] [ais_bench] [[32mINFO[0m] 07:33:45.532 INFO     [realtime 08:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:33:45,533] [ais_bench] [[32mINFO[0m] 07:33:45.532 INFO       rps=0.0 (avg 0.2)  tput_in=8,807/s  tput_out=61/s  done=54 ok=54 err=0 (records_manager.py:1521)
+[2026-11-20 07:33:45,533] [ais_bench] [[32mINFO[0m] 07:33:45.532 INFO       ttft    p50=  995ms  p75=2,111ms  p95= 3,401ms  p99=  4,084ms (records_manager.py:1521)
+[2026-11-20 07:33:45,533] [ais_bench] [[32mINFO[0m] 07:33:45.532 INFO       itl     p50=   32ms  p75=   35ms  p95=    46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:33:45,533] [ais_bench] [[32mINFO[0m] 07:33:45.532 INFO       e2e     p50=5,973ms  p75=9,391ms  p95=51,498ms  p99=167,736ms (records_manager.py:1521)
+[2026-11-20 07:33:45,533] [ais_bench] [[32mINFO[0m] 07:33:45.532 INFO       intvty  p50=     32  p75=     33  p95=      36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:33:45,533] [ais_bench] [[32mINFO[0m] 07:33:45.533 INFO       isl     p50= 51,490  p75= 67,934  p90=  90,611  p99=  109,018  (tokens) (records_manager.py:1521)
+[2026-11-20 07:33:45,533] [ais_bench] [[32mINFO[0m] 07:33:45.533 INFO       osl     p50=    130  p75=    229  p90=     383  p99=    4,498  (tokens) (records_manager.py:1521)
+[2026-11-20 07:33:45,533] [ais_bench] [[32mINFO[0m] 07:33:45.533 INFO       tot     in=3,102,055  out=21,521 (records_manager.py:1521)
+[2026-11-20 07:33:45,534] [ais_bench] [[32mINFO[0m] 07:33:45.533 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:33:45,534] [ais_bench] [[32mINFO[0m] 07:33:45.533 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=438,085 kv_usage=20.9% queue=1r/0w tput_in_srv=6,674/s tput_out_srv=49/s (records_manager.py:1521)
+[2026-11-20 07:34:13,171] [ais_bench] [[32mINFO[0m] 07:34:13.170 WARNING  Event loop for worker_09529cec is taking too long to run. Overhead: 33.30ms (event_loop_monitor.py:89)
+[2026-11-20 07:34:15,548] [ais_bench] [[32mINFO[0m] 07:34:15.548 INFO     [realtime 08:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.548 INFO       rps=0.0 (avg 0.1)  tput_in=6,321/s  tput_out=48/s  done=55 ok=55 err=0 (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.548 INFO       ttft    p50=  997ms  p75=2,399ms  p95=  3,588ms  p99= 29,413ms (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.548 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.548 INFO       e2e     p50=6,000ms  p75=9,538ms  p95=116,571ms  p99=188,091ms (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.548 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.548 INFO       isl     p50= 51,566  p75= 69,362  p90=   91,757  p99=  161,644  (tokens) (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.548 INFO       osl     p50=    131  p75=    250  p90=      433  p99=    4,566  (tokens) (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.549 INFO       tot     in=3,319,621  out=25,357 (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.549 INFO       trace  theoretical_prefix_cache_hit=94.4% (records_manager.py:1521)
+[2026-11-20 07:34:15,549] [ais_bench] [[32mINFO[0m] 07:34:15.549 INFO       srv    prefix_cache_hit=86.8% unique_in_srv=438,085 kv_usage=0.0% queue=0r/0w tput_in_srv=6,294/s tput_out_srv=48/s (records_manager.py:1521)
+[2026-11-20 07:34:45,559] [ais_bench] [[32mINFO[0m] 07:34:45.558 INFO     [realtime 09:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:34:45,559] [ais_bench] [[32mINFO[0m] 07:34:45.558 INFO       rps=0.0 (avg 0.1)  tput_in=6,437/s  tput_out=47/s  done=56 ok=56 err=0 (records_manager.py:1521)
+[2026-11-20 07:34:45,559] [ais_bench] [[32mINFO[0m] 07:34:45.559 INFO       ttft    p50=1,001ms  p75=2,544ms  p95=  3,566ms  p99= 28,867ms (records_manager.py:1521)
+[2026-11-20 07:34:45,559] [ais_bench] [[32mINFO[0m] 07:34:45.559 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:34:45,559] [ais_bench] [[32mINFO[0m] 07:34:45.559 INFO       e2e     p50=6,072ms  p75=9,688ms  p95=115,332ms  p99=187,761ms (records_manager.py:1521)
+[2026-11-20 07:34:45,559] [ais_bench] [[32mINFO[0m] 07:34:45.559 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:34:45,560] [ais_bench] [[32mINFO[0m] 07:34:45.559 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:34:45,560] [ais_bench] [[32mINFO[0m] 07:34:45.559 INFO       osl     p50=    134  p75=    267  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:34:45,560] [ais_bench] [[32mINFO[0m] 07:34:45.559 INFO       tot     in=3,539,373  out=25,772 (records_manager.py:1521)
+[2026-11-20 07:34:45,560] [ais_bench] [[32mINFO[0m] 07:34:45.559 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:34:45,560] [ais_bench] [[32mINFO[0m] 07:34:45.559 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=444,260 kv_usage=21.2% queue=1r/0w tput_in_srv=6,749/s tput_out_srv=46/s (records_manager.py:1521)
+[2026-11-20 07:35:15,569] [ais_bench] [[32mINFO[0m] 07:35:15.568 INFO     [realtime 09:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:35:15,569] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       rps=0.0 (avg 0.1)  tput_in=6,437/s  tput_out=47/s  done=56 ok=56 err=0 (records_manager.py:1521)
+[2026-11-20 07:35:15,569] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       ttft    p50=1,001ms  p75=2,544ms  p95=  3,566ms  p99= 28,867ms (records_manager.py:1521)
+[2026-11-20 07:35:15,569] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:35:15,569] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       e2e     p50=6,072ms  p75=9,688ms  p95=115,332ms  p99=187,761ms (records_manager.py:1521)
+[2026-11-20 07:35:15,569] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:35:15,570] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:35:15,570] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       osl     p50=    134  p75=    267  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:35:15,570] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       tot     in=3,539,373  out=25,772 (records_manager.py:1521)
+[2026-11-20 07:35:15,570] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:35:15,570] [ais_bench] [[32mINFO[0m] 07:35:15.569 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=444,260 kv_usage=21.2% queue=1r/0w tput_in_srv=6,404/s tput_out_srv=46/s (records_manager.py:1521)
+[2026-11-20 07:35:45,580] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO     [realtime 10:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:35:45,580] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       rps=0.0 (avg 0.1)  tput_in=6,437/s  tput_out=47/s  done=56 ok=56 err=0 (records_manager.py:1521)
+[2026-11-20 07:35:45,581] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       ttft    p50=1,001ms  p75=2,544ms  p95=  3,566ms  p99= 28,867ms (records_manager.py:1521)
+[2026-11-20 07:35:45,581] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:35:45,581] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       e2e     p50=6,072ms  p75=9,688ms  p95=115,332ms  p99=187,761ms (records_manager.py:1521)
+[2026-11-20 07:35:45,581] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:35:45,581] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:35:45,581] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       osl     p50=    134  p75=    267  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:35:45,581] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       tot     in=3,539,373  out=25,772 (records_manager.py:1521)
+[2026-11-20 07:35:45,581] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:35:45,582] [ais_bench] [[32mINFO[0m] 07:35:45.580 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=444,260 kv_usage=21.4% queue=1r/0w tput_in_srv=6,093/s tput_out_srv=45/s (records_manager.py:1521)
+[2026-11-20 07:36:15,591] [ais_bench] [[32mINFO[0m] 07:36:15.591 INFO     [realtime 10:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.591 INFO       rps=0.0 (avg 0.1)  tput_in=6,437/s  tput_out=47/s  done=56 ok=56 err=0 (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.591 INFO       ttft    p50=1,001ms  p75=2,544ms  p95=  3,566ms  p99= 28,867ms (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.591 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.591 INFO       e2e     p50=6,072ms  p75=9,688ms  p95=115,332ms  p99=187,761ms (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.591 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.592 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.592 INFO       osl     p50=    134  p75=    267  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.592 INFO       tot     in=3,539,373  out=25,772 (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.592 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:36:15,592] [ais_bench] [[32mINFO[0m] 07:36:15.592 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=444,260 kv_usage=21.4% queue=1r/0w tput_in_srv=5,810/s tput_out_srv=45/s (records_manager.py:1521)
+[2026-11-20 07:36:45,603] [ais_bench] [[32mINFO[0m] 07:36:45.602 INFO     [realtime 11:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:36:45,603] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       rps=0.0 (avg 0.1)  tput_in=6,437/s  tput_out=47/s  done=56 ok=56 err=0 (records_manager.py:1521)
+[2026-11-20 07:36:45,603] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       ttft    p50=1,001ms  p75=2,544ms  p95=  3,566ms  p99= 28,867ms (records_manager.py:1521)
+[2026-11-20 07:36:45,603] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:36:45,604] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       e2e     p50=6,072ms  p75=9,688ms  p95=115,332ms  p99=187,761ms (records_manager.py:1521)
+[2026-11-20 07:36:45,604] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:36:45,604] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:36:45,604] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       osl     p50=    134  p75=    267  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:36:45,604] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       tot     in=3,539,373  out=25,772 (records_manager.py:1521)
+[2026-11-20 07:36:45,604] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:36:45,604] [ais_bench] [[32mINFO[0m] 07:36:45.603 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=444,260 kv_usage=21.5% queue=1r/0w tput_in_srv=5,553/s tput_out_srv=44/s (records_manager.py:1521)
+[2026-11-20 07:37:15,616] [ais_bench] [[32mINFO[0m] 07:37:15.615 INFO     [realtime 11:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:37:15,616] [ais_bench] [[32mINFO[0m] 07:37:15.615 INFO       rps=0.0 (avg 0.1)  tput_in=6,437/s  tput_out=47/s  done=56 ok=56 err=0 (records_manager.py:1521)
+[2026-11-20 07:37:15,616] [ais_bench] [[32mINFO[0m] 07:37:15.616 INFO       ttft    p50=1,001ms  p75=2,544ms  p95=  3,566ms  p99= 28,867ms (records_manager.py:1521)
+[2026-11-20 07:37:15,616] [ais_bench] [[32mINFO[0m] 07:37:15.616 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:37:15,616] [ais_bench] [[32mINFO[0m] 07:37:15.616 INFO       e2e     p50=6,072ms  p75=9,688ms  p95=115,332ms  p99=187,761ms (records_manager.py:1521)
+[2026-11-20 07:37:15,616] [ais_bench] [[32mINFO[0m] 07:37:15.616 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:37:15,616] [ais_bench] [[32mINFO[0m] 07:37:15.616 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:37:15,616] [ais_bench] [[32mINFO[0m] 07:37:15.616 INFO       osl     p50=    134  p75=    267  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:37:15,616] [ais_bench] [[32mINFO[0m] 07:37:15.616 INFO       tot     in=3,539,373  out=25,772 (records_manager.py:1521)
+[2026-11-20 07:37:15,617] [ais_bench] [[32mINFO[0m] 07:37:15.616 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:37:15,617] [ais_bench] [[32mINFO[0m] 07:37:15.616 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=444,260 kv_usage=21.7% queue=1r/0w tput_in_srv=5,317/s tput_out_srv=44/s (records_manager.py:1521)
+[2026-11-20 07:37:45,626] [ais_bench] [[32mINFO[0m] 07:37:45.625 INFO     [realtime 12:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:37:45,629] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       rps=0.0 (avg 0.1)  tput_in=6,437/s  tput_out=47/s  done=56 ok=56 err=0 (records_manager.py:1521)
+[2026-11-20 07:37:45,629] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       ttft    p50=1,001ms  p75=2,544ms  p95=  3,566ms  p99= 28,867ms (records_manager.py:1521)
+[2026-11-20 07:37:45,629] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:37:45,629] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       e2e     p50=6,072ms  p75=9,688ms  p95=115,332ms  p99=187,761ms (records_manager.py:1521)
+[2026-11-20 07:37:45,630] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:37:45,630] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:37:45,630] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       osl     p50=    134  p75=    267  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:37:45,630] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       tot     in=3,539,373  out=25,772 (records_manager.py:1521)
+[2026-11-20 07:37:45,630] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:37:45,630] [ais_bench] [[32mINFO[0m] 07:37:45.629 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=444,260 kv_usage=21.7% queue=1r/0w tput_in_srv=5,101/s tput_out_srv=43/s (records_manager.py:1521)
+[2026-11-20 07:38:15,639] [ais_bench] [[32mINFO[0m] 07:38:15.639 INFO     [realtime 12:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.639 INFO       rps=0.0 (avg 0.1)  tput_in=6,437/s  tput_out=47/s  done=56 ok=56 err=0 (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.639 INFO       ttft    p50=1,001ms  p75=2,544ms  p95=  3,566ms  p99= 28,867ms (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.639 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.639 INFO       e2e     p50=6,072ms  p75=9,688ms  p95=115,332ms  p99=187,761ms (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.639 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.640 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.640 INFO       osl     p50=    134  p75=    267  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.640 INFO       tot     in=3,539,373  out=25,772 (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.640 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:38:15,640] [ais_bench] [[32mINFO[0m] 07:38:15.640 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=444,260 kv_usage=21.8% queue=1r/0w tput_in_srv=4,902/s tput_out_srv=43/s (records_manager.py:1521)
+[2026-11-20 07:38:45,652] [ais_bench] [[32mINFO[0m] 07:38:45.651 INFO     [realtime 13:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:38:45,652] [ais_bench] [[32mINFO[0m] 07:38:45.651 INFO       rps=0.0 (avg 0.1)  tput_in=6,437/s  tput_out=47/s  done=56 ok=56 err=0 (records_manager.py:1521)
+[2026-11-20 07:38:45,652] [ais_bench] [[32mINFO[0m] 07:38:45.652 INFO       ttft    p50=1,001ms  p75=2,544ms  p95=  3,566ms  p99= 28,867ms (records_manager.py:1521)
+[2026-11-20 07:38:45,652] [ais_bench] [[32mINFO[0m] 07:38:45.652 INFO       itl     p50=   31ms  p75=   34ms  p95=     46ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:38:45,652] [ais_bench] [[32mINFO[0m] 07:38:45.652 INFO       e2e     p50=6,072ms  p75=9,688ms  p95=115,332ms  p99=187,761ms (records_manager.py:1521)
+[2026-11-20 07:38:45,652] [ais_bench] [[32mINFO[0m] 07:38:45.652 INFO       intvty  p50=     32  p75=     33  p95=       36  p99=       38  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:38:45,652] [ais_bench] [[32mINFO[0m] 07:38:45.652 INFO       isl     p50= 51,817  p75= 70,203  p90=   95,144  p99=  218,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:38:45,653] [ais_bench] [[32mINFO[0m] 07:38:45.652 INFO       osl     p50=    134  p75=    267  p90=      438  p99=    4,550  (tokens) (records_manager.py:1521)
+[2026-11-20 07:38:45,653] [ais_bench] [[32mINFO[0m] 07:38:45.652 INFO       tot     in=3,539,373  out=25,772 (records_manager.py:1521)
+[2026-11-20 07:38:45,653] [ais_bench] [[32mINFO[0m] 07:38:45.652 INFO       trace  theoretical_prefix_cache_hit=94.6% (records_manager.py:1521)
+[2026-11-20 07:38:45,653] [ais_bench] [[32mINFO[0m] 07:38:45.652 INFO       srv    prefix_cache_hit=88.2% unique_in_srv=444,260 kv_usage=21.9% queue=1r/0w tput_in_srv=4,717/s tput_out_srv=42/s (records_manager.py:1521)
+[2026-11-20 07:38:47,169] [ais_bench] [[32mINFO[0m] 07:38:47.168 WARNING  Event loop for worker_09529cec is taking too long to run. Overhead: 28.91ms (event_loop_monitor.py:89)
+[2026-11-20 07:39:15,663] [ais_bench] [[32mINFO[0m] 07:39:15.662 INFO     [realtime 13:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:39:15,663] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       rps=0.1 (avg 0.1)  tput_in=4,945/s  tput_out=42/s  done=58 ok=58 err=0 (records_manager.py:1521)
+[2026-11-20 07:39:15,663] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       ttft    p50=1,012ms  p75=2,638ms  p95=  3,952ms  p99= 27,874ms (records_manager.py:1521)
+[2026-11-20 07:39:15,663] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       itl     p50=   31ms  p75=   34ms  p95=     45ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:39:15,663] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       e2e     p50=6,072ms  p75=9,843ms  p95=139,772ms  p99=223,300ms (records_manager.py:1521)
+[2026-11-20 07:39:15,663] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       intvty  p50=     32  p75=     34  p95=       37  p99=       41  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:39:15,663] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       isl     p50= 52,336  p75= 73,298  p90=  103,433  p99=  225,403  (tokens) (records_manager.py:1521)
+[2026-11-20 07:39:15,664] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       osl     p50=    134  p75=    275  p90=      464  p99=    6,599  (tokens) (records_manager.py:1521)
+[2026-11-20 07:39:15,664] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       tot     in=3,991,076  out=33,963 (records_manager.py:1521)
+[2026-11-20 07:39:15,664] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       trace  theoretical_prefix_cache_hit=94.9% (records_manager.py:1521)
+[2026-11-20 07:39:15,664] [ais_bench] [[32mINFO[0m] 07:39:15.663 INFO       srv    prefix_cache_hit=89.3% unique_in_srv=452,594 kv_usage=21.8% queue=1r/0w tput_in_srv=5,100/s tput_out_srv=41/s (records_manager.py:1521)
+[2026-11-20 07:39:45,676] [ais_bench] [[32mINFO[0m] 07:39:45.675 INFO     [realtime 14:17 profiling] (records_manager.py:1521)
+[2026-11-20 07:39:45,676] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       rps=0.0 (avg 0.1)  tput_in=4,945/s  tput_out=42/s  done=58 ok=58 err=0 (records_manager.py:1521)
+[2026-11-20 07:39:45,676] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       ttft    p50=1,012ms  p75=2,638ms  p95=  3,952ms  p99= 27,874ms (records_manager.py:1521)
+[2026-11-20 07:39:45,676] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       itl     p50=   31ms  p75=   34ms  p95=     45ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:39:45,676] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       e2e     p50=6,072ms  p75=9,843ms  p95=139,772ms  p99=223,300ms (records_manager.py:1521)
+[2026-11-20 07:39:45,676] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       intvty  p50=     32  p75=     34  p95=       37  p99=       41  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:39:45,676] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       isl     p50= 52,336  p75= 73,298  p90=  103,433  p99=  225,403  (tokens) (records_manager.py:1521)
+[2026-11-20 07:39:45,677] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       osl     p50=    134  p75=    275  p90=      464  p99=    6,599  (tokens) (records_manager.py:1521)
+[2026-11-20 07:39:45,677] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       tot     in=3,991,076  out=33,963 (records_manager.py:1521)
+[2026-11-20 07:39:45,677] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       trace  theoretical_prefix_cache_hit=94.9% (records_manager.py:1521)
+[2026-11-20 07:39:45,677] [ais_bench] [[32mINFO[0m] 07:39:45.676 INFO       srv    prefix_cache_hit=89.3% unique_in_srv=452,594 kv_usage=21.9% queue=1r/0w tput_in_srv=4,922/s tput_out_srv=41/s (records_manager.py:1521)
+[2026-11-20 07:40:15,686] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO     [realtime 14:47 profiling] (records_manager.py:1521)
+[2026-11-20 07:40:15,686] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       rps=0.0 (avg 0.1)  tput_in=4,945/s  tput_out=42/s  done=58 ok=58 err=0 (records_manager.py:1521)
+[2026-11-20 07:40:15,686] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       ttft    p50=1,012ms  p75=2,638ms  p95=  3,952ms  p99= 27,874ms (records_manager.py:1521)
+[2026-11-20 07:40:15,687] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       itl     p50=   31ms  p75=   34ms  p95=     45ms  p99=     57ms (records_manager.py:1521)
+[2026-11-20 07:40:15,687] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       e2e     p50=6,072ms  p75=9,843ms  p95=139,772ms  p99=223,300ms (records_manager.py:1521)
+[2026-11-20 07:40:15,687] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       intvty  p50=     32  p75=     34  p95=       37  p99=       41  (1/tpot tok/s) (records_manager.py:1521)
+[2026-11-20 07:40:15,687] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       isl     p50= 52,336  p75= 73,298  p90=  103,433  p99=  225,403  (tokens) (records_manager.py:1521)
+[2026-11-20 07:40:15,687] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       osl     p50=    134  p75=    275  p90=      464  p99=    6,599  (tokens) (records_manager.py:1521)
+[2026-11-20 07:40:15,687] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       tot     in=3,991,076  out=33,963 (records_manager.py:1521)
+[2026-11-20 07:40:15,687] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       trace  theoretical_prefix_cache_hit=94.9% (records_manager.py:1521)
+[2026-11-20 07:40:15,687] [ais_bench] [[32mINFO[0m] 07:40:15.686 INFO       srv    prefix_cache_hit=89.3% unique_in_srv=452,594 kv_usage=21.9% queue=1r/0w tput_in_srv=4,755/s tput_out_srv=41/s (records_manager.py:1521)
+[2026-11-20 07:40:27,901] [ais_bench] [[32mINFO[0m] 07:40:27.900 INFO     Timeout of 899.99450967s elapsed for event 'profiling phase sending' (runner.py:1224)
+[2026-11-20 07:40:27,901] [ais_bench] [[32mINFO[0m] 07:40:27.901 NOTICE   Phase profiling (profiling) sending complete | sent=59, completed=58, in_flight=1 | sessions: sent=1, completed=0 | timeout_triggered=True (runner.py:1047)
+[2026-11-20 07:40:27,901] [ais_bench] [[32mINFO[0m] 07:40:27.901 INFO     Waiting for event 'profiling phase credits returned' with timeout of 29.997410660000014s (runner.py:1236)
+[2026-11-20 07:40:27,902] [ais_bench] [[32mINFO[0m] 07:40:27.902 INFO     Sent 59 requests. Waiting for all to complete... (records_manager.py:1188)
+[2026-11-20 07:40:28,812] [ais_bench] [[32mINFO[0m] 07:40:28.812 NOTICE   Phase profiling (profiling) complete | completed=59, cancelled=0, errors=0 | sessions: completed=0, cancelled=0 | elapsed=900.91s (runner.py:1170)
+[2026-11-20 07:40:28,812] [ais_bench] [[32mINFO[0m] 07:40:28.812 INFO     Global system-idle cap summary: limit=10s, jumps=2, skipped=1231.429s (agentic_replay.py:957)
+[2026-11-20 07:40:28,813] [ais_bench] [[32mINFO[0m] 07:40:28.813 INFO     BranchOrchestrator stats: spawned=3 completed=3 errored=0 suspended=1 resumed=1 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0 (branch_orchestrator.py:1876)
+[2026-11-20 07:40:28,813] [ais_bench] [[32mINFO[0m] 07:40:28.813 INFO     Session-tree slots for phase profiling: peak_open=1 (target concurrency 1); released 1 still-open at teardown; late_events=0 (runner.py:556)
+[2026-11-20 07:40:28,813] [ais_bench] [[32mINFO[0m] 07:40:28.813 NOTICE   All credits completed (phase_orchestrator.py:252)
+[2026-11-20 07:40:28,813] [ais_bench] [[32mINFO[0m] 07:40:28.813 INFO     Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1795159527899074020, sent_end_ns=1795160427901074470, requests_end_ns=1795160428812062470, baseline_start_ns=1795159527899017100, baseline_end_ns=1795160428812075050, total_expected_requests=None, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=59, final_requests_cancelled=0, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=True, grace_period_timeout_triggered=False, was_cancelled=False, records_end_ns=None, success_records=58, error_records=0) (records_manager.py:1216)
+[2026-11-20 07:40:28,813] [ais_bench] [[32mINFO[0m] 07:40:28.813 NOTICE   All requests have completed, please wait for the results to be processed (currently 58 of 59 records processed)... (records_manager.py:1227)
+[2026-11-20 07:40:28,813] [ais_bench] [[32mINFO[0m] 07:40:28.813 INFO     Received credits complete from 'timing_manager' (system_controller.py:448)
+[2026-11-20 07:40:28,814] [ais_bench] [[32mINFO[0m] 07:40:28.813 INFO     All credits complete, please wait for the results to be processed... (records_manager.py:1253)
+[2026-11-20 07:40:28,862] [ais_bench] [[32mINFO[0m] 07:40:28.862 INFO     Processed 59 valid requests and 0 errors (59 total). (records_manager.py:1084)
+[2026-11-20 07:40:28,862] [ais_bench] [[32mINFO[0m] 07:40:28.862 INFO     Received all records, processing now... (records_manager.py:1090)
+[2026-11-20 07:40:28,863] [ais_bench] [[32mINFO[0m] 07:40:28.863 INFO     Server Metrics: Profiling complete, capturing final metrics... (manager.py:355)
+[2026-11-20 07:40:28,864] [ais_bench] [[32mINFO[0m] 07:40:28.864 INFO     Waiting 1.9s for server metrics flush period... (records_manager.py:1144)
+[2026-11-20 07:40:30,813] [ais_bench] [[32mINFO[0m] 07:40:30.812 INFO     Processing records results... (records_manager.py:2259)
+[2026-11-20 07:40:31,341] [ais_bench] [[32mINFO[0m] 07:40:31.340 INFO     Profiling metric coverage passed for 'profiling': TTFT=91.0%, inter-token latency=100.0% (required=95.0%). (records_manager.py:1990)
+[2026-11-20 07:40:31,587] [ais_bench] [[32mINFO[0m] 07:40:31.586 INFO     Waiting for result domains: server_metrics (system_controller.py:869)
+[2026-11-20 07:40:35,863] [ais_bench] [[32mINFO[0m] 07:40:35.863 INFO     _finalize_and_process_results completed (records_manager.py:1151)
+[2026-11-20 07:40:37,148] [ais_bench] [[32mINFO[0m] 07:40:37.148 INFO     All results received, initiating shutdown (system_controller.py:864)
+[2026-11-20 07:40:37,652] [ais_bench] [[32mINFO[0m] 07:40:37.652 WARNING  Service worker process (pid: 1593311) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+[2026-11-20 07:40:37,787] [ais_bench] [[32mINFO[0m] 07:40:37.786 INFO     Exporting all records (exporter_manager.py:69)
+[2026-11-20 07:40:39,177] [ais_bench] [[32mINFO[0m] 07:40:39.176 INFO     Exporting console data (exporter_manager.py:326)
+[2026-11-20 07:40:39,248] [ais_bench] [[32mINFO[0m] 
+[2026-11-20 07:40:39,248] [ais_bench] [[32mINFO[0m] 
+[2026-11-20 07:40:39,248] [ais_bench] [[32mINFO[0m]                                                LLM Metrics: Effective
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] ┃                                    Metric ┃        avg ┃      min ┃        max ┃        p99 ┃        p90 ┃        p50 ┃       std ┃
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] │          Effective Concurrency (requests) │       1.49 │     0.00 │       3.00 │       3.00 │       3.00 │       1.00 │      0.84 │
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] │  Effective Decode Throughput (tokens/sec) │      40.68 │     0.00 │   8,868.05 │     128.37 │      83.09 │      37.46 │     36.56 │
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] │ Effective Prefill Throughput (tokens/sec) │   4,684.58 │     0.00 │ 151,307.22 │  83,402.39 │   3,694.32 │       0.00 │ 16,065.70 │
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] │   Effective Decode Concurrency (requests) │       1.32 │     0.00 │       3.00 │       3.00 │       3.00 │       1.00 │      0.83 │
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] │  Effective Prefill Concurrency (requests) │       0.17 │     0.00 │       2.00 │       1.00 │       1.00 │       0.00 │      0.40 │
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] │   Effective Total Throughput (tokens/sec) │   4,725.26 │     0.00 │ 151,307.22 │  83,457.31 │   3,694.32 │      33.62 │ 16,063.45 │
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] │      Effective Decode Throughput Per User │      28.12 │     0.00 │   3,075.14 │      50.95 │      42.27 │      33.69 │     17.14 │
+[2026-11-20 07:40:39,249] [ais_bench] [[32mINFO[0m] │                         (tokens/sec/user) │            │          │            │            │            │            │           │
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m] │     Effective Prefill Throughput Per User │   4,467.72 │     0.00 │ 151,307.22 │  79,735.45 │   3,694.32 │       0.00 │ 15,391.29 │
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m] │                         (tokens/sec/user) │            │          │            │            │            │            │           │
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m] │                 Tokens In Flight (tokens) │ 200,024.92 │     0.00 │ 294,577.95 │ 293,857.15 │ 231,653.10 │ 220,932.96 │ 57,852.74 │
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m] │         Effective Latency (CO-aware) (ms) │  22,718.67 │ 3,240.21 │ 246,414.90 │ 222,900.70 │  33,132.04 │   6,146.31 │ 49,252.32 │
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m] └───────────────────────────────────────────┴────────────┴──────────┴────────────┴────────────┴────────────┴────────────┴───────────┘
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m]                                               LLM Metrics: Active
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m] ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m] ┃                                 Metric ┃       avg ┃      min ┃        max ┃        p99 ┃       p90 ┃       p50 ┃       std ┃
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m] ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+[2026-11-20 07:40:39,250] [ais_bench] [[32mINFO[0m] │  Active Decode Throughput (tokens/sec) │     45.57 │     0.00 │   8,868.05 │     128.54 │     83.71 │     38.12 │     35.70 │
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] │ Active Prefill Throughput (tokens/sec) │ 29,343.56 │ 3,694.32 │ 151,307.22 │ 151,307.22 │ 76,130.58 │ 26,027.90 │ 29,885.80 │
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] │      Active Decode Throughput Per User │     31.50 │     0.00 │   3,075.14 │      51.15 │     42.32 │     33.91 │     14.93 │
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] │                      (tokens/sec/user) │           │          │            │            │           │           │           │
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] │     Active Prefill Throughput Per User │ 27,985.17 │ 3,694.32 │ 151,307.22 │ 151,307.22 │ 71,156.67 │ 20,134.70 │ 28,735.27 │
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] │                      (tokens/sec/user) │           │          │            │            │           │           │           │
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] │   Active Total Throughput (tokens/sec) │  4,864.51 │    17.28 │ 151,307.22 │  83,457.31 │  3,694.32 │     33.62 │ 16,277.62 │
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] └────────────────────────────────────────┴───────────┴──────────┴────────────┴────────────┴───────────┴───────────┴───────────┘
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m]                                                  LLM Metrics: Usage
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] ┃                                  Metric ┃          avg ┃       min ┃        max ┃        p99 ┃        p90 ┃       p50 ┃       std ┃
+[2026-11-20 07:40:39,251] [ais_bench] [[32mINFO[0m] ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │            Usage Prompt Tokens (tokens) │    71,532.24 │ 36,364.00 │ 229,326.00 │ 229,169.40 │ 106,476.40 │ 52,604.00 │ 50,364.65 │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │ Usage Prompt Cache Read Tokens (tokens) │    63,861.15 │      0.00 │ 228,864.00 │ 224,409.60 │  93,081.60 │ 47,616.00 │ 46,616.82 │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │        Usage Completion Tokens (tokens) │       622.19 │     31.00 │   8,160.00 │   6,571.96 │     926.80 │    137.00 │  1,450.65 │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │             Usage Total Tokens (tokens) │    72,154.42 │ 36,485.00 │ 232,072.00 │ 231,338.30 │ 108,815.40 │ 52,776.00 │ 51,190.57 │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │      Total Usage Prompt Tokens (tokens) │ 4,220,402.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │    Total Usage Prompt Cache Read Tokens │ 3,767,808.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │                                (tokens) │              │           │            │            │            │           │           │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │       Overall Usage Prompt Cache Read % │        89.28 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │                                     (%) │              │           │            │            │            │           │           │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │  Total Usage Completion Tokens (tokens) │    36,709.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,252] [ais_bench] [[32mINFO[0m] │       Total Usage Total Tokens (tokens) │ 4,257,111.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] └─────────────────────────────────────────┴──────────────┴───────────┴────────────┴────────────┴────────────┴───────────┴───────────┘
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m]                                                        LLM Metrics
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] ┃                                         Metric ┃       avg ┃       min ┃        max ┃        p99 ┃        p90 ┃       p50 ┃       std ┃
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] │                       Time to First Token (ms) │  2,568.11 │    466.34 │  58,892.04 │  27,329.52 │   3,266.10 │  1,019.66 │  7,476.68 │
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] │                      Time to Second Token (ms) │     21.97 │      0.16 │     337.80 │     334.56 │       4.78 │      0.88 │     76.91 │
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] │                Time to First Output Token (ms) │  2,568.11 │    466.34 │  58,892.04 │  27,329.52 │   3,266.10 │  1,019.66 │  7,476.68 │
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] │                           Request Latency (ms) │ 22,716.00 │  3,239.05 │ 246,402.25 │ 222,894.21 │  33,128.89 │  6,144.14 │ 49,250.38 │
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] │                           Decode Duration (ms) │ 20,147.89 │    698.96 │ 244,102.60 │ 219,922.74 │  31,489.70 │  4,618.08 │ 46,438.48 │
+[2026-11-20 07:40:39,253] [ais_bench] [[32mINFO[0m] │                      Full Decode Duration (ms) │ 20,147.97 │    699.07 │ 244,102.73 │ 219,922.94 │  31,489.77 │  4,618.14 │ 46,438.50 │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │                       Inter Token Latency (ms) │     33.04 │     23.30 │      57.88 │      57.44 │      38.70 │     31.34 │      6.30 │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │              Full-Response Inter Token Latency │     33.04 │     23.30 │      57.88 │      57.44 │      38.70 │     31.34 │      6.30 │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │                                           (ms) │           │           │            │            │            │           │           │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │               Output Token Throughput Per User │     31.10 │     17.28 │      42.92 │      40.79 │      35.10 │     31.91 │      4.54 │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │                              (tokens/sec/user) │           │           │            │            │            │           │           │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │  E2E Output Token Throughput (tokens/sec/user) │     24.63 │      5.99 │      34.33 │      33.63 │      30.85 │     25.19 │      5.24 │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │ Full-Response Output Token Throughput Per User │     31.10 │     17.28 │      42.91 │      40.78 │      35.10 │     31.91 │      4.54 │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │                              (tokens/sec/user) │           │           │            │            │            │           │           │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │                Output Sequence Length (tokens) │    622.19 │     31.00 │   8,160.00 │   6,571.96 │     926.80 │    137.00 │  1,450.65 │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │                 Input Sequence Length (tokens) │ 71,532.24 │ 36,364.00 │ 229,326.00 │ 229,169.40 │ 106,476.40 │ 52,604.00 │ 50,364.65 │
+[2026-11-20 07:40:39,254] [ais_bench] [[32mINFO[0m] │           Output Token Throughput (tokens/sec) │     40.75 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] │            Input Token Throughput (tokens/sec) │  4,684.58 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] │              Request Throughput (requests/sec) │      0.07 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] │                         Request Error Rate (%) │      0.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] │                       Request Count (requests) │     59.00 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] │               Theoretical Prefix Cache Hit (%) │     94.97 │       N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] └────────────────────────────────────────────────┴───────────┴───────────┴────────────┴────────────┴────────────┴───────────┴───────────┘
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] 
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] CLI Command: aiperf profile --url 'http://127.0.0.1:8000' --endpoint '/v1/chat/completions' --model
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] 'qwen3.8' --concurrency 1 --output-artifact-dir
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] '/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/202611
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] 20_072402/performances/agentx_256k_batchsize_1/agentx_raw' --public-dataset
+[2026-11-20 07:40:39,255] [ais_bench] [[32mINFO[0m] 'semianalysis_cc_traces_weka_062126_256k' --tokenizer '/mnt/weight/Qwen3.8-27B-w8a8'
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] --benchmark-duration 900.0
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] Benchmark Duration: 900.89 sec
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] CSV Export:
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/2026112
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] 0_072402/performances/agentx_256k_batchsize_1/agentx_raw/profile_export_aiperf.csv
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] JSON Export:
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/2026112
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] 0_072402/performances/agentx_256k_batchsize_1/agentx_raw/profile_export_aiperf.json
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] Server Metrics CSV Export:
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/2026112
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] 0_072402/performances/agentx_256k_batchsize_1/agentx_raw/server_metrics_export.csv
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] Server Metrics JSON Export:
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/2026112
+[2026-11-20 07:40:39,256] [ais_bench] [[32mINFO[0m] 0_072402/performances/agentx_256k_batchsize_1/agentx_raw/server_metrics_export.json
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] Timeslice CSV Export:
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/2026112
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] 0_072402/performances/agentx_256k_batchsize_1/agentx_raw/profile_export_aiperf_timeslices.csv
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] Timeslice JSON Export:
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/2026112
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] 0_072402/performances/agentx_256k_batchsize_1/agentx_raw/profile_export_aiperf_timeslices.json
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] Log File:
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] /home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/2026112
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] 0_072402/performances/agentx_256k_batchsize_1/agentx_raw/logs/aiperf.log
+[2026-11-20 07:40:39,257] [ais_bench] [[32mINFO[0m] 
+[2026-11-20 07:40:39,335] [ais_bench] [[32mINFO[0m] AgentX run_id=agentx_256k_batchsize_1 concurrency=1 status=completed parse=success valid=True scope=official_agentx manifest=/home/yangcheng/aisbench/benchmark/agentx_e2e_runs/nightly_20261120_072401/B11_benchmark_bs1/20261120_072402/performances/agentx_256k_batchsize_1/manifest.json
+[2026-11-20 07:40:39,335] [ais_bench] [[32mINFO[0m] AgentX performance task completed.
+[2026-11-20 07:40:39,340] [ais_bench] [[32mINFO[0m] AgentX summary printed for 1 run(s)
+Summarizing AgentX performance results...
++---------+-----------------------------------------+---------------+-----------+-------------------+--------------------+
+| model   | dataset                                 |   concurrency | status    | benchmark_valid   | comparison_scope   |
++=========+=========================================+===============+===========+===================+====================+
+| qwen3.8 | semianalysis_cc_traces_weka_062126_256k |             1 | completed | True              | official_agentx    |
++---------+-----------------------------------------+---------------+-----------+-------------------+--------------------+
+
+run_id: agentx_256k_batchsize_1
+manifest_path: performances/agentx_256k_batchsize_1/manifest.json
+raw_summary_path: performances/agentx_256k_batchsize_1/agentx_summary.json
+summary_csv_path: performances/agentx_256k_batchsize_1/agentx_summary.csv

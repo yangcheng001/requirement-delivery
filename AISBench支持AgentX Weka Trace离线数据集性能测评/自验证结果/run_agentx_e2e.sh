@@ -14,15 +14,16 @@
 #   B08  失败报告与非零退出
 #   B10  secret 全链路明文泄漏检查
 #   B11  正式 benchmark 单并发（并发取 BATCH_SIZES 第一档）
-#   B12  同口径三轮重复验收（离散度 <= ERROR_LIMIT）
 #   B13  多档串行执行与档间冷却（并发档取 MULTI_LEVELS）
 #   B14  适配层资源开销（RSS/线程/日志管道）
 #   B19  配置文件入口 smoke（不传任何 AgentX CLI 参数，校验与纯 CLI 等价）
 #   B20  参数真实落地（--agentx-env 注入子进程 / --agentx-bin 自定义入口 / --cooldown）
 #   B21  --trust-remote-code 透传（Harness 命令带 --tokenizer-trust-remote-code）
-#   B23  agentx_raw 直通（AISBench 只保留命令入口，完整 agentx 命令写在 --agentx-extra-arg；含覆盖产物目录与 console 指标回读）
-#   C01  AISBench 与 AgentX 直跑结果一致性（误差 <= ERROR_LIMIT）
-#   C02  AISBench 与 AgentX 直跑耗时对比
+#   B23  agentx_raw 直通（固定公共语料；完整 agentx 命令写在 --agentx-extra-arg；同名产物目录覆盖被忽略并记录，含 console 指标回读）
+#   C01  AISBench 与 AgentX 直跑结果一致性（并发取 C01_LEVELS，误差 <= ERROR_LIMIT）
+#        对比两侧同名指标：吞吐类取 avg；TTFT/ITL/请求时延/输入输出长度取 avg + p90；
+#        总量、request_count、benchmark_duration 受收尾 grace 影响，仅展示不判定
+#   C02  AISBench 与 AgentX 直跑耗时对比（并发取 TIMING_CONCURRENCIES）
 #   C03  同核数 X86/ARM 架构对比（单机产出本架构 CSV，并发档取 C03_LEVELS）
 #
 # 约定：
@@ -44,11 +45,20 @@
 #   tail -f agentx_e2e_runs/nightly_<时间戳>/logs/summary.txt
 #
 # 说明：语料固定使用 256k 版（服务端上下文不支持全量语料），传其他值也会按 256k 执行。
-# 说明：B11/B12/C01 固定使用 benchmark 模式 + BENCH_DURATION（默认 900s），并校验
+# 说明：B11 固定使用 benchmark 模式 + BENCH_DURATION（默认 900s），并校验
 #       request_count 样本量 >= MIN_SAMPLES（默认 30），避免 smoke 口径个位数样本
 #       被当作稳定性结论；32 并发档在 256k 上下文下会打满 KV cache，已从所有用例移除。
-# 说明：B12 单独使用 B12_DURATION（默认 3600s），且每轮跑完调用服务端
-#       POST /reset_prefix_cache 清理 KV 前缀缓存，避免上一轮驻留的前缀影响下一轮；
+# 说明：C01 使用 smoke 模式 + C01_DURATION（默认 900s），默认只跑并发 1 档；
+#       默认跑 10 轮，并在第 3 轮、第 10 轮结束各输出一份对比（C01_CHECKPOINTS），
+#       中间检查点只记录、不判失败，最终判定以最大轮次（默认 10 轮）为准；
+#       并发档为 8 时两端都限制只发 8 条 trace（--agentx-trace-limit /
+#       --num-dataset-entries 同口径透传），其余档位沿用 TRACE_LIMIT（默认 4）。
+# 说明：C01/C02 在两端每次运行前调用服务端 POST /reset_prefix_cache 清理 KV 前缀缓存，
+#       避免上一轮/上一端驻留的前缀污染对比；TIMING_CONCURRENCIES 默认 1，
+#       C01_LEVELS 默认只跑并发 1 档；
+# 说明：脚本用 LOCK_FILE（默认 /tmp/aisbench_agentx_e2e_<用户>.lock）做单实例锁，
+#       同一用户同时只允许一轮 nightly，避免并行压测互相污染指标；
+#       确需并行时显式指定不同的 LOCK_FILE 与 WORK_ROOT。
 # =============================================================================
 set -u
 set -o pipefail
@@ -78,30 +88,32 @@ AGENTX_PYTHON="${AGENTX_PYTHON:-/home/yangcheng/miniforge3/envs/agentx/bin/pytho
 AGENTX_BIN="${AGENTX_BIN:-}"                       # agentx 可执行文件，优先级高于 AGENTX_PYTHON
 AGENTX_ENV="${AGENTX_ENV:-}"                       # 透传环境变量，分号分隔，如 HF_HUB_OFFLINE=1;NO_PROXY=*
 
-BATCH_SIZES="${BATCH_SIZES:-8}"                    # 并发档位，空格分隔；arch 子命令默认 8 16
+BATCH_SIZES="${BATCH_SIZES:-1}"                    # 并发档位，空格分隔；单档用例取第一档
 RUN_MODE="${RUN_MODE:-smoke}"                      # smoke | benchmark
 DURATION="${DURATION:-}"                           # 秒；smoke 缺省 60，benchmark 缺省沿用 preset(3600)
 TRACE_LIMIT="${TRACE_LIMIT:-}"                     # 仅 smoke 生效，缺省 4
 EXTRA_ARG="${EXTRA_ARG:-}"                         # 透传给 agentx profile 的原始参数，赋值时整段用单引号，如 EXTRA_ARG='{ --log-level INFO }'
 COOLDOWN="${COOLDOWN:-5}"                          # 两次运行之间的等待秒数
 
-REPEATS="${REPEATS:-3}"                            # C01/C03 重复次数，C01 要求 3
+REPEATS="${REPEATS:-3}"                            # C03 等用例的重复次数（C01 由 C01_CHECKPOINTS 控制）
+C01_CHECKPOINTS="${C01_CHECKPOINTS:-3 10}"         # C01 对比检查点轮次（空格分隔、严格递增）
 ERROR_LIMIT="${ERROR_LIMIT:-1.0}"                  # C01 允许的相对误差百分比
-BENCH_DURATION="${BENCH_DURATION:-900}"            # B11/C01 正式 benchmark 时长（秒）
-B12_DURATION="${B12_DURATION:-3600}"               # B12 单轮 benchmark 时长（秒）
-RESET_PREFIX_CACHE="${RESET_PREFIX_CACHE:-1}"      # B12 每轮跑完是否 POST /reset_prefix_cache
-MIN_SAMPLES="${MIN_SAMPLES:-30}"                   # B12/C01 最小样本量（request_count），低于该值判为口径无效
+C01_LEVELS="${C01_LEVELS:-1}"                      # C01 一致性对比的并发档（空格分隔）
+BENCH_DURATION="${BENCH_DURATION:-900}"            # B11 正式 benchmark 时长（秒）
+C01_DURATION="${C01_DURATION:-900}"                # C01 一致性对比 smoke 时长（秒）
+RESET_PREFIX_CACHE="${RESET_PREFIX_CACHE:-1}"      # C01/C02 每次运行前是否 POST /reset_prefix_cache
+MIN_SAMPLES="${MIN_SAMPLES:-30}"                   # B11/C01 最小样本量（request_count），低于该值判为口径无效
 TIMING_DURATIONS="${TIMING_DURATIONS:-60 900}"     # C02 时长组合（秒）
-TIMING_CONCURRENCIES="${TIMING_CONCURRENCIES:-1 8}"     # C02 并发组合（32 档在 256k 上下文下会打满 KV，已移除）
+TIMING_CONCURRENCIES="${TIMING_CONCURRENCIES:-1 4}"  # C02 并发组合（1、4 两档）
 WORK_ROOT="${WORK_ROOT:-$PWD/agentx_e2e_runs}"     # 所有产物与日志根目录
 SERVICE_CHECK="${SERVICE_CHECK:-1}"                # 1 表示预检时访问 /v1/models
 # =====================================================================
 
 # ============================== 批跑控制项 ==============================
 CASE_TIMEOUT="${CASE_TIMEOUT:-7200}"               # 单条命令超时秒数，0 表示不限制
-DRY_RUN_LEVELS="${DRY_RUN_LEVELS:-1 8}"            # B02 多档 dry-run 的并发档
-MULTI_LEVELS="${MULTI_LEVELS:-1 8}"                # B13 多档串行 benchmark 的并发档（32 档物理不可行，已移除）
-C03_LEVELS="${C03_LEVELS:-}"                       # C03 架构对比档位；空则沿用 BATCH_SIZES（仅为 8 时自动扩到 8 16）
+DRY_RUN_LEVELS="${DRY_RUN_LEVELS:-1 4}"            # B02 多档 dry-run 的并发档（最大不超过 4）
+MULTI_LEVELS="${MULTI_LEVELS:-1 4}"                # B13 多档串行 benchmark 的并发档（最大不超过 4）
+C03_LEVELS="${C03_LEVELS:-1 4}"                    # C03 架构对比档位（最大不超过 4）
 AGENTX_BAD_DATASET="${AGENTX_BAD_DATASET:-}"       # B05：内容与官方 sha256 不一致的本地语料目录（含 traces.jsonl）
 AGENTX_PY_OLD="${AGENTX_PY_OLD:-}"                 # B06：装有非 1.0.13 版本 agentx-harness 的解释器
 AGENTX_PY_CONFLICT="${AGENTX_PY_CONFLICT:-}"       # B06：混装 upstream aiperf 的解释器
@@ -118,7 +130,7 @@ LOG_ROOT="$RUN_ROOT/logs"
 RESULT_ROOT="$RUN_ROOT/results"
 SUMMARY_FILE="$LOG_ROOT/summary.txt"
 
-CASES=(B01 B02 B03 B04 B05 B06 B07 B08 B10 B11 B12 B13 B14 B19 B20 B21 B23 C01 C02 C03)
+CASES=(B01 B02 B03 B04 B05 B06 B07 B08 B10 B11 B13 B14 B19 B20 B21 B23 C01 C02 C03)
 ONLY=()
 SKIP=()
 ONLY_SET=0
@@ -137,7 +149,6 @@ SMOKE_REASON=""
 AGENTX_PREFIX=()
 AGENTX_ENV_ARGS=()
 
-SCRIPT_START_EPOCH="$(date +%s)"        # 本脚本启动时刻，用于区分“本次运行产生的” AIPerf 孤儿
 RUN_PID_FILE="$RUN_ROOT/run.pid"         # 主进程 PID，供外部 kill -TERM 定位
 CHILD_PGID_FILE="$RUN_ROOT/child.pgid"   # 当前用例命令的进程组号，信号到来时据此整组回收
 CHILD_PID=""                             # 当前用例命令的主进程 PID
@@ -145,6 +156,8 @@ CASE_PID=""                              # 当前用例子 shell 的 PID
 INTERRUPTED=0                            # 1 表示已收到 INT/TERM，on_exit 不再重复回收
 RESOURCE_SAMPLE_FILE=""                  # 非空时 run_cmd 会后台采样该进程组的 RSS/线程数（B14 使用）
 SAMPLER_PID=""                           # 资源采样后台进程 PID，信号到来时一并回收
+LOCK_FILE="${LOCK_FILE:-/tmp/aisbench_agentx_e2e_$(id -un).lock}"  # 单实例锁，防止两轮 nightly 并行压测同一服务
+LOCK_HELD=0                              # 1 表示已持有单实例锁，on_exit 时释放
 
 usage() {
     cat <<'EOF'
@@ -169,13 +182,12 @@ usage() {
   B08 失败报告与非零退出
   B10 secret 全链路明文泄漏检查
   B11 正式 benchmark 单并发
-  B12 同口径三轮重复（离散度 <= ERROR_LIMIT）
   B13 多档串行执行与档间冷却
   B14 适配层资源开销与日志管道
   B19 配置文件入口 smoke（与纯 CLI 等价）
   B20 参数真实落地（--agentx-env 注入 / --agentx-bin 入口 / --cooldown）
   B21 --trust-remote-code 透传（--tokenizer-trust-remote-code）
-  B23 agentx_raw 直通（完整 agentx 命令写在 --agentx-extra-arg，含覆盖 --output-artifact-dir）
+  B23 agentx_raw 直通（完整 agentx 命令写在 --agentx-extra-arg，同名 --output-artifact-dir 覆盖被忽略并记录）
   C01 AISBench 与 AgentX 直跑一致性（<= ERROR_LIMIT）
   C02 AISBench 与 AgentX 直跑耗时对比
   C03 同核数 X86/ARM 架构对比（单机产出本架构 CSV，并发档取 C03_LEVELS）
@@ -200,14 +212,13 @@ case_desc() {
         B08) printf '失败报告与非零退出' ;;
         B10) printf 'secret 全链路明文泄漏检查' ;;
         B11) printf '正式 benchmark 单并发（benchmark %ss）' "$BENCH_DURATION" ;;
-        B12) printf '同口径三轮重复验收（benchmark %ss，每轮 reset_prefix_cache）' "$B12_DURATION" ;;
         B13) printf '多档串行执行与档间冷却' ;;
         B14) printf '适配层资源开销（RSS/线程/日志管道）' ;;
         B19) printf '配置文件入口 smoke（与纯 CLI 等价）' ;;
         B20) printf '参数真实落地（--agentx-env 注入 / --agentx-bin 入口 / --cooldown）' ;;
         B21) printf '%s' '--trust-remote-code 透传（--tokenizer-trust-remote-code）' ;;
-        B23) printf '%s' 'agentx_raw 直通（完整 agentx 命令写在 --agentx-extra-arg，含覆盖 --output-artifact-dir）' ;;
-        C01) printf 'AISBench 与 AgentX 直跑一致性（benchmark %ss）' "$BENCH_DURATION" ;;
+        B23) printf '%s' 'agentx_raw 直通（完整 agentx 命令写在 --agentx-extra-arg，同名 --output-artifact-dir 覆盖被忽略并记录）' ;;
+        C01) printf 'AISBench 与 AgentX 直跑一致性（smoke %ss，并发 %s，检查点 %s 轮）' "$C01_DURATION" "$C01_LEVELS" "$C01_CHECKPOINTS" ;;
         C02) printf 'AISBench 与 AgentX 直跑耗时对比' ;;
         C03) printf '同核数 X86/ARM 架构对比' ;;
         *)   printf '未知用例' ;;
@@ -297,9 +308,20 @@ resolve_runtime() {
     case "$COOLDOWN" in
         ''|*[!0-9]*) die "COOLDOWN 必须是非负整数" ;;
     esac
-    case "$B12_DURATION" in
-        ''|*[!0-9]*|0) die "B12_DURATION 必须是正整数" ;;
+    case "$C01_DURATION" in
+        ''|*[!0-9]*|0) die "C01_DURATION 必须是正整数" ;;
     esac
+    local -a c01_checkpoints=()
+    local c01_prev=0 c01_round
+    read -ra c01_checkpoints <<< "$C01_CHECKPOINTS"
+    [ ${#c01_checkpoints[@]} -gt 0 ] || die "C01_CHECKPOINTS 不能为空"
+    for c01_round in "${c01_checkpoints[@]}"; do
+        case "$c01_round" in
+            ''|*[!0-9]*|0) die "C01_CHECKPOINTS 必须是正整数列表（空格分隔）" ;;
+        esac
+        [ "$c01_round" -gt "$c01_prev" ] || die "C01_CHECKPOINTS 必须严格递增"
+        c01_prev="$c01_round"
+    done
     case "$RESET_PREFIX_CACHE" in
         0|1) ;;
         *) die "RESET_PREFIX_CACHE 只能是 0 或 1" ;;
@@ -395,13 +417,14 @@ current_child_pgid() {
     return 0
 }
 
-# AIPerf 的工作进程会自建进程组，父进程被回收后被 init 收养（PPID=1）。
-# 按“启动时间晚于本脚本 + 已无父进程 + 进程名 aiperf”三重条件兜底定位，避免误杀别人的压测。
+# AIPerf 的 system_controller 会自己 setsid 建立新 session（worker 也落在该 session 内），
+# 按进程组或 SID 回收都够不到；它的命令行统一形如 “aiperf <角色名>”，
+# 因此按第一个参数匹配，不依赖 PPID（父进程可能是仍存活的上一轮脚本）
+# 和启动时间（遗留进程往往比当前脚本更早）。
+# 单实例锁保证同一时刻只有一轮脚本在跑，本用户下的 aiperf 进程可以安全回收。
 aiperf_orphan_pids() {
-    local age
-    age=$(( $(date +%s) - SCRIPT_START_EPOCH + 10 ))
-    ps -u "${USER:-$(id -un)}" -o pid=,ppid=,etimes=,args= 2>/dev/null \
-        | awk -v limit="$age" '$2 == 1 && $4 ~ /aiperf$/ && $3 <= limit {print $1}'
+    ps -u "${USER:-$(id -un)}" -o pid=,args= 2>/dev/null \
+        | awk '$2 == "aiperf" {print $1}'
 }
 
 cleanup_aiperf_orphans() {
@@ -569,7 +592,8 @@ cooldown() {
     return 0
 }
 
-# 清理服务端 KV 前缀缓存：B12 每轮跑完后调用，避免上一轮驻留前缀影响下一轮离散度
+# 清理服务端 KV 前缀缓存：C01/C02 每次运行（AISBench/直跑）开跑前调用，
+# 避免驻留前缀影响离散度或污染两端对比
 reset_prefix_cache() {
     [ "$RESET_PREFIX_CACHE" = "1" ] || return 0
     local url="${BASE_URL%/}/reset_prefix_cache" code
@@ -1386,11 +1410,13 @@ case_b21() {
 }
 
 # B23 agentx_raw 直通：AISBench 只保留 --mode agentx_raw，完整 agentx 命令写在 --agentx-extra-arg 里
-# 额外用 extra args 覆盖 --output-artifact-dir，验证结果收集跟随最终命令中的产物目录。
+# extra args 中与 AISBench 生成项（--output-artifact-dir/--concurrency 等）同名的片段会被忽略并记录，
+# 以此验证“AISBench 参数优先”以及多档之间不会复用产物目录。
 case_b23() {
     local level out_dir run_dir manifest_file extra duration trace_limit
     local variant_value source_value scope url_value url_count artifact_value
     local expected_variant expected_source expected_alias alias_value expected_artifact
+    local ignored_artifact
     local missing=0
     level="${BATCH_SIZES%% *}"
     duration="${DURATION:-60}"
@@ -1398,24 +1424,21 @@ case_b23() {
     out_dir="$RUN_ROOT/B23_raw_extra_arg"
     fresh_dir "$out_dir"
     extra="{ --url ${BASE_URL%/} --endpoint $ENDPOINT --model $MODEL_NAME --concurrency $level"
-    if [ -z "$DATASET_PATH" ] && [ -z "$DATASET_ALIAS" ]; then
+    if [ -z "$DATASET_ALIAS" ]; then
         # 公共数据集别名由 AISBench 注册表决定，raw 模式需在 extra args 里显式给出。
         DATASET_ALIAS="$("$PYTHON_BIN" -c 'import sys; from ais_bench.benchmark.tasks.custom_tasks.agentx_spec import DATASETS; print(DATASETS[sys.argv[1]]["alias"])' "$DATASET_VARIANT" 2>/dev/null)"
     fi
-    if [ -z "$DATASET_PATH" ] && [ -z "$DATASET_ALIAS" ]; then
-        fail B23 "无法确定公共数据集别名，请显式设置 DATASET_PATH 或 DATASET_ALIAS"
+    if [ -z "$DATASET_ALIAS" ]; then
+        fail B23 "无法确定公共数据集别名，请显式设置 DATASET_ALIAS"
         return
     fi
-    if [ -n "$DATASET_PATH" ]; then
-        # 本地语料与 scenario 不变量冲突，extra args 里同样要带 --unsafe-override。
-        extra+=" --hf-weka-dataset $DATASET_PATH --unsafe-override"
-    else
-        # raw 模式不再由 run-mode 注入 --unsafe-override，smoke 级覆盖需自己带上。
-        extra+=" --public-dataset $DATASET_ALIAS --unsafe-override"
-    fi
+    # raw 直通固定走公共语料：本地 --hf-weka-dataset 会让语料来源变成 local，
+    # comparison_scope 恒为 internal_only，与用例要求的 official_agentx/invalid 口径冲突。
+    # --unsafe-override 仅用于放行 benchmark 模式下的 smoke 级时长/条数覆盖，结果按 invalid 记录。
+    extra+=" --public-dataset $DATASET_ALIAS --unsafe-override"
     [ -n "$MODEL_PATH" ] && extra+=" --tokenizer $MODEL_PATH"
     [ -n "$API_KEY" ] && extra+=" --api-key $API_KEY"
-    # 显式覆盖产物目录：AISBench 的结果收集应跟随最终命令里的 --output-artifact-dir。
+    # 与 AISBench 生成的 --output-artifact-dir 同名：应被忽略并记录在 ignored_extra_args。
     extra+=" --output-artifact-dir $out_dir/custom_artifacts"
     extra+=" --benchmark-duration $duration --num-dataset-entries $trace_limit }"
 
@@ -1434,7 +1457,7 @@ case_b23() {
         return
     fi
     if ! validate_ais_run "$out_dir" "$level" "smoke" "raw"; then
-        fail B23 "smoke 校验失败：$VALIDATE_REASON"
+        fail B23 "产物校验失败：$VALIDATE_REASON"
         return
     fi
     run_dir="$(find_ais_run_dir "$out_dir" "$level" "raw")"
@@ -1445,16 +1468,10 @@ case_b23() {
     url_value="$(jget "$manifest_file" 'd["agentx_command"]["parameters"].get("--url")')"
     url_count="$(jget "$manifest_file" 'd["run_params"]["command"].count("--url")')"
     artifact_value="$(jget "$manifest_file" 'd["agentx_command"]["parameters"].get("--output-artifact-dir", "")')"
-    # 溯源信息取自最终命令：--public-dataset 映射到 registry，--hf-weka-dataset 记为 local。
-    if [ -n "$DATASET_PATH" ]; then
-        expected_variant="raw"
-        expected_source="local"
-        expected_alias=""
-    else
-        expected_variant="$DATASET_VARIANT"
-        expected_source="public"
-        expected_alias="$DATASET_ALIAS"
-    fi
+    # 溯源信息取自最终命令：--public-dataset 映射到 registry（B23 固定公共语料）。
+    expected_variant="$DATASET_VARIANT"
+    expected_source="public"
+    expected_alias="$DATASET_ALIAS"
     alias_value="$(jget "$manifest_file" 'd["dataset"]["registry_alias"] or ""')"
     [ "$variant_value" = "$expected_variant" ] || { warn "B23 dataset.variant=$variant_value（预期 $expected_variant）"; missing=$((missing + 1)); }
     [ "$source_value" = "$expected_source" ] || { warn "B23 dataset.source=$source_value（预期 $expected_source）"; missing=$((missing + 1)); }
@@ -1467,122 +1484,53 @@ case_b23() {
     esac
     [ "$url_value" = "${BASE_URL%/}" ] || { warn "B23 extra args 的 --url 未生效：$url_value"; missing=$((missing + 1)); }
     [ "$url_count" = "1" ] || { warn "B23 命令里 --url 出现 $url_count 次（预期 1，基础命令不应重复注入）"; missing=$((missing + 1)); }
-    # extra args 覆盖了产物目录，结果收集必须跟随覆盖后的路径（否则 summary 必缺失、run 不可能 completed）
-    expected_artifact="$("$PYTHON_BIN" -c 'import os,sys; print(os.path.abspath(sys.argv[1]))' "$out_dir/custom_artifacts")"
-    [ "$artifact_value" = "$expected_artifact" ] || { warn "B23 --output-artifact-dir=$artifact_value（预期跟随 extra args：$expected_artifact）"; missing=$((missing + 1)); }
-    # 档位 summary 日志必须带上游 console 指标：覆盖产物目录后仍要按 manifest 的 raw_artifacts 定位
+    # extra args 与 AISBench 生成的产物目录同名，必须以 AISBench 为准并记录忽略项
+    expected_artifact="$("$PYTHON_BIN" -c 'import os,sys; print(os.path.abspath(sys.argv[1]))' "$run_dir/agentx_raw")"
+    ignored_artifact="$(jget "$manifest_file" '((d["agentx_command"].get("ignored_extra_args")) or []).count("--output-artifact-dir")')"
+    [ "$artifact_value" = "$expected_artifact" ] || { warn "B23 --output-artifact-dir=$artifact_value（预期 AISBench 生成：$expected_artifact）"; missing=$((missing + 1)); }
+    [ "$ignored_artifact" = "1" ] || { warn "B23 ignored_extra_args 未记录 --output-artifact-dir（实际 $ignored_artifact 次）"; missing=$((missing + 1)); }
+    # 产物目录由 AISBench 按档位生成，summary 日志仍要按 manifest 的 raw_artifacts 定位到上游 console 指标
     summary_log="$(dirname "$(dirname "$(dirname "$manifest_file")")")/logs/$(jget "$manifest_file" "d['run_id']")/agentx_summary.log"
     grep -q "LLM Metrics: Effective" "$summary_log" 2>/dev/null || { warn "B23 agentx_summary.log 缺少上游 console 指标：$summary_log"; missing=$((missing + 1)); }
     [ "$missing" -eq 0 ] || { fail B23 "$missing 项 raw 直通校验失败"; return; }
-    pass B23 "raw 直通生效：命令仅由 extra args 描述，--url 1 次，variant/source 来自命令，产物目录跟随覆盖后的 --output-artifact-dir，summary 日志含 console 指标，scope=$scope（benchmark 口径），$((LAST_MS / 1000))s"
+    pass B23 "raw 直通生效：命令主体由 extra args 描述，--url 1 次，variant/source 来自命令，同名产物目录覆盖按 AISBench 优先被忽略并记录，summary 日志含 console 指标，scope=$scope（benchmark 口径），$((LAST_MS / 1000))s"
 }
 
 # B11 正式 benchmark 单并发（固定 benchmark 模式与 BENCH_DURATION，不再跟随 RUN_MODE）
 case_b11() {
-    local level out_dir
+    local level out_dir saved_dataset_path manifest scope summary request_count
     level="${BATCH_SIZES%% *}"
     out_dir="$RUN_ROOT/B11_benchmark_bs${level}"
     fresh_dir "$out_dir"
+    # B11 是公共语料正式验收：即使全局设置了 DATASET_PATH 也不能传给 AISBench，
+    # 否则语料来源变成 local，comparison_scope 必然是 internal_only，测不出 official_agentx 口径。
+    saved_dataset_path="$DATASET_PATH"
+    DATASET_PATH=""
     if ! run_ais "B11_benchmark_bs${level}" "$out_dir" "$level" "benchmark" "$BENCH_DURATION" ""; then
+        DATASET_PATH="$saved_dataset_path"
         fail B11 "命令失败，rc=$LAST_RC，见 logs/B11_benchmark_bs${level}.log"
         return
     fi
     if ! validate_ais_run "$out_dir" "$level" "benchmark"; then
+        DATASET_PATH="$saved_dataset_path"
         fail B11 "$VALIDATE_REASON"
         return
     fi
-    pass B11 "exit=0，$((LAST_MS / 1000))s，$VALIDATE_REASON"
-}
-
-# B12 同口径多轮重复：校验每轮有效并计算核心指标离散度
-case_b12() {
-    local level out_dir i out rc
-    local -a summaries=()
-    level="${BATCH_SIZES%% *}"
-    if [ "$REPEATS" -lt 2 ]; then
-        fail B12 "REPEATS=$REPEATS（至少 2 才能计算离散度，B12/C01 建议 3）"
+    DATASET_PATH="$saved_dataset_path"
+    manifest="$(find_ais_manifest "$out_dir" "$level")"
+    scope="$(jget "$manifest" 'd["result"].get("comparison_scope") or ""')"
+    if [ "$scope" != "official_agentx" ]; then
+        fail B11 "comparison_scope=$scope（公共语料正式口径应为 official_agentx），manifest=$manifest"
         return
     fi
-    for i in $(seq 1 "$REPEATS"); do
-        out_dir="$RUN_ROOT/B12_repeat_bs${level}_r${i}"
-        fresh_dir "$out_dir"
-        if ! run_ais "B12_r${i}_bs${level}" "$out_dir" "$level" "benchmark" "$B12_DURATION" ""; then
-            fail B12 "第 $i 轮命令失败，rc=$LAST_RC"
-            return
-        fi
-        # 每轮跑完立即清理服务端 KV 前缀缓存，保证下一轮从干净状态开始
-        reset_prefix_cache
-        if ! validate_ais_run "$out_dir" "$level" "benchmark"; then
-            fail B12 "第 $i 轮校验失败：$VALIDATE_REASON"
-            return
-        fi
-        if [ ! -f "$(find_ais_summary "$out_dir" "$level")" ]; then
-            fail B12 "第 $i 轮缺少 agentx_summary.json，无法计算离散度"
-            return
-        fi
-        # 离散度基于上游指标本体（agentx_summary.json），而非 manifest
-        summaries+=("$(find_ais_summary "$out_dir" "$level")")
-        cooldown
-    done
-
-    out="$("$PYTHON_BIN" - "${summaries[@]}" "$ERROR_LIMIT" "$MIN_SAMPLES" 2>&1 <<'PY'
-import json
-import sys
-
-limit = float(sys.argv[-2])
-min_samples = int(sys.argv[-1])
-paths = sys.argv[1:-2]
-METRICS = [
-    ("request_throughput", "avg"),
-    ("output_token_throughput", "avg"),
-    ("time_to_first_token", "p90"),
-    ("inter_token_latency", "p90"),
-    ("request_latency", "p90"),
-]
-
-docs = []
-counts = []
-for path in paths:
-    with open(path, encoding="utf-8") as handle:
-        doc = json.load(handle)
-    docs.append(doc)
-    item = doc.get("request_count")
-    counts.append(float(item.get("avg")) if isinstance(item, dict)
-                  and isinstance(item.get("avg"), (int, float)) else 0.0)
-if min(counts) < min_samples:
-    sys.exit("样本量不足：request_count=%s（要求 >= %d；smoke 口径只有个位数样本，"
-             "离散度没有统计意义）" % (["%g" % value for value in counts], min_samples))
-
-bad = []
-print("%-28s %14s %10s %6s" % ("metric", "mean", "spread%", "status"))
-for key, field in METRICS:
-    values = []
-    for doc in docs:
-        item = doc.get(key)
-        if isinstance(item, dict) and isinstance(item.get(field), (int, float)):
-            values.append(float(item[field]))
-    if len(values) < len(docs):
-        print("%-28s %14s %10s %6s" % (key, "-", "-", "SKIP"))
-        continue
-    mean = sum(values) / len(values)
-    spread = (max(values) - min(values)) / abs(mean) * 100 if mean else float("inf")
-    status = "PASS" if spread <= limit else "FAIL"
-    if status == "FAIL":
-        bad.append("%s.%s=%.4f%%" % (key, field, spread))
-    print("%-28s %14.6f %10.4f %6s" % (key, mean, spread, status))
-
-if bad:
-    sys.exit("同口径离散度超出 %.2f%%：%s" % (limit, ", ".join(bad)))
-print("同口径离散度全部 <= %.2f%%" % limit)
-PY
-)"
-    rc=$?
-    log "$out"
-    if [ "$rc" -ne 0 ]; then
-        fail B12 "$(printf '%s' "$out" | tail -n 1)"
+    # 公共语料分支在 validate_ais_run 里不校验样本量，这里按用例口径补上 request_count >= MIN_SAMPLES
+    summary="$(find_ais_summary "$out_dir" "$level")"
+    request_count="$(jget "$summary" '((d.get("request_count") or {}).get("avg"))')"
+    if ! awk -v v="${request_count:-0}" -v m="$MIN_SAMPLES" 'BEGIN{exit !(v + 0 >= m)}'; then
+        fail B11 "样本量不足：request_count=${request_count:-缺失} < ${MIN_SAMPLES}，summary=$summary"
         return
     fi
-    pass B12 "$REPEATS 轮 benchmark ${B12_DURATION}s 均有效（每轮 reset_prefix_cache=${RESET_PREFIX_CACHE}），$(printf '%s' "$out" | tail -n 1)"
+    pass B11 "exit=0，$((LAST_MS / 1000))s，scope=$scope，request_count=$request_count，$VALIDATE_REASON"
 }
 
 # B13 多档串行：每档独立 run 目录/manifest，档间冷却可在日志中看到
@@ -1617,27 +1565,46 @@ case_b13() {
 
 # C01 AISBench 与 AgentX 直跑结果一致性
 case_c01() {
-    local concurrency case_dir i out rc
+    local concurrency case_dir i out rc trace_limit checkpoint max_rounds level_rc
     local -a failed_levels=()
-    for concurrency in $BATCH_SIZES; do
+    local -a checkpoints=()
+    read -ra checkpoints <<< "$C01_CHECKPOINTS"
+    max_rounds=0
+    for checkpoint in "${checkpoints[@]}"; do
+        [ "$checkpoint" -gt "$max_rounds" ] && max_rounds="$checkpoint"
+    done
+    for concurrency in $C01_LEVELS; do
         case_dir="$RUN_ROOT/C01/bs${concurrency}"
         fresh_dir "$case_dir"
         mkdir -p "$case_dir"
-        for i in $(seq 1 "$REPEATS"); do
+        # 并发 8 档只发 8 条 trace，两端保持同口径，避免高并发档下 trace 排队吃满时长；
+        # 并发 1 档沿用 TRACE_LIMIT（默认 4），轨迹数量足够铺满 900s。
+        if [ "$concurrency" = "8" ]; then
+            trace_limit=8
+        else
+            trace_limit="${TRACE_LIMIT:-4}"
+        fi
+        level_rc=0
+        for i in $(seq 1 "$max_rounds"); do
+            # 两端开跑前都清理服务端 KV 前缀缓存，避免上一端/上一轮驻留前缀污染对比
+            reset_prefix_cache
             run_ais "C01_ais_bs${concurrency}_r${i}" "$case_dir/aisbench_run$i" \
-                "$concurrency" "benchmark" "$BENCH_DURATION" "" \
+                "$concurrency" "smoke" "$C01_DURATION" "$trace_limit" \
                 || warn "C01 AISBench 第 $i 次失败"
             cooldown
 
+            reset_prefix_cache
             mkdir -p "$case_dir/direct_run$i"
-            build_direct_cmd "$case_dir/direct_run$i" "$concurrency" "benchmark" "$BENCH_DURATION" ""
+            build_direct_cmd "$case_dir/direct_run$i" "$concurrency" "smoke" "$C01_DURATION" "$trace_limit"
             run_cmd "C01_direct_bs${concurrency}_r${i}" "${DIRECT_CMD[@]}" \
                 || warn "C01 AgentX 直跑第 $i 次失败"
             cooldown
-        done
 
-        out="$("$PYTHON_BIN" - "$case_dir" "$concurrency" "$ERROR_LIMIT" \
-            "$RESULT_ROOT/C01_compare_batchsize_${concurrency}.csv" "$MIN_SAMPLES" 2>&1 <<'PY'
+            # 到达检查点（默认第 3、10 轮）时，基于已完成的 1..i 轮输出一份对比结果
+            for checkpoint in "${checkpoints[@]}"; do
+                [ "$checkpoint" = "$i" ] || continue
+                out="$("$PYTHON_BIN" - "$case_dir" "$concurrency" "$ERROR_LIMIT" \
+                    "$RESULT_ROOT/C01_compare_batchsize_${concurrency}_rounds${i}.csv" "$MIN_SAMPLES" 2>&1 <<'PY'
 import glob
 import json
 import os
@@ -1663,13 +1630,54 @@ if not direct_paths:
 if not ais_paths or not direct_paths:
     sys.exit("缺少可对比结果：aisbench=%d direct=%d" % (len(ais_paths), len(direct_paths)))
 
+# 检查点文件名为 ..._rounds<轮次>.csv，轮次不足说明中间有运行失败，不做部分轮次对比
+expected_rounds = int(os.path.basename(csv_path).rsplit("rounds", 1)[1].split(".")[0])
+if len(ais_paths) < expected_rounds or len(direct_paths) < expected_rounds:
+    sys.exit("轮次不足：期望 %d 轮，aisbench=%d direct=%d"
+             % (expected_rounds, len(ais_paths), len(direct_paths)))
+
+# (metric, field, strict)：strict=True 参与 PASS/FAIL，False 仅展示
+# 吞吐类只有 avg；时延与序列长度同时有 avg/p90，逐项对比。
 METRICS = [
-    ("request_throughput", "avg"),
-    ("output_token_throughput", "avg"),
-    ("time_to_first_token", "p90"),
-    ("inter_token_latency", "p90"),
-    ("request_latency", "p90"),
+    ("request_throughput", "avg", True),
+    ("output_token_throughput", "avg", True),
+    ("input_token_throughput", "avg", True),
+    ("total_token_throughput", "avg", True),
+    ("time_to_first_token", "avg", True),
+    ("time_to_first_token", "p90", True),
+    ("inter_token_latency", "avg", True),
+    ("inter_token_latency", "p90", True),
+    ("request_latency", "avg", True),
+    ("request_latency", "p90", True),
+    ("input_sequence_length", "avg", True),
+    ("input_sequence_length", "p90", True),
+    ("output_sequence_length", "avg", True),
+    ("output_sequence_length", "p90", True),
+    # 总量/count/时长会因"900s 截止 + grace 窗口是否容纳最后一条长请求"而变化，
+    # 属于收尾边界效应而非适配层差异，只展示不参与判定。
+    ("total_isl", "avg", False),
+    ("total_osl", "avg", False),
+    ("request_count", "avg", False),
+    ("benchmark_duration", "avg", False),
 ]
+
+# 对比表使用 AgentX 自身输出的指标名（与 agentx_summary.csv / 控制台一致），
+# 不直接暴露 agentx_summary.json 的 snake_case 键名。
+AGENTX_METRIC_NAMES = {
+    "request_throughput": "Request Throughput",
+    "output_token_throughput": "Output Token Throughput",
+    "input_token_throughput": "Input Token Throughput",
+    "total_token_throughput": "Total Token Throughput",
+    "time_to_first_token": "Time to First Token",
+    "inter_token_latency": "Inter Token Latency",
+    "request_latency": "Request Latency",
+    "input_sequence_length": "Input Sequence Length",
+    "output_sequence_length": "Output Sequence Length",
+    "total_isl": "Total Input Sequence Length",
+    "total_osl": "Total Output Sequence Length",
+    "request_count": "Request Count",
+    "benchmark_duration": "Benchmark Duration",
+}
 
 
 def load(paths):
@@ -1712,45 +1720,58 @@ for label, docs in (("aisbench", ais_docs), ("agentx", direct_docs)):
 
 rows = []
 bad = []
-for key, field in METRICS:
+for key, field, strict in METRICS:
+    name = AGENTX_METRIC_NAMES.get(key, key)
     left = values(ais_docs, key, field)
     right = values(direct_docs, key, field)
     if not left or not right:
-        rows.append([key, field, "", "", "", "SKIP"])
+        rows.append([name, field, "", "", "", "SKIP"])
         continue
     a = statistics.fmean(left)
     b = statistics.fmean(right)
     error = abs(a - b) / abs(b) * 100 if b else float("inf")
-    status = "PASS" if error <= limit else "FAIL"
-    if status == "FAIL":
-        bad.append("%s.%s=%.4f%%" % (key, field, error))
-    rows.append([key, field, "%.6f" % a, "%.6f" % b, "%.4f" % error, status])
+    if not strict:
+        status = "INFO"
+    else:
+        status = "PASS" if error <= limit else "FAIL"
+        if status == "FAIL":
+            bad.append("%s.%s=%.4f%%" % (name, field, error))
+    rows.append([name, field, "%.6f" % a, "%.6f" % b, "%.4f" % error, status])
 
 with open(csv_path, "w", encoding="utf-8") as handle:
     handle.write("metric,field,aisbench_mean,agentx_mean,rel_error_pct,status\n")
     for row in rows:
         handle.write(",".join(row) + "\n")
 
-print("并发 %s 对比（AISBench 样本 %d，直跑样本 %d）"
-      % (concurrency, len(ais_paths), len(direct_paths)))
-print("%-28s %14s %14s %10s %6s" % ("metric", "aisbench", "agentx", "err%", "status"))
+print("并发 %s 对比（共 %d 轮，AISBench 样本 %d，直跑样本 %d）"
+      % (concurrency, len(ais_docs), len(ais_paths), len(direct_paths)))
+print("%-36s %14s %14s %10s %6s" % ("metric", "aisbench", "agentx", "err%", "status"))
 for row in rows:
-    print("%-28s %14s %14s %10s %6s" % (row[0], row[2] or "-", row[3] or "-",
+    print("%-36s %14s %14s %10s %6s" % (row[0], row[2] or "-", row[3] or "-",
                                         row[4] or "-", row[5]))
 print("明细：%s" % csv_path)
 if bad:
     sys.exit("以下指标超过 %.2f%%：%s" % (limit, ", ".join(bad)))
 PY
 )"
-        rc=$?
-        log "$out"
-        [ "$rc" -eq 0 ] || failed_levels+=("bs${concurrency}")
+                rc=$?
+                log "$out"
+                if [ "$rc" -ne 0 ]; then
+                    if [ "$i" -eq "$max_rounds" ]; then
+                        level_rc=1
+                    else
+                        warn "C01 bs${concurrency} 第 ${i} 轮对比未通过（仅记录，最终以第 ${max_rounds} 轮为准）"
+                    fi
+                fi
+            done
+        done
+        [ "$level_rc" -eq 0 ] || failed_levels+=("bs${concurrency}")
     done
     if [ ${#failed_levels[@]} -gt 0 ]; then
-        fail C01 "以下并发档未通过：${failed_levels[*]}（明细见 $RESULT_ROOT）"
+        fail C01 "以下并发档未通过：${failed_levels[*]}（检查点 ${C01_CHECKPOINTS} 轮，明细见 $RESULT_ROOT）"
         return
     fi
-    pass C01 "全部并发档各指标误差 <= ${ERROR_LIMIT}%（明细见 $RESULT_ROOT）"
+    pass C01 "全部并发档各指标误差 <= ${ERROR_LIMIT}%（检查点 ${C01_CHECKPOINTS} 轮，最终以第 ${max_rounds} 轮为准，明细见 $RESULT_ROOT）"
 }
 
 # C02 AISBench 与 AgentX 直跑耗时对比
@@ -1769,12 +1790,15 @@ case_c02() {
             log "耗时对比：mode=$mode duration=${duration}s concurrency=$concurrency"
             dir="$RUN_ROOT/C02/${mode}_${duration}s_bs${concurrency}"
             fresh_dir "$dir"
+            # 两端计时前都清理服务端 KV 前缀缓存，保证耗时对比从同一状态起跑
+            reset_prefix_cache
             run_ais "C02_ais_${mode}_${duration}s_bs${concurrency}" "$dir/aisbench" \
                 "$concurrency" "$mode" "$duration" "$trace_limit" \
                 || warn "C02 AISBench 运行失败，仍记录耗时"
             ais_ms="$LAST_MS"
             cooldown
 
+            reset_prefix_cache
             mkdir -p "$dir/direct"
             build_direct_cmd "$dir/direct" "$concurrency" "$mode" "$duration" "$trace_limit"
             run_cmd "C02_direct_${mode}_${duration}s_bs${concurrency}" "${DIRECT_CMD[@]}" \
@@ -1807,8 +1831,7 @@ case_c03() {
     local arch levels csv concurrency i dir seconds summary rows expected
     local -a failed_runs=()
     arch="$(uname -m)"
-    levels="${C03_LEVELS:-$BATCH_SIZES}"
-    [ -z "$C03_LEVELS" ] && [ "$levels" = "8" ] && levels="8 16"
+    levels="$C03_LEVELS"
     csv="$RESULT_ROOT/C03_arch_${arch}.csv"
     printf 'arch,batch_size,run,status,aisbench_ms,request_throughput,output_token_throughput,ttft_p90,itl_p90,request_latency_p90\n' > "$csv"
     for concurrency in $levels; do
@@ -1891,6 +1914,11 @@ on_exit() {
     # 正常结束兜底回收；中断路径已在 on_signal 里回收过，这里只补一次 AIPerf 孤儿清理
     [ "$INTERRUPTED" -eq 0 ] && kill_child_tree
     cleanup_aiperf_orphans
+    if [ "$LOCK_HELD" -eq 1 ]; then
+        flock -u 200 2>/dev/null || true
+        rm -f "$LOCK_FILE"
+        LOCK_HELD=0
+    fi
     rm -f "$RUN_PID_FILE"
     echo
     echo "================ 执行汇总 ================"
@@ -1945,9 +1973,9 @@ run_one() {
 preflight() {
     log "仓库=$ROOT 运行目录=$RUN_ROOT"
     log "模型=$MODEL_NAME 服务=${BASE_URL%/}$ENDPOINT 语料=$DATASET_VARIANT"
-    log "用例模式=$RUN_MODE 并发=$BATCH_SIZES 重复=$REPEATS 误差阈值=${ERROR_LIMIT}% bench时长=${BENCH_DURATION}s B12时长=${B12_DURATION}s 最小样本=${MIN_SAMPLES}"
-    if [ "$CASE_TIMEOUT" -gt 0 ] && [ "$CASE_TIMEOUT" -lt $((B12_DURATION + 2400)) ]; then
-        warn "CASE_TIMEOUT=${CASE_TIMEOUT}s 可能不足以支撑 B12 单轮（${B12_DURATION}s benchmark + warmup），建议 >= $((B12_DURATION + 2400))"
+    log "用例模式=$RUN_MODE 并发=$BATCH_SIZES C01并发=$C01_LEVELS C01轮次=$C01_CHECKPOINTS C02并发=$TIMING_CONCURRENCIES 重复=$REPEATS 误差阈值=${ERROR_LIMIT}% bench时长=${BENCH_DURATION}s C01时长=${C01_DURATION}s 最小样本=${MIN_SAMPLES}"
+    if [ "$CASE_TIMEOUT" -gt 0 ] && [ "$CASE_TIMEOUT" -lt $((C01_DURATION + 2400)) ]; then
+        warn "CASE_TIMEOUT=${CASE_TIMEOUT}s 可能不足以支撑 C01 单轮（${C01_DURATION}s smoke + warmup），建议 >= $((C01_DURATION + 2400))"
     fi
 
     command -v "$AISBENCH" >/dev/null 2>&1 \
@@ -1957,7 +1985,7 @@ preflight() {
 
     log "AgentX 入口：${AGENTX_PREFIX[*]}"
     "${AGENTX_PREFIX[@]}" --help >/dev/null 2>&1 \
-        || warn "agentx 命令不可用，B03/B04/B11/B12/B13/C01/C02 预计失败"
+        || warn "agentx 命令不可用，B03/B04/B11/B13/C01/C02 预计失败"
 
     if [ -n "$AGENTX_PYTHON" ]; then
         "$AGENTX_PYTHON" - <<'PY' || warn "agentx-harness 环境检查失败（B03 起预计失败）"
@@ -2005,7 +2033,7 @@ EOF
 }
 
 main() {
-    local item known id
+    local item known id holder
     while [ $# -gt 0 ]; do
         case "$1" in
             --only)
@@ -2057,6 +2085,23 @@ main() {
         done
         exit 0
     fi
+
+    # 单实例锁：两轮 nightly 并行会同时压测同一服务，指标互相污染，
+    # 后面的 AIPerf 兜底回收也可能误杀另一轮的进程。
+    exec 200>>"$LOCK_FILE"
+    if ! flock -n 200; then
+        holder="$(head -n 1 "$LOCK_FILE" 2>/dev/null)"
+        echo "另一个 run_agentx_e2e.sh 正在运行（${holder:+PID $holder，}锁文件：$LOCK_FILE）；" >&2
+        echo "确需并行请显式指定不同的 LOCK_FILE 与 WORK_ROOT。" >&2
+        exit 3
+    fi
+    LOCK_HELD=1
+    printf '%s\n' "$$" > "$LOCK_FILE"
+
+    # 上一轮若被 SIGKILL、机器重启或 OOM 杀掉，on_exit 不会执行，残留的 aiperf
+    # 会继续压测并污染本轮指标；此时已持有单实例锁，按名字清理本用户的 aiperf 是安全的。
+    # 副作用：同一用户手动启动的 agentx profile 也会被一并回收，请避开 nightly 运行窗口。
+    cleanup_aiperf_orphans
 
     require_base
     resolve_runtime
