@@ -364,6 +364,24 @@ summarizer = dict()
     屏幕表格   摘要 JSON   摘要 CSV   逐档位 manifest
 ```
 
+### 4.2.1 架构关系图
+
+```mermaid
+flowchart TB
+    CLI[AISBench CLI / 配置文件] --> CFG[AgentXConfigNormalizer + Validator<br/>配置归一化与校验]
+    CFG --> TASK[AgentXRun / AgentXTask<br/>环境预检·数据解析·命令生成·进程监督]
+    TASK --> H[agentx-harness==1.0.13 子进程<br/>独立 Conda/venv 环境]
+    H --> RAW[原始产物<br/>profile_export_aiperf.json/csv<br/>profile_export.jsonl · aiperf.log]
+    RAW --> AD[AgentXResultAdapter v1.0.13<br/>schema 校验·有效性判定]
+    AD --> MAN[manifest.json<br/>逐档位唯一运行事实]
+    AD --> SUM[performances/run_id/agentx_summary.json / csv]
+    MAN --> OUT[屏幕表格 / agentx_summary.log / 失败诊断]
+    SUM --> OUT
+    TASK -.进程树回收 / 取消 / 超时.-> H
+```
+
+图中四层职责与 4.3 模块划分一一对应：配置层只做归一化，任务层只负责编排与进程生命周期，适配层只判定运行事实，汇总层只从 manifest 与 summary 生成输出。
+
 ## 4.3 模块职责划分
 
 | 模块                      | 目标职责                                                              | 不负责            |
@@ -699,6 +717,32 @@ RUNNING
   └─ 监督异常 → 清理进程树 → FAILED
 ```
 
+### 4.10.4 端到端时序
+
+```mermaid
+sequenceDiagram
+    participant U as 用户
+    participant CLI as AISBench CLI
+    participant T as AgentXTask
+    participant H as Harness 子进程
+    participant R as ResultAdapter
+    participant S as Summarizer
+
+    U->>CLI: ais_bench --mode agentx（CLI 或配置）
+    CLI->>T: 规范化配置 + 前置校验
+    T->>T: 环境预检 / 数据集 hash / 输出目录检查
+    T->>H: Popen(argv, env, 全新 artifact dir)
+    H-->>T: stdout/stderr 日志流（按行脱敏）
+    H-->>T: 退出码
+    T->>R: 解析 profile_export_aiperf.json
+    R->>S: manifest.result + performances 摘要
+    S-->>CLI: 该档位屏幕表格 + agentx_summary.log
+    CLI-->>U: 逐档结果、benchmark_valid 与无效原因
+    Note over T,H: Ctrl+C 先 graceful wait；超时后终止进程树，partial 产物保留
+```
+
+时序说明：正常路径与取消路径共用同一监督循环，差异只在退出阶段；屏幕与日志均由 manifest + summary 的同一份 rows 生成，不二次计算。
+
 要求：
 
 - 第一次中断优先给 Harness 清理和导出机会；
@@ -827,6 +871,25 @@ RUNNING
 - 指标本体不在判定结果中出现，唯一事实源是 `performances/<run_id>/agentx_summary.json|csv`；
 - 判定所需的指标检查（`data_status` 判空）只读上游 summary 顶层是否满足指标块契约，不提取、不复制指标数值；
 - 非有限值、缺失值按原始语义处理，JSON 序列化禁止非标准 NaN/Infinity。
+
+### 4.12.3 结果数据流图
+
+```mermaid
+flowchart LR
+    U[用户 CLI / 配置] -->|参数| C[config_manager<br/>归一化·优先级合并]
+    C -->|规范化配置| T[agentx_task<br/>校验·数据解析·命令生成]
+    T -->|public alias / 本地路径| D[(Weka Trace 数据)]
+    T -->|argv + env| H[Harness 子进程]
+    H -->|profile_export_aiperf.json<br/>profile_export.jsonl| A[(performances/run_id/agentx_raw)]
+    A --> R[agentx_result<br/>解析·有效性判定]
+    R -->|逐字节复制| S[(agentx_summary.json / csv)]
+    R -->|运行事实| M[(manifest.json)]
+    S --> P[summarizers/agentx]
+    M --> P
+    P -->|同源 rows| O[屏幕表格 / agentx_summary.log / Viz 刷新]
+```
+
+数据只向一个方向流动：上游原始产物不被改写，manifest 只记录判定事实，指标本体仅存在于 `agentx_summary.json|csv`，屏幕、日志与 Viz 均从同一份数据派生，避免多份结果互相不一致。
 
 ## 4.13 性能指标
 
@@ -1069,6 +1132,20 @@ dry-run 的在线服务检查默认不执行；若未来支持在线预检，应
 - 原始产物和判定结果保留访问控制要求；
 - 不将敏感环境变量全量写入结果，只记录允许公开的非敏感键值或键名。
 
+### 4.17.4 ICSL 合规说明
+
+| 维度 | 结论 | 说明 |
+| --- | --- | --- |
+| 认证 / 授权 | 不涉及 | 本地单用户 CLI，无多用户入口；访问被测服务的凭据由既有 `api_key` 机制承载，不新增账号与角色体系 |
+| 传输加密 | 不新增设计 | 与被测服务之间由用户配置 `--url` 决定 http/https；本适配层不新增监听端口或网络服务 |
+| 存储加密 | 不涉及 | 落盘内容为运行元数据与性能指标；`api_key` 等敏感字段不写入配置快照、命令计划、日志与结果 |
+| SQL 注入 | 不涉及 | 无数据库访问，数据载体为 JSON/JSONL/CSV 文件 |
+| 命令注入 | 已防御 | 子进程使用 argv 数组、不经过 shell；env key 校验，value 不做 shell 展开；URL 禁止 userinfo |
+| XSS / CSV 注入 | 不涉及 / 已防御 | 不渲染 HTML；CSV 为上游产物逐字节副本，不接收外部文本列，不改写转义 |
+| 审计 | 已设计 | `manifest.json`、`execution_plan.redacted.json` 与 `agentx_adapter.log` 记录 run ID、最终 argv、状态、返回码与产物路径，可回溯每次运行 |
+
+**ICSL 送检说明**：本需求为 AISBench 本地测评能力增强，不对外交付、不采集个人数据、不新增网络监听面，不属于 ICSL 送检范围；若宿主产品（AISBench 发行包）整体送检，上述脱敏、注入防御与审计设计已满足安全基线要求，无新增攻击面。
+
 ## 4.18 兼容性设计
 
 ### 4.18.1 AISBench 兼容性
@@ -1087,7 +1164,8 @@ dry-run 的在线服务检查默认不执行；若未来支持在线预检，应
 - 对额外指标前向保留，但对必需字段、单位和状态字段显式校验；
 - 未知 schema 可做 best-effort 诊断，但 `parse_status=unsupported_schema` 且 `benchmark_valid=False`；
 - 升级 Harness 时新增独立适配器/golden fixture，不直接假设字段不变；
-- 记录实际版本，而不是仅记录 requirements 中的期望值。
+- 记录实际版本，而不是仅记录 requirements 中的期望值；
+- 结果与 manifest 使用 `schema_version` 管理：新增字段只增不改，旧 manifest 保持可读；接口参数只新增、不重命名、不改变既有默认值，保证旧脚本与旧报告在新版本下继续可用。
 
 ### 4.18.3 平台兼容性
 
@@ -1105,7 +1183,8 @@ dry-run 的在线服务检查默认不执行；若未来支持在线预检，应
 - 记录 Harness 版本、Python 版本、原始 schema 和 AISBench 结果 schema；
 - 保存 start/end、wall-clock、数据校验耗时和结果解析耗时；
 - 保留 invalid reasons 和 error summary；
-- 输出原始 artifact 文件清单，关键文件可记录大小和 hash。
+- 输出原始 artifact 文件清单，关键文件可记录大小和 hash；
+- Tracing 不涉及：本地 CLI 无跨服务调用链，run ID 已贯穿配置、日志与产物，可满足单机定位需求；若后续演进为调度服务再引入 OpenTelemetry。
 
 ### 4.19.2 可诊断性
 
@@ -1209,6 +1288,24 @@ AGENTX_OUTPUT_WRITE_FAILED
 | P1 | AgentX 扩展指标、coverage、branch stats 的 performances 透传 | 屏幕/CSV 与 performances 拷贝一致  |
 | P1 | 进程树回收、DFX 完善                              | 故障注入和取消测试通过               |
 | P2 | 真实服务三轮验收、报告易用性和性能开销优化                     | 满足第 5 章验收标准               |
+
+## 4.24 约束、假设与未来演进
+
+### 4.24.1 关键约束与假设
+
+| # | 约束 / 假设 | 假设变化时的应对 |
+| --- | --- | --- |
+| 1 | 仅正式支持 `agentx-harness==1.0.13` 与原始 schema 1.4 | 新增独立适配器与对应 golden fixture，旧版本适配代码保留，不假设字段不变 |
+| 2 | Harness 运行在独立 Conda/venv 或预集成镜像，不与 AISBench 主环境混装 | 升级仅替换解释器路径或镜像内 venv，主环境依赖锁定不变 |
+| 3 | 本地 Weka 语料视为 corpus identity 未固定，不能产生官方 submission | 官方对比以公共 alias + revision + hash 为准；本地语料仅用于内部回归，并标记 `internal_only` |
+| 4 | 被测服务为已部署的 OpenAI 兼容服务，本需求不负责部署 | 服务形态变化不影响适配链路；如需托管部署或自动伸缩，另行立项 |
+| 5 | 目标平台为 Linux / Linux aarch64，依赖 POSIX 进程组与信号 | 其他平台需补进程树回收实现，作为独立适配任务，不改变现有接口 |
+
+### 4.24.2 后续演进方向（一年）
+
+- 短期（1 季度）：支持 Harness 小版本升级的适配器并行验证，补充未知 schema 字段的诊断信息，降低升级阻塞。
+- 中期（2–3 季度）：扩展批量维度（多数据集、多服务参数档位），与 AISBench 现有 sweep 能力对齐；补齐取消与超时场景的自动化回归。
+- 长期（4 季度）：接入 CI 每日回归与历史结果横向对比视图；manifest 与 summary schema 保持向前兼容，旧产物可直接被新版本读取。
 
 ***
 
